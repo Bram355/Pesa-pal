@@ -111,6 +111,7 @@ Every page will have its own `pages/api3/<slug>/index.html`; common API document
 - `IPN Details`: either GET or POST based on registered method; parameters `OrderTrackingId`, `OrderNotificationType` (`IPNCHANGE`), `OrderMerchantReference`; includes GET URL and POST JSON examples.
 - Explicit note: callback and IPN do not include payment status; call GetTransactionStatus after callback and IPN.
 - Previous/next, helpfulness prompt, and shared footer.
+- **Local implementation note (not source content):** A Sandbox playground fetches the official demo credentials on request, gets a Sandbox bearer token, retrieves registered IPNs for that test account, and fills the request's `notification_id` from the returned list. It sends orders only to the fixed Sandbox endpoint and shows the response plus its Sandbox checkout link. No live credentials are used and no order is submitted automatically.
 
 ## Get transaction status
 
@@ -124,6 +125,7 @@ Every page will have its own `pages/api3/<slug>/index.html`; common API document
 - Response fields: `payment_method`, `amount`, `created_date`, `confirmation_code`, `payment_status_description`, `description`, `message`, `payment_account` (masked), `call_back_url`, `status_code`, `merchant_reference`, `currency`, `error` (error_type, code, message, call_back_url), and `status` (HTTP status).
 - Source maps `status_code` values: `0` INVALID, `1` COMPLETED, `2` FAILED, `3` REVERSED. The description above this list names INVALID, FAILED, COMPLETED, REVERSED.
 - `Sample Response`: includes a Visa transaction, amount/date, confirmation code, Failed description, masked account, callback URL, status code 2, KES, error fields, and status `200`.
+- Source inconsistency: the sample response contains `payment_status_code`, which is not listed in the Response Parameters table. Preserve the sample field and call out the mismatch.
 - `What Next?`: store payment details and provide the paid service; IPN JSON response uses status `200` or `500`, with example; callback page should redirect to a page on the merchant system and should not return JSON.
 - Previous/next, helpfulness prompt, and shared footer.
 

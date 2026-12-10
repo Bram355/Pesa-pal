@@ -62,6 +62,46 @@
   <p>The payment URL will contain the payment methods presented to the customer by Pesapal. After the customer has made the payment, they will be redirected to your callback URL which you will have already provided to us as part of submit order request.</p>
   <div class="submitorder-flow"><span>POST</span><b>Create order</b><i>→</i><b>Open payment URL</b><i>→</i><b>Callback + IPN</b></div>
 </section>
+<section class="submitorder-playground" aria-labelledby="submitorder-playground-title">
+  <div class="submitorder-playground-head"><span class="submitorder-playground-icon" aria-hidden="true">&#9655;</span><div><p>SANDBOX API PLAYGROUND</p><h3 id="submitorder-playground-title">Try SubmitOrderRequest here</h3></div></div>
+  <p class="submitorder-playground-copy">Prepare a sample order with Pesapal's official Sandbox credentials and a registered Sandbox IPN. Review or edit the request, then send it directly to Pesapal from this page. This creates a Sandbox order only.</p>
+  <button id="submitorder-prepare" class="submitorder-prepare" type="button">Prepare sandbox request</button>
+  <p id="submitorder-playground-status" class="submitorder-playground-status" role="status" aria-live="polite">Prepare a fresh Sandbox token and load a registered notification ID before sending.</p>
+  <div class="submitorder-ipn-choice" hidden><label for="submitorder-ipn-select">Registered Sandbox IPN</label><select id="submitorder-ipn-select" disabled><option value="">Load registered IPNs first</option></select></div>
+  <form id="submitorder-playground-form">
+    <label class="submitorder-json-label" for="submitorder-json">Request body <small>Edit the demo values if needed. The ID is regenerated when you prepare the request.</small></label>
+    <textarea id="submitorder-json" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sandbox SubmitOrderRequest JSON body">{
+  "id": "",
+  "currency": "KES",
+  "amount": 100.00,
+  "description": "Payment description goes here",
+  "callback_url": "https://www.myapplication.com/response-page",
+  "redirect_mode": "",
+  "notification_id": "",
+  "branch": "Store Name - HQ",
+  "billing_address": {
+    "email_address": "demo@example.com",
+    "phone_number": "",
+    "country_code": "KE",
+    "first_name": "Test",
+    "middle_name": "",
+    "last_name": "Customer",
+    "line_1": "Pesapal Demo",
+    "line_2": "",
+    "city": "Nairobi",
+    "state": "",
+    "postal_code": "",
+    "zip_code": ""
+  }
+}</textarea>
+    <button class="submitorder-send" type="submit" disabled>Send sandbox request</button>
+  </form>
+  <section class="submitorder-playground-result" id="submitorder-playground-result" hidden aria-label="Sandbox response">
+    <div class="submitorder-result-head"><strong>Pesapal Sandbox response</strong><a id="submitorder-checkout-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Sandbox payment page &#8599;</a></div>
+    <pre><code id="submitorder-response-json"></code></pre>
+  </section>
+  <p class="submitorder-playground-footnote">The payment URL opens Pesapal's Sandbox checkout only when you choose the link. The callback URL above is the documentation example; replace it with your own public test callback if you need to receive the redirect. If no registered IPN appears, first <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">register a Sandbox IPN</a> using a publicly reachable test URL. Live credentials are not used by this tool.</p>
+</section>
 
 <section class="submitorder-section" aria-labelledby="submitorder-endpoints-title">
   <div class="submitorder-section-title"><span>01</span><div><small>API ENDPOINT</small><h3 id="submitorder-endpoints-title">Endpoint URLs</h3></div></div>

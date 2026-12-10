@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>GetTransactionStatus - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/></head><body class="api3-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>GetTransactionStatus - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/api3/gettransactionstatus/page.css"/></head><body class="api3-page api3-transaction-status-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="Pesapal Developer Community home">
           <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
@@ -11,7 +11,7 @@
           <a class="nav-link" href="/forum">Forum</a>
           <a class="nav-link" href="/">Introduction</a>
           <a class="nav-link" href="/integration">Integration</a>
-          <details class="nav-group" open>
+          <details class="nav-group">
             <summary>API <span class="chevron" aria-hidden="true"></span></summary>
             <div class="nav-dropdown">
               <div class="nav-column">
@@ -54,23 +54,94 @@
           </details>
         </nav>
       </div>
-    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API</a><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>GetTransactionStatus</span></div><span class="api3-kicker">PESAPAL API 3.0 ? JSON</span><h1>Get Transaction Status Endpoint - Get Request</h1><p>Retrieve payment status using the Pesapal order tracking ID.</p></div></section><main id="main" class="api3-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus" aria-current="page">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content"><h2>Get Transaction Status Endpoint - <code>Get Request</code></h2><p>After Pesapal redirects the customer to the callback URL and triggers the IPN URL, check payment status using the OrderTrackingId.</p><h3>Endpoint URLs</h3><div class="api3-table-wrap"><table><thead><tr><th>Environment</th><th>URL</th></tr></thead><tbody><tr><td>Sandbox/Demo</td><td><code>https://cybqa.pesapal.com/pesapalv3/api/Transactions/GetTransactionStatus?orderTrackingId=xxxxxxxxxxxx</code></td></tr><tr><td>Production/Live</td><td><code>https://pay.pesapal.com/v3/api/Transactions/GetTransactionStatus?orderTrackingId=xxxxxxxxxxxx</code></td></tr></tbody></table></div><p>The placeholder represents the OrderTrackingId received in callback GET or IPN POST/GET parameters.</p><h3>Authentication</h3><p>Bearer Token: Use the token generated during authentication.</p><h3>HTTP request headers</h3><div class="api3-table-wrap"><table><thead><tr><th>Header</th><th>Required</th><th>Value</th></tr></thead><tbody><tr><td>Accept</td><td>Required</td><td><code>application/json</code></td></tr><tr><td>Content-Type</td><td>Required</td><td><code>application/json</code></td></tr></tbody></table></div><h3>Request Parameters</h3><div class="api3-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>orderTrackingId</td><td>String</td><td>Required</td><td>Unique order ID generated by Pesapal; pass as a query parameter.</td></tr></tbody></table></div><h3>Response Parameters</h3><div class="api3-table-wrap"><table><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>payment_method</td><td>Payment method used (examples include CARD, MPESA, MTN, TIGO).</td></tr><tr><td>amount</td><td>Amount paid.</td></tr><tr><td>created_date</td><td>Date payment was made.</td></tr><tr><td>confirmation_code</td><td>Confirmation code received from payment provider.</td></tr><tr><td>payment_status_description</td><td>INVALID, FAILED, COMPLETED, or REVERSED.</td></tr><tr><td>description</td><td>Payment status description.</td></tr><tr><td>message</td><td>Whether the transaction status request processed successfully.</td></tr><tr><td>payment_account</td><td>Masked card number or phone number.</td></tr><tr><td>call_back_url</td><td>URL to which Pesapal redirects the client after payment.</td></tr><tr><td>status_code</td><td>0 INVALID; 1 COMPLETED; 2 FAILED; 3 REVERSED.</td></tr><tr><td>merchant_reference</td><td>Application ID from SubmitOrderRequest.</td></tr><tr><td>currency</td><td>Payment currency; ISO currency code.</td></tr><tr><td>error</td><td>Object containing error_type, code, message, call_back_url.</td></tr><tr><td>status</td><td>HTTP status; 200 means request succeeded.</td></tr></tbody></table></div><div class="api3-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
-  &quot;payment_method&quot;: &quot;Visa&quot;,
-  &quot;amount&quot;: 100,
-  &quot;created_date&quot;: &quot;2022-04-30T07:41:09.763&quot;,
-  &quot;confirmation_code&quot;: &quot;6513008693186320103009&quot;,
-  &quot;payment_status_description&quot;: &quot;Failed&quot;,
-  &quot;description&quot;: &quot;Unable to Authorize Transaction.Kindly contact your bank for assistance&quot;,
-  &quot;message&quot;: &quot;Request processed successfully&quot;,
-  &quot;payment_account&quot;: &quot;476173**0010&quot;,
-  &quot;call_back_url&quot;: &quot;https://test.com/?OrderTrackingId=7e6b62d9-883e-440f-a63e-e1105bbfadc3&amp;OrderMerchantReference=1515111111&quot;,
-  &quot;status_code&quot;: 2,
-  &quot;merchant_reference&quot;: &quot;1515111111&quot;,
-  &quot;payment_status_code&quot;: &quot;&quot;,
-  &quot;currency&quot;: &quot;KES&quot;,
-  &quot;error&quot;: {&quot;error_type&quot;: null, &quot;code&quot;: null, &quot;message&quot;: null, &quot;call_back_url&quot;: null},
-  &quot;status&quot;: &quot;200&quot;
-}</code></pre></div><h3>What Next?</h3><p>Store the received payment details and provide the paid service. The source says an IPN endpoint should respond with JSON containing status 200 when receipt and processing succeeded, or 500 if there was an issue.</p><div class="api3-code"><div class="api3-code-head"><span>Sample IPN JSON Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{"orderNotificationType":"IPNCHANGE","orderTrackingId":"d0fa69d6-f3cd-433b-858e-df86555b86c8","orderMerchantReference":"1515111111","status":200}</code></pre></div><p>The callback page should not return a JSON response; redirect the customer to a page on your system showing payment details.</p><nav class="api3-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest"><small>PREVIOUS</small><span>? SubmitOrderRequest</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/recurringpayments"><small>NEXT</small><span>RecurringPayments ?</span></a></nav><p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>GetTransactionStatus</span></div><span class="api3-kicker">PESAPAL API 3.0 &middot; JSON</span><h1>Get Transaction Status Endpoint - Get Request</h1><p>Retrieve payment status using the Pesapal order tracking ID.</p></div></section><main id="main" class="api3-layout api3-transaction-status-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus" aria-current="page">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content txn-content"><section class="txn-intro">
+  <span class="txn-eyebrow"><i></i> PAYMENT LIFECYCLE</span>
+  <h2>Get Transaction Status Endpoint - <code>Get Request</code></h2>
+  <p>Once Pesapal redirect your customer to your callback URL and triggers your IPN URL, you need to check the status of the payment using the OrderTrackingId.</p>
+  <div class="txn-flow"><span>CALLBACK / IPN</span><b>OrderTrackingId</b><i>→</i><b>GetTransactionStatus</b><i>→</i><b>Payment details</b></div>
+</section>
+
+<section class="txn-section" aria-labelledby="txn-endpoint-title">
+  <div class="txn-section-title"><span>01</span><div><small>GET ENDPOINT</small><h3 id="txn-endpoint-title">Endpoint URLs</h3></div></div>
+  <p>The URL to our GetTransactionStatus API is either:</p>
+  <div class="txn-endpoint-grid">
+    <div class="txn-endpoint txn-sandbox"><small>Sandbox/Demo URL</small><code>https://cybqa.pesapal.com/pesapalv3/api/Transactions/GetTransactionStatus?orderTrackingId=xxxxxxxxxxxx</code></div>
+    <div class="txn-endpoint txn-live"><small>Production/Live URL</small><code>https://pay.pesapal.com/v3/api/Transactions/GetTransactionStatus?orderTrackingId=xxxxxxxxxxxx</code></div>
+  </div>
+  <p>Where xxxxxxxxxxxx represents the OrderTrackingId received as part of the callback [GET] or IPN [POST/GET] params.</p>
+  <div class="txn-auth"><span aria-hidden="true">&#9671;</span><div><small>AUTHENTICATION</small><p>Bearer Token : Use token generated during authentication.</p><a href="/how-to-integrate/e-commerce/api-30-json/authentication">View Authentication →</a></div></div>
+</section>
+
+<section class="txn-section" aria-labelledby="txn-headers-title">
+  <div class="txn-section-title"><span>02</span><div><small>REQUEST FORMAT</small><h3 id="txn-headers-title">HTTP request headers</h3></div></div>
+  <p>Accept: The response format, which is required for operations with a response body.<br>Content-Type: The request format, which is required for operations with a request body.</p>
+  <div class="txn-table-wrap"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>Accept</code></td><td>Required</td><td>Should be set to <code>application/json</code></td></tr>
+    <tr><td><code>Content-Type</code></td><td>Required</td><td>Should be set to <code>application/json</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="txn-section" aria-labelledby="txn-param-title">
+  <div class="txn-section-title"><span>03</span><div><small>QUERY STRING</small><h3 id="txn-param-title">Request Parameters</h3></div></div>
+  <div class="txn-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>orderTrackingId</code></td><td>string</td><td>Required</td><td>Unique order id generated by Pesapal e.g 7e6b62d9-883e-440f-a63e-e1105bbfadc3. Attached as a query parameter to the getTransactionStatus endpoint to get status of your submitted order.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="txn-section" aria-labelledby="txn-response-title">
+  <div class="txn-section-title"><span>04</span><div><small>TRANSACTION RESULT</small><h3 id="txn-response-title">Response Parameters</h3></div></div>
+  <div class="txn-status-codes" aria-label="Pesapal status codes"><div><span>0</span><strong>INVALID</strong></div><div><span>1</span><strong>COMPLETED</strong></div><div><span>2</span><strong>FAILED</strong></div><div><span>3</span><strong>REVERSED</strong></div></div>
+  <div class="txn-table-wrap"><table><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>payment_method</code></td><td>This refers to the payment method used by your customers to make payment. Can be through CARD, MPESA, MTN, TIGO etc.</td></tr>
+    <tr><td><code>amount</code></td><td>Amount paid by the customer.</td></tr>
+    <tr><td><code>created_date</code></td><td>Date the payment was made.</td></tr>
+    <tr><td><code>confirmation_code</code></td><td>Confirmation code received from the payment provider used.</td></tr>
+    <tr><td><code>payment_status_description</code></td><td>Contains the status of the transaction. This will include either INVALID, FAILED, COMPLETED or REVERSED.</td></tr>
+    <tr><td><code>description</code></td><td>Description of the payment status.</td></tr>
+    <tr><td><code>message</code></td><td>The message shows if transaction request status was processed successfully or not.</td></tr>
+    <tr><td><code>payment_account</code></td><td>Masked card number or phone number used during payment.</td></tr>
+    <tr><td><code>call_back_url</code></td><td>A valid URL which Pesapal will redirect the client to after payment is made.</td></tr>
+    <tr><td><code>status_code</code></td><td>Pesapal status code representing the payment_status_description.</td></tr>
+    <tr><td><code>merchant_reference</code></td><td>Your application's unique ID as received in the SubmitOrderRequest call.</td></tr>
+    <tr><td><code>currency</code></td><td>Currency the payment was made in. ISO Currency Codes.</td></tr>
+    <tr><td><code>error</code></td><td>An error object containing error_type, code, message and call_back_url.</td></tr>
+    <tr><td><code>status</code></td><td>HTTP status code as defined on RFC 2616. A status of 200 means the request was successful.</td></tr>
+  </tbody></table></div>
+  <aside class="txn-source-note"><strong>Source example note:</strong> Pesapal's sample response also contains <code>payment_status_code</code>, which is not listed in its Response Parameters table. The local sample preserves that field.</aside>
+  <div class="api3-code txn-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+    "payment_method": "Visa",
+    "amount": 100,
+    "created_date": "2022-04-30T07:41:09.763",
+    "confirmation_code": "6513008693186320103009",
+    "payment_status_description": "Failed",
+    "description": "Unable to Authorize Transaction.Kindly contact your bank for assistance",
+    "message": "Request processed successfully",
+    "payment_account": "476173**0010",
+    "call_back_url": "https://test.com/?OrderTrackingId=7e6b62d9-883e-440f-a63e-e1105bbfadc3&amp;OrderMerchantReference=1515111111",
+    "status_code": 2,
+    "merchant_reference": "1515111111",
+    "payment_status_code": "",
+    "currency": "KES",
+    "error": {
+        "error_type": null,
+        "code": null,
+        "message": null,
+        "call_back_url": null
+    },
+    "status": "200"
+}</code></pre></div>
+</section>
+
+<section class="txn-section" aria-labelledby="txn-next-title">
+  <div class="txn-section-title"><span>05</span><div><small>WHAT NEXT?</small><h3 id="txn-next-title">Process the payment result</h3></div></div>
+  <p>Once you've received the payment details, you are then required to store the same in your system and provide services / services paid for.</p>
+  <p>Your IPN endpoint should then respond to Pesapal with a json string confirming receipt of the IPN call. Part of the json string contains a status parameter that should be set as 200 (meaning request was received and processed) or 500 (meaning IPN request was received but there was an issue completing the process).</p>
+  <div class="api3-code txn-code"><div class="api3-code-head"><span>Sample IPN JSON Response String</span><button type="button" class="copy-code">Copy</button></div><pre><code>{"orderNotificationType":"IPNCHANGE","orderTrackingId":"d0fa69d6-f3cd-433b-858e-df86555b86c8","orderMerchantReference":"1515111111","status":200}</code></pre></div>
+  <aside class="txn-callback-note"><strong>Callback page</strong><p>NB: Your callback page should not implement a json response. Instead, redirect the customer to a page on your system showing the payment details.</p></aside>
+</section>
+
+<nav class="api3-page-nav txn-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest"><small>PREVIOUS</small><span>&larr; SubmitOrderRequest</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/recurringpayments"><small>NEXT</small><span>RecurringPayments &rarr;</span></a></nav>
+<p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
       <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
       <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
     </footer><script src="/app.js"></script></body></html>

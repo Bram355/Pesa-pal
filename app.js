@@ -74,6 +74,101 @@ document.addEventListener('click', async (event) => {
   }
 });
 
+const authTokenForm = document.querySelector('#auth-token-form');
+const authLoadSandboxButton = document.querySelector('#auth-load-sandbox');
+if (authTokenForm && authLoadSandboxButton) {
+  const keyField = authTokenForm.elements.consumer_key;
+  const secretField = authTokenForm.elements.consumer_secret;
+  const submitButton = authTokenForm.querySelector('.auth-token-submit');
+  const status = document.querySelector('#auth-token-status');
+  const resultPanel = document.querySelector('#auth-token-result');
+  const tokenOutput = resultPanel?.querySelector('[data-token-output]');
+  const expiryOutput = resultPanel?.querySelector('[data-token-expiry]');
+  let tokenValue = '';
+
+  authLoadSandboxButton.addEventListener('click', async () => {
+    authLoadSandboxButton.disabled = true;
+    keyField.value = '';
+    secretField.value = '';
+    keyField.disabled = true;
+    secretField.disabled = true;
+    submitButton.disabled = true;
+    if (resultPanel) resultPanel.hidden = true;
+    tokenValue = '';
+    if (tokenOutput) tokenOutput.textContent = '';
+    if (expiryOutput) expiryOutput.textContent = '';
+    status.textContent = 'Loading official sandbox credentials from Pesapal…';
+
+    try {
+      const response = await fetch('/api/sandbox-credentials', { cache: 'no-store' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not load the sandbox credentials.');
+      const key = data.credentials.match(/^\s*consumer_key\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
+      const secret = data.credentials.match(/^\s*consumer_secret\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
+      if (!key || !secret) throw new Error('Pesapal’s sandbox credential format could not be read.');
+      keyField.value = key;
+      secretField.value = secret;
+      keyField.disabled = false;
+      secretField.disabled = false;
+      submitButton.disabled = false;
+      status.textContent = 'Official sandbox credentials loaded. Request a token when ready.';
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      authLoadSandboxButton.disabled = false;
+    }
+  });
+
+  authTokenForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    submitButton.disabled = true;
+    authLoadSandboxButton.disabled = true;
+    if (resultPanel) resultPanel.hidden = true;
+    tokenValue = '';
+    if (tokenOutput) tokenOutput.textContent = '';
+    if (expiryOutput) expiryOutput.textContent = '';
+    status.textContent = 'Requesting a sandbox bearer token from Pesapal…';
+    const credentials = { consumer_key: keyField.value, consumer_secret: secretField.value };
+
+    try {
+      const response = await fetch('/api/request-sandbox-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify(credentials),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Pesapal could not issue a sandbox token.');
+      tokenValue = data.token;
+      if (tokenOutput) tokenOutput.textContent = tokenValue;
+      if (expiryOutput) expiryOutput.textContent = data.expiryDate ? `Expires ${data.expiryDate} (UTC)` : 'Pesapal issued a sandbox token.';
+      if (resultPanel) resultPanel.hidden = false;
+      status.textContent = 'Sandbox bearer token received.';
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      keyField.value = '';
+      secretField.value = '';
+      keyField.disabled = true;
+      secretField.disabled = true;
+      submitButton.disabled = true;
+      authLoadSandboxButton.disabled = false;
+    }
+  });
+
+  resultPanel?.querySelector('.auth-token-copy')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (!tokenValue) return;
+    try {
+      await navigator.clipboard.writeText(tokenValue);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Select token';
+    }
+    window.setTimeout(() => { button.textContent = 'Copy token'; }, 1500);
+  });
+}
+
 document.addEventListener('click', (event) => {
   const choice = event.target.closest('.ipn-form-choice');
   if (!choice) return;
@@ -141,6 +236,160 @@ document.addEventListener('submit', async (event) => {
     submit.innerHTML = 'Register IPN URL <span aria-hidden="true">&rarr;</span>';
   }
 });
+
+const submitOrderPlayground = document.querySelector('#submitorder-playground-form');
+if (submitOrderPlayground) {
+  const prepareButton = document.querySelector('#submitorder-prepare');
+  const sendButton = submitOrderPlayground.querySelector('.submitorder-send');
+  const status = document.querySelector('#submitorder-playground-status');
+  const requestEditor = document.querySelector('#submitorder-json');
+  const ipnWrap = document.querySelector('.submitorder-ipn-choice');
+  const ipnSelect = document.querySelector('#submitorder-ipn-select');
+  const resultPanel = document.querySelector('#submitorder-playground-result');
+  const responseOutput = document.querySelector('#submitorder-response-json');
+  const checkoutLink = document.querySelector('#submitorder-checkout-link');
+  let sandboxToken = '';
+
+  const setStatus = (message, state = '') => {
+    status.textContent = message;
+    status.dataset.state = state;
+  };
+
+  function firstSandboxCredentials(text) {
+    const key = text.match(/^\s*consumer_key\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
+    const secret = text.match(/^\s*consumer_secret\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
+    if (!key || !secret) throw new Error('Pesapal’s sandbox credential format could not be read.');
+    return { consumer_key: key, consumer_secret: secret };
+  }
+
+  prepareButton.addEventListener('click', async () => {
+    prepareButton.disabled = true;
+    sendButton.disabled = true;
+    sandboxToken = '';
+    ipnSelect.disabled = true;
+    ipnSelect.replaceChildren(new Option('Loading registered Sandbox IPNs…', ''));
+    ipnWrap.hidden = true;
+    resultPanel.hidden = true;
+    checkoutLink.hidden = true;
+    setStatus('Loading Pesapal’s official Sandbox credentials…');
+    let credentials = { consumer_key: '', consumer_secret: '' };
+
+    try {
+      const credentialsResponse = await fetch('/api/sandbox-credentials', { cache: 'no-store' });
+      const credentialsData = await credentialsResponse.json();
+      if (!credentialsResponse.ok) throw new Error(credentialsData.error || 'Could not load official Sandbox credentials.');
+      credentials = firstSandboxCredentials(credentialsData.credentials);
+      setStatus('Requesting a fresh Sandbox bearer token…');
+
+      const tokenResponse = await fetch('/api/request-sandbox-token', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+        body: JSON.stringify(credentials),
+      });
+      const tokenData = await tokenResponse.json();
+      if (!tokenResponse.ok) throw new Error(tokenData.error || 'Could not get a Sandbox bearer token.');
+      sandboxToken = tokenData.token;
+
+      setStatus('Finding a registered notification ID for the Sandbox test account…');
+      const ipnResponse = await fetch('/api/sandbox-ipn-list', {
+        headers: { Authorization: `Bearer ${sandboxToken}` }, cache: 'no-store',
+      });
+      const ipnData = await ipnResponse.json();
+      if (!ipnResponse.ok) throw new Error(ipnData.error || 'Could not load registered Sandbox IPNs.');
+      if (!Array.isArray(ipnData.ipns) || ipnData.ipns.length === 0) {
+        sandboxToken = '';
+        throw new Error('No registered IPN was found for these Sandbox credentials. Register a Sandbox IPN first, then prepare again.');
+      }
+
+      ipnSelect.replaceChildren();
+      for (const ipn of ipnData.ipns) {
+        if (typeof ipn.ipn_id !== 'string' || !ipn.ipn_id) continue;
+        const option = document.createElement('option');
+        option.value = ipn.ipn_id;
+        option.textContent = `${ipn.url || 'Registered IPN'}${ipn.created_date ? ` · ${ipn.created_date}` : ''}`;
+        ipnSelect.append(option);
+      }
+      if (!ipnSelect.options.length) throw new Error('Pesapal returned no usable Sandbox notification IDs.');
+      ipnSelect.disabled = false;
+      ipnWrap.hidden = false;
+
+      const order = JSON.parse(requestEditor.value);
+      order.id = `DEMO-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+      order.notification_id = ipnSelect.value;
+      requestEditor.value = JSON.stringify(order, null, 2);
+      sendButton.disabled = false;
+      setStatus('Sandbox request is ready. Review the sample, then send when you’re ready.', 'success');
+    } catch (error) {
+      sandboxToken = '';
+      setStatus(error.message, 'error');
+    } finally {
+      credentials.consumer_key = '';
+      credentials.consumer_secret = '';
+      prepareButton.disabled = false;
+    }
+  });
+
+  ipnSelect.addEventListener('change', () => {
+    try {
+      const order = JSON.parse(requestEditor.value);
+      order.notification_id = ipnSelect.value;
+      requestEditor.value = JSON.stringify(order, null, 2);
+    } catch {
+      setStatus('The request body is not valid JSON. Correct it before sending.', 'error');
+    }
+  });
+
+  submitOrderPlayground.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!sandboxToken) {
+      setStatus('Prepare a fresh Sandbox request before sending.', 'error');
+      sendButton.disabled = true;
+      return;
+    }
+    let order;
+    try {
+      order = JSON.parse(requestEditor.value);
+    } catch {
+      setStatus('The request body must be valid JSON.', 'error');
+      return;
+    }
+
+    sendButton.disabled = true;
+    prepareButton.disabled = true;
+    resultPanel.hidden = true;
+    checkoutLink.hidden = true;
+    setStatus('Sending this order to Pesapal Sandbox…');
+    const requestToken = sandboxToken;
+    sandboxToken = '';
+    try {
+      const response = await fetch('/api/submit-sandbox-order', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+        body: JSON.stringify({ token: requestToken, order }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Pesapal Sandbox rejected this order request.');
+      const result = data.result;
+      responseOutput.textContent = JSON.stringify(result, null, 2);
+      resultPanel.hidden = false;
+      if (typeof result?.redirect_url === 'string') {
+        try {
+          const checkout = new URL(result.redirect_url);
+          if (checkout.protocol === 'https:' && checkout.hostname === 'cybqa.pesapal.com') {
+            checkoutLink.href = checkout.href;
+            checkoutLink.hidden = false;
+          }
+        } catch { /* Keep the response visible without creating an unverified external link. */ }
+      }
+      const rejected = Boolean(result?.error) || (result?.status != null && String(result.status) !== '200');
+      const providerMessage = typeof result?.error?.message === 'string' ? result.error.message : '';
+      setStatus(rejected ? (providerMessage || 'Pesapal returned an error response. Review the Sandbox response below.') : 'Pesapal Sandbox returned a response. The test token has been cleared.', rejected ? 'error' : 'success');
+    } catch (error) {
+      setStatus(error.message, 'error');
+    } finally {
+      prepareButton.disabled = false;
+      sendButton.disabled = true;
+    }
+  });
+}
 
 async function initializeAssistant() {
   const panel = document.querySelector('#assistant-panel');

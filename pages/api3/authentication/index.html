@@ -72,6 +72,18 @@
     <div class="auth-flow-step"><span class="flow-icon flow-token">&#9671;</span><span><small>RESPONSE</small><strong>Bearer token</strong></span></div>
   </div>
 </section>
+<section class="auth-token-tool" aria-labelledby="auth-token-tool-title">
+    <div class="auth-token-tool-heading"><span class="auth-token-tool-icon" aria-hidden="true">&#8594;</span><div><p class="auth-eyebrow">SANDBOX QUICK TEST</p><h4 id="auth-token-tool-title">Get a sandbox bearer token</h4></div></div>
+    <p>Load Pesapal's official sandbox credentials, then request a short-lived token. This tool sends credentials to Pesapal's Sandbox endpoint only; do not enter live credentials here.</p>
+    <button class="auth-load-sandbox" id="auth-load-sandbox" type="button">Load official sandbox credentials</button>
+    <form id="auth-token-form" autocomplete="off">
+      <div class="auth-token-fields"><label>consumer_key<input name="consumer_key" type="password" autocomplete="off" spellcheck="false" required disabled/></label><label>consumer_secret<input name="consumer_secret" type="password" autocomplete="new-password" spellcheck="false" required disabled/></label></div>
+      <button class="auth-token-submit" type="submit" disabled>Request sandbox bearer token</button>
+      <p class="auth-token-status" id="auth-token-status" role="status" aria-live="polite">Load the official sandbox credentials to begin.</p>
+      <div class="auth-token-result" id="auth-token-result" hidden><div><strong>Bearer token</strong><button class="auth-token-copy" type="button">Copy token</button></div><pre><code data-token-output></code></pre><p data-token-expiry></p></div>
+    </form>
+    <p class="auth-token-privacy">Credentials are fetched from Pesapal only when requested, used for this sandbox request, and cleared from the form afterward. The token is shown here and is not stored.</p>
+  </section>
 <section class="auth-section" aria-labelledby="auth-token-url-heading">
   <div class="auth-section-heading"><span class="auth-section-number">02</span><div><p class="auth-eyebrow">TOKEN GENERATION API</p><h3 id="auth-token-url-heading">Token generation URLs</h3></div></div>
   <p class="auth-exact-copy">The URL to our token generation API is either:</p>

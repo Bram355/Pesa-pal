@@ -3,6 +3,32 @@
 .api3-submitorder-page .api3-hero-inner{position:relative;z-index:1}.api3-submitorder-page .api3-hero h1{max-width:900px}
 .api3-submitorder-page .submitorder-content{display:grid;gap:1.25rem;min-width:0}
 .api3-submitorder-page .submitorder-intro,.api3-submitorder-page .submitorder-section{background:#fff;border:1px solid #e1eaf3;border-radius:18px;box-shadow:0 12px 34px rgba(17,48,82,.05);padding:clamp(1.1rem,2.4vw,1.85rem)}
+.api3-submitorder-page .submitorder-playground{background:linear-gradient(145deg,#f2fbf8,#fff 68%);border:1px solid #b8e2d3;border-radius:18px;box-shadow:0 14px 34px rgba(14,102,76,.08);padding:clamp(1.1rem,2.4vw,1.85rem)}
+.api3-submitorder-page .submitorder-playground-head{align-items:center;display:flex;gap:.85rem;margin-bottom:.65rem}
+.api3-submitorder-page .submitorder-playground-icon{align-items:center;background:linear-gradient(135deg,#0e9d72,#28ba93);border-radius:12px;box-shadow:0 6px 14px rgba(22,151,111,.22);color:#fff;display:flex;flex:0 0 2.8rem;font-size:1.2rem;height:2.8rem;justify-content:center}
+.api3-submitorder-page .submitorder-playground-head p{color:#07845c;font-size:.68rem;font-weight:850;letter-spacing:.12em;margin:0 0 .25rem}
+.api3-submitorder-page .submitorder-playground-head h3{color:#143b32;font-size:1.2rem;margin:0}
+.api3-submitorder-page .submitorder-playground-copy,.api3-submitorder-page .submitorder-playground-footnote{color:#526c64;font-size:.84rem;line-height:1.7}
+.api3-submitorder-page .submitorder-prepare,.api3-submitorder-page .submitorder-send{background:#09845f;border:1px solid #087b59;border-radius:8px;color:#fff;cursor:pointer;font-size:.84rem;font-weight:800;padding:.72rem 1rem}
+.api3-submitorder-page .submitorder-prepare:hover,.api3-submitorder-page .submitorder-send:hover:not(:disabled){background:#066c4d}
+.api3-submitorder-page .submitorder-prepare:disabled,.api3-submitorder-page .submitorder-send:disabled{cursor:not-allowed;opacity:.52}
+.api3-submitorder-page .submitorder-playground-status{color:#43665b;font-size:.82rem;line-height:1.6;min-height:1.3em}
+.api3-submitorder-page .submitorder-playground-status[data-state="error"]{color:#a13b32}.api3-submitorder-page .submitorder-playground-status[data-state="success"]{color:#087b54}
+.api3-submitorder-page .submitorder-ipn-choice{margin:.8rem 0}.api3-submitorder-page .submitorder-ipn-choice[hidden]{display:none!important}
+.api3-submitorder-page .submitorder-ipn-choice label,.api3-submitorder-page .submitorder-json-label{color:#24483c;display:block;font-size:.82rem;font-weight:800;margin-bottom:.5rem}
+.api3-submitorder-page .submitorder-ipn-choice select{background:#fff;border:1px solid #cfe2d9;border-radius:7px;color:#31574b;font-size:.82rem;max-width:100%;padding:.65rem;width:100%}
+.api3-submitorder-page .submitorder-json-label small{color:#6a8077;display:block;font-size:.75rem;font-weight:450;margin-top:.25rem}
+.api3-submitorder-page #submitorder-json{background:#102333;border:1px solid #1c4053;border-radius:10px;color:#e4f1f6;display:block;font:12px/1.7 Consolas,ui-monospace,monospace;min-height:440px;overflow:auto;padding:1rem;resize:vertical;tab-size:2;width:100%}
+.api3-submitorder-page #submitorder-json:focus-visible{outline:3px solid #4ecaa2;outline-offset:2px}
+.api3-submitorder-page .submitorder-send{margin-top:.85rem}.api3-submitorder-page .submitorder-playground-result{background:#fff;border:1px solid #d6e6df;border-radius:11px;margin-top:1rem;overflow:hidden;padding:1rem}
+.api3-submitorder-page .submitorder-playground-result[hidden]{display:none!important}
+.api3-submitorder-page .submitorder-result-head{align-items:center;display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between}
+.api3-submitorder-page .submitorder-result-head strong{color:#24483c;font-size:.85rem}
+.api3-submitorder-page .submitorder-result-head a{background:#e7f8f0;border:1px solid #bce4d0;border-radius:7px;color:#08764f;font-size:.78rem;font-weight:800;padding:.55rem .7rem;text-decoration:none}
+.api3-submitorder-page .submitorder-result-head a[hidden]{display:none!important}
+.api3-submitorder-page .submitorder-playground-result pre{background:#102333;border-radius:8px;color:#e4f1f6;font:11px/1.7 Consolas,ui-monospace,monospace;margin:.8rem 0 0;max-height:500px;overflow:auto;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.api3-submitorder-page .submitorder-playground-footnote{color:#71857e;font-size:.73rem;margin:.85rem 0 0}
+.api3-submitorder-page .submitorder-playground-footnote a{color:#087b59;font-weight:750}
 .api3-submitorder-page .submitorder-intro{border-top:4px solid #2b8ddd}
 .api3-submitorder-page .submitorder-eyebrow,.api3-submitorder-page .submitorder-section-title small,.api3-submitorder-page .submitorder-auth small{color:#1e70b7;font-size:.7rem;font-style:normal;font-weight:850;letter-spacing:.12em}
 .api3-submitorder-page .submitorder-eyebrow{align-items:center;display:flex;gap:.55rem;margin:0 0 .65rem}
@@ -40,3 +66,4 @@
 .api3-submitorder-page .submitorder-warning>strong{color:#8a5b0b}.api3-submitorder-page .submitorder-warning p{color:#65583f;line-height:1.7;margin:.45rem 0 0}
 .api3-submitorder-page .submitorder-page-nav{margin-top:.2rem}
 @media(max-width:700px){.api3-submitorder-page .submitorder-endpoint-grid{grid-template-columns:1fr}.api3-submitorder-page .submitorder-flow{align-items:flex-start;flex-direction:column}.api3-submitorder-page .submitorder-flow>i{display:none}.api3-submitorder-page .submitorder-table-wrap table{min-width:680px}}
+@media(max-width:620px){.api3-submitorder-page #submitorder-json{font-size:10px;min-height:380px;padding:.75rem}.api3-submitorder-page .submitorder-result-head{align-items:flex-start;flex-direction:column}}

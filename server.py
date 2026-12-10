@@ -2,7 +2,10 @@
 
 import html
 import json
+import math
 import os
+import re
+import uuid
 import urllib.error
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -88,6 +91,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
         if route == "/api/sandbox-credentials":
             self._sandbox_credentials()
             return
+        if route == "/api/sandbox-ipn-list":
+            self._sandbox_ipn_list()
+            return
         self._serve_path(head_only=False)
 
     def _sandbox_credentials(self):
@@ -111,8 +117,14 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         route = urlsplit(self.path).path
+        if route == "/api/request-sandbox-token":
+            self._request_sandbox_token()
+            return
         if route == "/api/register-ipn":
             self._register_ipn()
+            return
+        if route == "/api/submit-sandbox-order":
+            self._submit_sandbox_order()
             return
         if route != "/api/chat":
             self._json(404, {"error": "Not found"})
@@ -189,6 +201,167 @@ class PortalHandler(SimpleHTTPRequestHandler):
             self._json(200, {"answer": answer, "sources": sources})
         except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
             self._json(502, {"error": "The AI service could not answer right now. Please try again."})
+
+    def _request_sandbox_token(self):
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if size < 1 or size > 4096:
+                self._json(413 if size > 4096 else 400, {"error": "Request size is invalid."})
+                return
+            payload = json.loads(self.rfile.read(size))
+            if not isinstance(payload, dict):
+                raise ValueError()
+            consumer_key = payload.get("consumer_key")
+            consumer_secret = payload.get("consumer_secret")
+            if not isinstance(consumer_key, str) or not consumer_key.strip() or len(consumer_key) > 1024:
+                raise ValueError()
+            if not isinstance(consumer_secret, str) or not consumer_secret.strip() or len(consumer_secret) > 1024:
+                raise ValueError()
+        except (ValueError, TypeError, json.JSONDecodeError):
+            self._json(400, {"error": "Load valid sandbox credentials and try again."})
+            return
+
+        request_body = json.dumps({
+            "consumer_key": consumer_key.strip(),
+            "consumer_secret": consumer_secret.strip(),
+        }).encode("utf-8")
+        request = urllib.request.Request(
+            "https://cybqa.pesapal.com/pesapalv3/api/Auth/RequestToken",
+            data=request_body,
+            headers={"Accept": "application/json", "Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                result = json.loads(response.read())
+            if not isinstance(result, dict) or not isinstance(result.get("token"), str) or not result["token"]:
+                self._json(502, {
+                    "error": "Pesapal did not issue a sandbox token. Reload the official credentials and try again.",
+                    "status": result.get("status") if isinstance(result, dict) else None,
+                })
+                return
+            self._json(200, {
+                "token": result["token"],
+                "expiryDate": result.get("expiryDate"),
+                "status": result.get("status"),
+                "message": result.get("message"),
+            })
+        except urllib.error.HTTPError as error:
+            self._json(502, {"error": f"Pesapal sandbox authentication failed (HTTP {error.code}). Reload the official credentials and try again."})
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
+            self._json(502, {"error": "Could not reach Pesapal's sandbox authentication service. Try again shortly."})
+
+    def _sandbox_ipn_list(self):
+        authorization = self.headers.get("Authorization", "")
+        token = authorization[7:].strip() if authorization.lower().startswith("bearer ") else ""
+        if not token or len(token) > 8192:
+            self._json(401, {"error": "Prepare a Sandbox token before loading registered IPNs."})
+            return
+        try:
+            ipns = self._fetch_sandbox_ipns(token)
+            safe_ipns = [
+                {"url": item.get("url"), "ipn_id": item.get("ipn_id"), "created_date": item.get("created_date")}
+                for item in ipns
+                if isinstance(item, dict) and isinstance(item.get("ipn_id"), str)
+            ]
+            self._json(200, {"ipns": safe_ipns})
+        except urllib.error.HTTPError as error:
+            self._json(502, {"error": f"Pesapal could not load registered Sandbox IPNs (HTTP {error.code}). Prepare a fresh token and retry."})
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
+            self._json(502, {"error": "Could not load registered Sandbox IPNs. Try again shortly."})
+
+    @staticmethod
+    def _fetch_sandbox_ipns(token):
+        request = urllib.request.Request(
+            "https://cybqa.pesapal.com/pesapalv3/api/URLSetup/GetIpnList",
+            headers={"Accept": "application/json", "Content-Type": "application/json", "Authorization": "Bearer " + token},
+            method="GET",
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:
+            data = json.loads(response.read())
+        if isinstance(data, list):
+            return data
+        if isinstance(data, dict) and isinstance(data.get("ipns"), list):
+            return data["ipns"]
+        raise ValueError("Unexpected Sandbox IPN list response")
+
+    def _submit_sandbox_order(self):
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if size < 1 or size > 16000:
+                self._json(413 if size > 16000 else 400, {"error": "Request size is invalid."})
+                return
+            payload = json.loads(self.rfile.read(size))
+            if not isinstance(payload, dict):
+                raise ValueError()
+            token = payload.get("token")
+            order = payload.get("order")
+            if not isinstance(token, str) or not token.strip() or len(token) > 8192:
+                raise ValueError()
+            if not isinstance(order, dict):
+                raise ValueError()
+            allowed = {"id", "currency", "amount", "description", "redirect_mode", "callback_url", "cancellation_url", "notification_id", "branch", "billing_address"}
+            if set(order) - allowed:
+                raise ValueError()
+            if not isinstance(order.get("id"), str) or not re.fullmatch(r"[A-Za-z0-9._:-]{1,50}", order["id"]):
+                raise ValueError()
+            if not isinstance(order.get("currency"), str) or not order["currency"].strip() or len(order["currency"]) > 10:
+                raise ValueError()
+            amount = order.get("amount")
+            if isinstance(amount, bool) or not isinstance(amount, (int, float)) or not math.isfinite(amount) or amount <= 0:
+                raise ValueError()
+            if not isinstance(order.get("description"), str) or not order["description"].strip() or len(order["description"]) > 100:
+                raise ValueError()
+            if order.get("redirect_mode", "") not in {"", "TOP_WINDOW", "PARENT_WINDOW"}:
+                raise ValueError()
+            for url_key in ("callback_url", "cancellation_url"):
+                value = order.get(url_key, "")
+                if url_key == "callback_url" and (not isinstance(value, str) or not value):
+                    raise ValueError()
+                if value:
+                    parsed = urlsplit(value)
+                    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                        raise ValueError()
+            notification_id = order.get("notification_id")
+            if not isinstance(notification_id, str):
+                raise ValueError()
+            uuid.UUID(notification_id)
+            billing = order.get("billing_address")
+            if not isinstance(billing, dict):
+                raise ValueError()
+            billing_fields = {"phone_number", "email_address", "country_code", "first_name", "middle_name", "last_name", "line_1", "line_2", "city", "state", "postal_code", "zip_code"}
+            if set(billing) - billing_fields:
+                raise ValueError()
+            if not any(isinstance(billing.get(field), str) and billing[field].strip() for field in ("phone_number", "email_address")):
+                raise ValueError()
+            if any(not isinstance(value, (str, int)) or len(str(value)) > 500 for value in billing.values()):
+                raise ValueError()
+            if "branch" in order and (not isinstance(order["branch"], str) or len(order["branch"]) > 100):
+                raise ValueError()
+        except (ValueError, TypeError, KeyError, OverflowError, json.JSONDecodeError):
+            self._json(400, {"error": "Check the Sandbox request body. Required fields, URL formats, and the registered notification_id must be valid."})
+            return
+
+        try:
+            ipns = self._fetch_sandbox_ipns(token.strip())
+            if not any(isinstance(item, dict) and item.get("ipn_id") == notification_id for item in ipns):
+                self._json(400, {"error": "This notification_id is not registered for the Sandbox test account. Prepare the request again and select a listed IPN."})
+                return
+            request = urllib.request.Request(
+                "https://cybqa.pesapal.com/pesapalv3/api/Transactions/SubmitOrderRequest",
+                data=json.dumps(order).encode("utf-8"),
+                headers={"Accept": "application/json", "Content-Type": "application/json", "Authorization": "Bearer " + token.strip()},
+                method="POST",
+            )
+            with urllib.request.urlopen(request, timeout=25) as response:
+                result = json.loads(response.read())
+            if not isinstance(result, dict):
+                raise ValueError("Unexpected SubmitOrderRequest response")
+            self._json(200, {"result": result})
+        except urllib.error.HTTPError as error:
+            self._json(502, {"error": f"Pesapal Sandbox rejected the order request (HTTP {error.code}). Prepare a fresh request and review its fields."})
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
+            self._json(502, {"error": "Could not complete the order request with Pesapal Sandbox. Prepare again and retry."})
 
     def _register_ipn(self):
         try:
