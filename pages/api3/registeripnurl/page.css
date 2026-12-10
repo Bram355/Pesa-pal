@@ -1,0 +1,139 @@
+/* RegisterIPNURL layout, scoped to this page for isolated review. */
+.api3-ipn-registration .api3-hero { position: relative; overflow: hidden; padding: 29px 30px 42px; background: radial-gradient(ellipse at 83% 55%,rgba(39,126,187,.25),transparent 24rem),linear-gradient(115deg,#07182f 0%,#0b2548 58%,#0d3157 100%); }
+.api3-ipn-registration .api3-hero::after { position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: linear-gradient(90deg,transparent,rgba(81,216,208,.45),transparent); content: ""; }
+.api3-ipn-registration .api3-hero-inner { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 165px; column-gap: 38px; align-items: center; }
+.api3-ipn-registration .api3-breadcrumbs { grid-column: 1 / -1; }
+.api3-ipn-registration .api3-kicker { color: #72e7db; }
+.api3-ipn-registration .api3-hero h1 { margin-top: 10px; }
+.api3-ipn-registration .api3-hero p { max-width: 680px; font-size: 14px; }
+.ipn-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 19px; color: #d5e3f2; font-size: 10px; }
+.ipn-method { padding: 5px 9px; border: 1px solid rgba(114,231,219,.42); border-radius: 5px; color: #80eee2; background: rgba(54,181,168,.1); font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.ipn-hero-mark { position: relative; display: grid; width: 125px; height: 125px; place-items: center; justify-self: center; border: 1px solid rgba(105,222,215,.27); border-radius: 50%; box-shadow: 0 0 0 16px rgba(81,216,208,.035),0 0 0 34px rgba(81,216,208,.025); }
+.ipn-mark-ring { position: absolute; inset: 14px; border: 1px dashed rgba(165,205,229,.34); border-radius: 50%; }
+.ipn-mark-core { display: grid; width: 69px; height: 69px; place-items: center; border: 1px solid rgba(122,233,222,.58); border-radius: 21px; color: #8ceee3; background: radial-gradient(circle at 40% 30%,#194d72,#0b2545 78%); box-shadow: 0 0 30px rgba(54,201,194,.15); font: 800 16px var(--font-display); letter-spacing: .08em; }
+.ipn-mark-dot { position: absolute; top: 7px; right: 17px; width: 10px; height: 10px; border: 2px solid #0b2548; border-radius: 50%; background: #49d9c7; box-shadow: 0 0 0 4px rgba(73,217,199,.12); }
+.api3-ipn-layout { grid-template-columns: 220px minmax(0,1fr); gap: 30px; }
+.api3-ipn-registration .api3-sidebar { top: 22px; border-radius: 12px; box-shadow: 0 12px 30px rgba(14,38,66,.045); }
+.api3-ipn-content { display: grid; gap: 14px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.ipn-intro-card,.ipn-section { min-width: 0; padding: clamp(22px,3vw,32px); border: 1px solid #e3eaf1; border-radius: 13px; background: #fff; box-shadow: 0 10px 28px rgba(18,43,74,.035); }
+.ipn-section-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 17px; color: #788ba1; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+.ipn-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #31bdae; box-shadow: 0 0 0 4px #e4f7f4; }
+.api3-ipn-content h2 { margin: 0 0 14px; color: #122743; font: 700 clamp(19px,2.5vw,26px)/1.32 var(--font-display); letter-spacing: -.55px; }
+.api3-ipn-content h2 code { font-size: .67em; vertical-align: 3px; }
+.api3-ipn-content h3 { color: #152d4b; }
+.api3-ipn-content p,.api3-ipn-content li { color: #53667c; font-size: 11px; line-height: 1.75; }
+.api3-ipn-content p { max-width: 860px; }
+.api3-ipn-content .ipn-reason-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 12px 0 17px; padding: 0; list-style: none; }
+.ipn-reason-grid li { position: relative; min-height: 55px; padding: 11px 12px 11px 31px; border: 1px solid #e7edf2; border-radius: 8px; background: #fbfcfd; }
+.ipn-reason-grid li::before { position: absolute; top: 14px; left: 12px; width: 8px; height: 8px; border: 2px solid #48bdb5; border-radius: 50%; content: ""; }
+.ipn-public-note { display: grid; grid-template-columns: 27px minmax(0,1fr); gap: 10px; margin-top: 18px; padding: 14px; border: 1px solid #f0e0b8; border-radius: 9px; background: #fffaf0; }
+.ipn-note-icon { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 7px; color: #8a6418; background: #f8ebc8; font: 800 12px var(--font-display); }
+.api3-ipn-content .ipn-public-note p { margin: 0; color: #75633e; font-size: 10px; }
+.ipn-required-strip { display: grid; grid-template-columns: 31px minmax(0,1fr); gap: 11px; align-items: start; margin-top: 12px; padding: 14px; border: 1px solid #d7e7ef; border-radius: 9px; background: linear-gradient(100deg,#f1f8fb,#f7fbfd); }
+.ipn-required-number { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; color: #23617a; background: #dff0f4; font: 800 9px var(--font-display); }
+.api3-ipn-content .ipn-required-strip p { margin: 0; color: #4e6578; font-size: 10px; }
+.ipn-required-strip strong { color: #1d3f5d; }
+.ipn-heading { display: flex; align-items: center; gap: 11px; margin-bottom: 13px; }
+.ipn-heading > div { min-width: 0; }
+.ipn-section-index { display: grid; width: 33px; height: 33px; flex: none; place-items: center; border-radius: 9px; color: #126d75; background: #e5f7f5; font: 800 10px var(--font-display); }
+.api3-ipn-content .ipn-heading h3 { margin: 3px 0 0; font-size: 16px; }
+.ipn-eyebrow { margin: 0 !important; color: #8899ab !important; font-size: 7px !important; font-weight: 800; letter-spacing: .13em; }
+.ipn-url-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.ipn-url-card { min-width: 0; padding: 14px; border: 1px solid #e3eaf1; border-radius: 9px; background: #fbfcfe; }
+.ipn-url-label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #203955; font-size: 10px; font-weight: 800; }
+.ipn-url-label span { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #e3a437; box-shadow: 0 0 0 4px #fff4df; }
+.ipn-live-card .ipn-url-label span { background: #2bb890; box-shadow: 0 0 0 4px #e5f8f1; }
+.ipn-url-card code { display: block; padding: 7px 8px; border-radius: 5px; color: #194f7e; background: #eef4fa; font-size: clamp(8px,1vw,10px); overflow-wrap: anywhere; }
+.ipn-bearer-card { display: flex; align-items: center; gap: 10px; margin: 3px 0 14px; padding: 11px 12px; border: 1px solid #dce8f0; border-radius: 8px; background: #f6faff; }
+.ipn-bearer-icon { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border-radius: 8px; color: #1e5d89; background: #e1edf8; font: 800 11px var(--font-display); }
+.api3-ipn-content .ipn-bearer-card p { flex: 1; margin: 0; font-size: 9px; }
+.ipn-bearer-card p strong { color: #244562; }
+.ipn-bearer-card a { flex: none; font-size: 9px; font-weight: 700; text-decoration: none; }
+.ipn-table-wrap { width: 100%; overflow: auto; border: 1px solid #e2e9f0; border-radius: 8px; }
+.ipn-table-wrap table { width: 100%; min-width: 430px; border-collapse: collapse; font-size: 9px; }
+.ipn-table-wrap th,.ipn-table-wrap td { padding: 9px 10px; border-bottom: 1px solid #e9eef3; text-align: left; line-height: 1.5; vertical-align: top; }
+.ipn-table-wrap th { color: #526981; background: #f4f7fa; font-size: 8px; font-weight: 800; }
+.ipn-table-wrap tr:last-child td { border-bottom: 0; }
+.ipn-table-wrap td:first-child { color: #1c3c60; font-weight: 700; overflow-wrap: anywhere; }
+.ipn-table-wrap code { padding: 2px 4px; border-radius: 4px; color: #1a5485; background: #eef4fa; font: 9px/1.5 Consolas,monospace; }
+.ipn-required-chip { padding: 3px 6px; border-radius: 99px; color: #186c69; background: #e9f7f3; font-size: 7px; font-weight: 700; white-space: nowrap; }
+.ipn-request-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 13px; align-items: start; }
+.api3-ipn-content .ipn-code { min-width: 0; margin: 0; }
+.api3-ipn-content .ipn-code pre { font-size: 10px; }
+.ipn-response-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 13px; align-items: start; }
+.api3-ipn-content .ipn-source-note { margin: 8px 0 0; color: #7c7180; font-size: 8px; }
+.ipn-sample-column { display: grid; gap: 12px; min-width: 0; }
+.ipn-forms-card { padding: 14px; border: 1px solid #dce7ef; border-radius: 9px; background: #f7fafc; }
+.api3-ipn-content .ipn-forms-card h4 { margin: 4px 0 7px; color: #1b3552; font: 700 13px var(--font-display); }
+.api3-ipn-content .ipn-forms-card p:not(.ipn-eyebrow) { margin-bottom: 11px; font-size: 9px; }
+.ipn-forms-card a { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; padding: 9px 10px; border: 1px solid #dce6ee; border-radius: 6px; color: #1c5d9f; background: #fff; font-size: 8px; font-weight: 700; text-decoration: none; }
+.ipn-forms-card a:hover { border-color: #a8c5e0; background: #f2f8fd; }
+.ipn-page-nav { margin-top: 0; padding: 15px 4px 0; }
+.ipn-page-nav .api3-page-prev span,.ipn-page-nav .api3-page-next span { font-size: 10px; }
+.api3-ipn-content .api3-meta { margin: 3px 0 0; }
+@media(max-width:850px) {
+  .api3-ipn-registration .api3-hero { padding: 24px 20px 37px; }
+  .api3-ipn-registration .api3-hero-inner { grid-template-columns: minmax(0,1fr) 104px; column-gap: 20px; }
+  .ipn-hero-mark { width: 88px; height: 88px; }
+  .ipn-mark-ring { inset: 10px; }
+  .ipn-mark-core { width: 52px; height: 52px; border-radius: 16px; font-size: 12px; }
+  .api3-ipn-layout { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .api3-ipn-content { gap: 12px; }
+}
+@media(max-width:600px) {
+  .api3-ipn-registration .api3-hero-inner { grid-template-columns: minmax(0,1fr); }
+  .api3-ipn-registration .api3-breadcrumbs { grid-column: 1; flex-wrap: wrap; row-gap: 5px; }
+  .ipn-hero-mark { display: none; }
+  .ipn-reason-grid,.ipn-url-grid,.ipn-request-grid,.ipn-response-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .ipn-bearer-card { flex-wrap: wrap; }
+  .ipn-bearer-card a { margin-left: 39px; }
+}
+.ipn-form-switcher{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.ipn-form-choice{display:inline-flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid #dce6ee;border-radius:7px;color:#47617d;background:#fff;font:700 9px var(--font-body);cursor:pointer;transition:border-color .18s,background .18s,color .18s}
+.ipn-form-choice span{padding:3px 5px;border-radius:4px;color:#8292a3;background:#f0f4f7;font-size:7px;letter-spacing:.08em}
+.ipn-form-choice:hover{border-color:#a8c5e0}
+.ipn-form-choice.is-selected{border-color:#1f6997;color:#174f6c;background:#eef8f8;box-shadow:0 0 0 2px rgba(45,156,160,.08)}
+.ipn-form-choice.is-selected span{color:#16716f;background:#dff3ef}
+.ipn-form-host-note{display:flex;align-items:center;gap:10px;margin:12px 0;padding:11px 13px;border:1px solid #d8e8ec;border-radius:8px;background:#f4fafb}
+.ipn-form-host-icon{display:grid;width:27px;height:27px;flex:none;place-items:center;border-radius:8px;color:#fff;background:#e96848;font:800 11px var(--font-display)}
+.api3-ipn-content .ipn-form-host-note p{margin:0;color:#5d7181;font-size:9px;line-height:1.55}
+.ipn-form-host-note strong{color:#24465b}
+.ipn-embedded-form{overflow:hidden;min-height:500px;border:1px solid #dce5ec;border-radius:9px;background:#fff}
+.ipn-embedded-form iframe{display:block;width:100%;height:610px;border:0;background:#fff}
+.ipn-form-fallback{margin:10px 0 0!important;color:#75879a!important;font-size:9px!important}
+.ipn-form-fallback a{font-weight:700}
+@media(max-width:600px){.ipn-form-switcher{display:grid;grid-template-columns:1fr 1fr}.ipn-form-choice{justify-content:space-between;padding:9px}.ipn-embedded-form{min-height:620px}.ipn-embedded-form iframe{height:700px}}
+.ipn-registration-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:17px;border:1px solid #e0e8ee;border-radius:9px;background:#fff}
+.ipn-form-field{display:grid;gap:6px;color:#314d67;font-size:9px;font-weight:700}
+.ipn-form-field>span{display:flex;align-items:center;gap:5px}
+.ipn-form-field input,.ipn-form-field select{width:100%;min-height:39px;padding:9px 10px;border:1px solid #d8e2eb;border-radius:6px;outline:0;color:#172f4b;background:#fff;font:11px var(--font-body)}
+.ipn-form-field input:focus,.ipn-form-field select:focus{border-color:#4b99bd;box-shadow:0 0 0 3px rgba(59,153,187,.13)}
+.ipn-form-field input::placeholder{color:#a2afbc}
+.ipn-url-field{grid-column:1/-1}
+.ipn-form-submit-row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:2px}
+.ipn-submit-button{display:inline-flex;min-height:40px;align-items:center;gap:14px;padding:0 14px;border:0;border-radius:7px;color:#fff;background:#126c83;font:700 10px var(--font-body);cursor:pointer;transition:background .18s,transform .18s}
+.ipn-submit-button:hover{transform:translateY(-1px);background:#0b536a}
+.ipn-submit-button:disabled{opacity:.6;cursor:wait;transform:none}
+.api3-ipn-content .ipn-submit-status{margin:0;color:#65798b;font-size:9px}
+.ipn-registration-result{grid-column:1/-1;padding:13px;border:1px solid #bfe3d6;border-radius:8px;color:#265c4d;background:#f0faf6;font-size:10px}
+.ipn-registration-result[hidden]{display:none}
+.api3-ipn-content .ipn-registration-result p{margin:0 0 8px;color:#265c4d;font-size:10px}
+.ipn-registration-result strong{display:block;margin-bottom:5px;color:#376c5c;font-size:8px;text-transform:uppercase;letter-spacing:.08em}
+.ipn-registration-result code{display:inline-block;padding:7px 9px;border:1px solid #cbe8dc;border-radius:5px;color:#194f42;background:#fff;font:10px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.ipn-form-choice:focus-visible,.ipn-submit-button:focus-visible{outline:3px solid #58bfc7;outline-offset:3px}
+.ipn-embedded-form,.ipn-form-fallback{display:none!important}
+@media(max-width:600px){.ipn-registration-form{grid-template-columns:minmax(0,1fr);padding:13px}.ipn-url-field,.ipn-form-submit-row,.ipn-registration-result{grid-column:1}}
+.ipn-official-forms{margin-top:12px;border:1px solid #e3eaf1;border-radius:8px;background:#fbfcfe}
+.ipn-official-forms summary{padding:11px 13px;color:#3f5c76;font-size:9px;font-weight:700;cursor:pointer;list-style:none}
+.ipn-official-forms summary::-webkit-details-marker{display:none}
+.ipn-official-forms summary::after{content:'+';float:right;color:#378399;font-size:14px;line-height:10px}
+.ipn-official-forms[open] summary::after{content:'-'}
+.api3-ipn-content .ipn-official-forms>p{margin:0;padding:0 13px 7px;color:#718396;font-size:9px}
+.ipn-official-form-links{display:flex;flex-wrap:wrap;gap:8px;padding:0 13px 13px}
+.ipn-official-form-links a{display:inline-flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #dce6ee;border-radius:6px;color:#1c5d9f;background:#fff;font-size:8px;font-weight:700;text-decoration:none}
+.ipn-official-form-links a:hover{border-color:#a8c5e0;background:#f2f8fd}
+.ipn-hero-action{display:inline-flex;align-items:center;gap:7px;margin-left:3px;padding:7px 10px;border:1px solid rgba(114,231,219,.44);border-radius:6px;color:#8ceee3;font-size:9px;font-weight:800;text-decoration:none;transition:background .18s,border-color .18s}
+.ipn-hero-action:hover{border-color:#8ceee3;background:rgba(70,207,194,.12)}
+.ipn-registration-portal{border-color:#c9e4e6;box-shadow:0 12px 30px rgba(30,111,125,.08)}
+.ipn-registration-portal .ipn-heading{margin-bottom:10px}
+@media(max-width:600px){.ipn-hero-meta{align-items:flex-start}.ipn-hero-action{margin-left:0}}

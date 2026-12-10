@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>SubmitOrderRequest - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/api3/submitorderrequest/page.css"/></head><body class="api3-page api3-submitorder-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>SubmitOrderRequest</span></div><span class="api3-kicker">PESAPAL API 3.0 &middot; JSON</span><h1>Submit Order Request Endpoint - Post Request</h1><p>Create a payment request after you receive a bearer token.</p></div></section><main id="main" class="api3-layout api3-submitorder-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest" aria-current="page">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content submitorder-content"><section class="submitorder-intro">
+  <span class="submitorder-eyebrow"><i></i> PAYMENT REQUEST</span>
+  <h2>Submit Order Request Endpoint - <code>Post Request</code></h2>
+  <p>Once you have received the bearer token, the next step will be the actual request to create a payment request.</p>
+  <p>A good example would be a case where the customer has clicked pay now button on your website. At this point, you call the SubmitOrderRequest and in return you will get a response which contains a payment redirect URL which you then redirect the customer to or load the URL as an iframe within your site in case you don’t want to redirect the customer off your application.</p>
+  <p>The payment URL will contain the payment methods presented to the customer by Pesapal. After the customer has made the payment, they will be redirected to your callback URL which you will have already provided to us as part of submit order request.</p>
+  <div class="submitorder-flow"><span>POST</span><b>Create order</b><i>→</i><b>Open payment URL</b><i>→</i><b>Callback + IPN</b></div>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-endpoints-title">
+  <div class="submitorder-section-title"><span>01</span><div><small>API ENDPOINT</small><h3 id="submitorder-endpoints-title">Endpoint URLs</h3></div></div>
+  <p>The URL to our SubmitOrderRequest API is either:</p>
+  <div class="submitorder-endpoint-grid">
+    <div class="submitorder-endpoint sandbox"><small>Sandbox / Demo URL</small><code>https://cybqa.pesapal.com/pesapalv3/api/Transactions/SubmitOrderRequest</code></div>
+    <div class="submitorder-endpoint live"><small>Production / Live URL</small><code>https://pay.pesapal.com/v3/api/Transactions/SubmitOrderRequest</code></div>
+  </div>
+  <div class="submitorder-auth"><span aria-hidden="true">↗</span><div><small>AUTHENTICATION</small><p>Bearer Token : Use token generated during authentication.</p><a href="/how-to-integrate/e-commerce/api-30-json/authentication">View Authentication →</a></div></div>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-headers-title">
+  <div class="submitorder-section-title"><span>02</span><div><small>REQUEST SETUP</small><h3 id="submitorder-headers-title">HTTP request headers</h3></div></div>
+  <p>Accept: The response format, which is required for operations with a response body.<br>Content-Type: The request format, which is required for operations with a request body.</p>
+  <div class="submitorder-table-wrap"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>Accept</code></td><td>Required</td><td>Should be set to <code>application/json</code></td></tr>
+    <tr><td><code>Content-Type</code></td><td>Required</td><td>Should be set to <code>application/json</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-params-title">
+  <div class="submitorder-section-title"><span>03</span><div><small>POST BODY</small><h3 id="submitorder-params-title">Request Parameters</h3></div></div>
+  <div class="submitorder-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>id</code></td><td>String</td><td>Required</td><td>This refers to your unique merchant reference generated by your system. <strong>NOTE:</strong> It should be unique at all times for every order request. The reference must only contain alphanumeric characters, dashes (<code>-</code>), underscores (<code>_</code>), dots (<code>.</code>), and colons (<code>:</code>). Spaces and special characters such as <code>@</code>, <code>#</code>, <code>$</code>, <code>%</code>, <code>&amp;</code>, <code>/</code>, <code>\</code>, <code>?</code>, <code>=</code>, or any other unsupported symbols are not allowed. <strong>Maximum - 50 characters</strong></td></tr>
+    <tr><td><code>currency</code></td><td>String</td><td>Required</td><td>This represents the currency you want to charge your customers. ISO Currency Codes</td></tr>
+    <tr><td><code>amount</code></td><td>Float</td><td>Required</td><td>Amount to be processed.</td></tr>
+    <tr><td><code>description</code></td><td>String</td><td>Required</td><td>Represents the description of your order. <strong>Maximum - 100 characters</strong></td></tr>
+    <tr><td><code>redirect_mode</code></td><td>String</td><td>Optional</td><td>Accepts values TOP_WINDOW or PARENT_WINDOW. If left blank, the default value used will be TOP_WINDOW. This parameter allows you to define where your callback URL will be loaded: TOP_WINDOW returns to the topmost window in the hierarchy of windows; PARENT_WINDOW returns the immediate parent of a window.</td></tr>
+    <tr><td><code>callback_url</code></td><td>String</td><td>Required</td><td>A valid URL which Pesapal will redirect your clients to processing the payment.</td></tr>
+    <tr><td><code>cancellation_url</code></td><td>String</td><td>Optional</td><td>A valid URL which Pesapal will redirect your clients to incase they click on cancel request while on the Payment link. If provided, a cancellation link will appear next to the PROCEED button.</td></tr>
+    <tr><td><code>notification_id</code></td><td>Guid</td><td>Required</td><td>This represents an IPN URL which Pesapal will send notifications to after payments have been processed. You are required to register all IPN URLs after which a corresponding notification_id will be generated. Please refer to the <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">IPN URL registration endpoint</a>.</td></tr>
+    <tr><td><code>branch</code></td><td>String</td><td>Optional</td><td>If your business has multiple stores / branches, you can define the name of the store / branch to which this particular payment will be accredited to.</td></tr>
+    <tr><td><code>billing_address</code></td><td>Object</td><td>Required</td><td>Customer Address Object</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-address-title">
+  <div class="submitorder-section-title"><span>04</span><div><small>BILLING ADDRESS</small><h3 id="submitorder-address-title">Customer Address Object</h3></div></div>
+  <div class="submitorder-table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>phone_number</code></td><td>String</td><td>Optional if email address is provided. Mandatory if email address is NOT provided.</td><td>Customer's phone number</td></tr>
+    <tr><td><code>email_address</code></td><td>String</td><td>Optional if phone number is provided. Mandatory if phone number is NOT provided.</td><td>Customer's email address</td></tr>
+    <tr><td><code>country_code</code></td><td>String</td><td>Optional</td><td>2 characters long country code in <a href="https://en.wikipedia.org/wiki/ISO_3166-1" target="_blank" rel="noreferrer">ISO 3166-1</a></td></tr>
+    <tr><td><code>first_name</code></td><td>String</td><td>Optional</td><td>Customer's first name</td></tr>
+    <tr><td><code>middle_name</code></td><td>String</td><td>Optional</td><td>Customer's middle name</td></tr>
+    <tr><td><code>last_name</code></td><td>String</td><td>Optional</td><td>Customer's last name</td></tr>
+    <tr><td><code>line_1</code></td><td>String</td><td>Optional</td><td>Customer's main address</td></tr>
+    <tr><td><code>line_2</code></td><td>String</td><td>Optional</td><td>Customer's alternative address</td></tr>
+    <tr><td><code>city</code></td><td>String</td><td>Optional</td><td>Customer's city</td></tr>
+    <tr><td><code>state</code></td><td>String</td><td>Optional</td><td>Customer's state <strong>Maximum - 3 characters</strong></td></tr>
+    <tr><td><code>postal_code</code></td><td>Integer</td><td>Optional</td><td>Customer's postal code</td></tr>
+    <tr><td><code>zip_code</code></td><td>Integer</td><td>Optional</td><td>Customer's zip code</td></tr>
+  </tbody></table></div>
+  <aside class="submitorder-source-note"><strong>Source example note:</strong> The source labels <code>postal_code</code> as Integer, while its sample request supplies an empty string. Both source details are retained as published.</aside>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-sample-title">
+  <div class="submitorder-section-title"><span>05</span><div><small>EXAMPLE</small><h3 id="submitorder-sample-title">Sample Request</h3></div></div>
+  <div class="api3-code submitorder-code"><div class="api3-code-head"><span>JSON</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+    "id": "AA1122-3344ZZ",
+    "currency": "KES",
+    "amount": 100.00,
+    "description": "Payment description goes here",
+    "callback_url": "https://www.myapplication.com/response-page",
+    "redirect_mode": "",
+    "notification_id": "fe078e53-78da-4a83-aa89-e7ded5c456e6",
+    "branch": "Store Name - HQ",
+    "billing_address": {
+        "email_address": "[redacted email]",
+        "phone_number": "0723xxxxxx",
+        "country_code": "KE",
+        "first_name": "John",
+        "middle_name": "",
+        "last_name": "Doe",
+        "line_1": "Pesapal Limited",
+        "line_2": "",
+        "city": "",
+        "state": "",
+        "postal_code": "",
+        "zip_code": ""
+    }
+}</code></pre></div>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-response-title">
+  <div class="submitorder-section-title"><span>06</span><div><small>RESPONSE</small><h3 id="submitorder-response-title">Order response</h3></div></div>
+  <p>After successfully creating the order, your response will contain a payment URL (<code>redirect_url</code>).</p>
+  <p>Status 200 mean your request to process the payment has been received successfully meaning the order has been successfully created on our systems and you can now redirect your customer to make the payment.</p>
+  <div class="submitorder-table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>order_tracking_id</code></td><td>String</td><td>Unique order id generated by Pesapal.</td></tr>
+    <tr><td><code>merchant_reference</code></td><td>String</td><td>Your application's unique ID received as part of the SUBMIT ORDER REQUEST.</td></tr>
+    <tr><td><code>redirect_url</code></td><td>String</td><td>URL generated that contains the payment instructions. Redirect to this URL or load it within an iframe</td></tr>
+    <tr><td><code>error</code></td><td>Integer</td><td></td></tr>
+    <tr><td><code>message</code></td><td>String</td><td>Response message.</td></tr>
+  </tbody></table></div>
+  <div class="submitorder-source-note"><strong>Source example note:</strong> The published response parameter table lists <code>message</code>; its sample response instead contains <code>status</code>. The sample is reproduced as published.</div>
+  <div class="api3-code submitorder-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+    "order_tracking_id": "b945e4af-80a5-4ec1-8706-e03f8332fb04",
+    "merchant_reference": "TEST1515111119",
+    "redirect_url": "https://cybqa.pesapal.com/pesapaliframe/PesapalIframe3/Index/?OrderTrackingId=b945e4af-80a5-4ec1-8706-e03f8332fb04",
+    "error": null,
+    "status": "200"
+}</code></pre></div>
+  <p>Redirecting your customer to this redirect_url will present them with a list of available payment methods which they can use to make the payment.</p>
+  <p>You can either load this URL outside or within your website (using an Iframe). The advantage of using an iframe is that your customer will not be redirected off the site, hence a seamless payment process.</p>
+  <p>Once your customer selects their preferred payment method and makes a payment, Pesapal will process the payment and redirect your customers to the callback URL which you had provided as part of the SubmitOrderRequest API call.</p>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-callback-title">
+  <div class="submitorder-section-title"><span>07</span><div><small>AFTER THE ORDER</small><h3 id="submitorder-callback-title">Callback Details</h3></div></div>
+  <p>The following parameter will be appended to your callback URL.</p>
+  <div class="submitorder-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>OrderTrackingId</code></td><td>String</td><td>Unique order id generated by Pesapal.</td></tr>
+    <tr><td><code>OrderNotificationType</code></td><td>String</td><td>Has value CALLBACKURL to represent a callback request</td></tr>
+    <tr><td><code>OrderMerchantReference</code></td><td>String</td><td>Your application's unique ID received as part of the SUBMIT ORDER REQUEST.</td></tr>
+  </tbody></table></div>
+  <p class="submitorder-example-url"><strong>Sample Callback URL:</strong> <code>https://www.myapplication.com/response-page?OrderTrackingId=b945e4af-80a5-4ec1-8706-e03f8332fb04&amp;OrderMerchantReference=TEST1515111119&amp;OrderNotificationType=CALLBACKURL</code></p>
+</section>
+
+<section class="submitorder-section" aria-labelledby="submitorder-ipn-title">
+  <div class="submitorder-section-title"><span>08</span><div><small>PAYMENT NOTIFICATIONS</small><h3 id="submitorder-ipn-title">IPN Details</h3></div></div>
+  <p>At the same time, Pesapal will send an alert to your IPN URL informing you of a status change.</p>
+  <p>The IPN alert will either be a GET or POST request, depending on which HTTP method you selected when registering the IPN URL.</p>
+  <p>The IPN call will have the following parameters;</p>
+  <div class="submitorder-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>OrderTrackingId</code></td><td>String</td><td>Unique order id generated by Pesapal.</td></tr>
+    <tr><td><code>OrderNotificationType</code></td><td>String</td><td>Has value IPNCHANGE to represent an IPN call</td></tr>
+    <tr><td><code>OrderMerchantReference</code></td><td>String</td><td>Your application's unique ID received as part of the SUBMIT ORDER REQUEST.</td></tr>
+  </tbody></table></div>
+  <p><strong>Sample GET URL</strong><br><code>https://www.myapplication.com/response-page?OrderTrackingId=b945e4af-80a5-4ec1-8706-e03f8332fb04&amp;OrderMerchantReference=TEST1515111119&amp;OrderNotificationType=IPNCHANGE</code></p>
+  <div class="api3-code submitorder-code"><div class="api3-code-head"><span>Sample POST data</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+    "OrderNotificationType":"IPNCHANGE",
+    "OrderTrackingId":"b945e4af-80a5-4ec1-8706-e03f8332fb04",
+    "OrderMerchantReference":"TEST1515111119"
+}</code></pre></div>
+  <aside class="submitorder-warning"><strong>Payment status</strong><p>The callback URL and the IPN calls will NOT have the status of the payment for security reasons. As such, you will be required to fetch the status of the payment using the <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus API</a> once the callback page is loaded and when the IPN URL is triggered.</p></aside>
+</section>
+
+<nav class="api3-page-nav submitorder-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn"><small>PREVIOUS</small><span>← GetIPNList</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus"><small>NEXT</small><span>GetTransactionStatus →</span></a></nav>
+<p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>

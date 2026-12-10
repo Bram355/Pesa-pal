@@ -1,0 +1,49 @@
+/* Page-specific presentation for the GetIPNList guide. */
+.api3-getipnlist-page .api3-getipnlist-hero{background:radial-gradient(ellipse at 82% 18%,rgba(52,151,255,.2),transparent 34%),linear-gradient(120deg,#071a35 0%,#0b2c55 58%,#124476 100%);position:relative;overflow:hidden}
+.api3-getipnlist-page .api3-getipnlist-hero:after{content:"GET";position:absolute;right:max(5vw,calc((100vw - 1200px)/2));bottom:-.42em;color:rgba(255,255,255,.045);font:800 clamp(8rem,20vw,18rem)/1 Manrope,sans-serif;letter-spacing:-.08em;pointer-events:none}
+.api3-getipnlist-page .api3-getipnlist-hero .api3-hero-inner{position:relative;z-index:1}
+.api3-getipnlist-page .api3-getipnlist-hero h1{max-width:850px}
+.api3-getipnlist-page .api3-getipnlist-layout{align-items:start}
+.api3-getipnlist-page .api3-getipnlist-content{display:grid;gap:1.35rem;min-width:0}
+.api3-getipnlist-page .getipnlist-intro,.api3-getipnlist-page .getipnlist-section{background:#fff;border:1px solid #e2eaf3;border-radius:18px;box-shadow:0 12px 34px rgba(17,48,82,.055);padding:clamp(1.15rem,2.5vw,2rem)}
+.api3-getipnlist-page .getipnlist-eyebrow,.api3-getipnlist-page .getipnlist-section-label{color:#1d6db5;font-size:.72rem;font-weight:800;letter-spacing:.12em;margin:0 0 .6rem}
+.api3-getipnlist-page .getipnlist-eyebrow{display:flex;align-items:center;gap:.55rem}
+.api3-getipnlist-page .getipnlist-status-dot,.api3-getipnlist-page .getipnlist-env-label span{width:.55rem;height:.55rem;border-radius:50%;background:#15a87b;box-shadow:0 0 0 4px #e5f7f1}
+.api3-getipnlist-page .getipnlist-intro h2{color:#102944;font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.25;margin:.2rem 0 .75rem}
+.api3-getipnlist-page .getipnlist-intro>p,.api3-getipnlist-page .getipnlist-section>p{color:#516579;line-height:1.7;margin:.45rem 0 1rem}
+.api3-getipnlist-page .getipnlist-intro code{font-size:.9em}
+.api3-getipnlist-page .getipnlist-request-summary{align-items:center;background:#f3f8fd;border:1px solid #e4edf6;border-radius:12px;color:#4d6176;display:flex;flex-wrap:wrap;gap:.7rem;padding:.8rem 1rem}
+.api3-getipnlist-page .getipnlist-method{background:#dff7ed;border-radius:6px;color:#087b54;font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:.38rem .55rem}
+.api3-getipnlist-page .getipnlist-summary-mark{color:#1b78be;font-size:1.2rem;margin-left:auto}
+.api3-getipnlist-page .getipnlist-heading{align-items:center;display:flex;gap:.85rem;margin-bottom:1.1rem}
+.api3-getipnlist-page .getipnlist-index{align-items:center;background:#eaf4fd;border-radius:11px;color:#176daf;display:flex;font-size:.78rem;font-weight:900;height:2.55rem;justify-content:center;width:2.55rem}
+.api3-getipnlist-page .getipnlist-heading h3,.api3-getipnlist-page .getipnlist-auth-card h3,.api3-getipnlist-page .getipnlist-empty-request h3{color:#132e4a;font-size:1.18rem;margin:0}
+.api3-getipnlist-page .getipnlist-heading .getipnlist-section-label{margin:0 0 .22rem}
+.api3-getipnlist-page .getipnlist-env-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.api3-getipnlist-page .getipnlist-env-card{border:1px solid #dce7f1;border-radius:12px;min-width:0;padding:1rem 1.05rem}
+.api3-getipnlist-page .getipnlist-sandbox{background:linear-gradient(140deg,#f1fbf8,#fff 70%)}
+.api3-getipnlist-page .getipnlist-live{background:linear-gradient(140deg,#f1f7ff,#fff 70%)}
+.api3-getipnlist-page .getipnlist-env-label{align-items:center;color:#183750;display:flex;font-size:.82rem;font-weight:750;gap:.65rem;margin-bottom:.7rem}
+.api3-getipnlist-page .getipnlist-live .getipnlist-env-label span{background:#418bdf;box-shadow:0 0 0 4px #e7f1fc}
+.api3-getipnlist-page .getipnlist-env-card>code{background:#fff;border:1px solid #e5edf4;border-radius:7px;color:#245276;display:block;font-size:.75rem;line-height:1.65;overflow-wrap:anywhere;padding:.65rem .7rem}
+.api3-getipnlist-page .getipnlist-auth-request{background:transparent;border:0;box-shadow:none;display:grid;gap:.9rem;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.api3-getipnlist-page .getipnlist-auth-card,.api3-getipnlist-page .getipnlist-empty-request{align-items:flex-start;background:#fff;border:1px solid #e2eaf3;border-radius:16px;box-shadow:0 9px 26px rgba(17,48,82,.045);display:flex;gap:1rem;padding:1.2rem}
+.api3-getipnlist-page .getipnlist-auth-icon,.api3-getipnlist-page .getipnlist-empty-icon{align-items:center;background:#eaf4fd;border-radius:12px;color:#176daf;display:flex;flex:0 0 2.6rem;font-size:1.2rem;font-weight:800;height:2.6rem;justify-content:center}
+.api3-getipnlist-page .getipnlist-empty-icon{font-size:1.65rem}
+.api3-getipnlist-page .getipnlist-auth-card .getipnlist-section-label,.api3-getipnlist-page .getipnlist-empty-request .getipnlist-section-label{margin:0 0 .25rem}
+.api3-getipnlist-page .getipnlist-auth-card p:last-of-type,.api3-getipnlist-page .getipnlist-empty-request p:last-of-type{color:#586b7e;line-height:1.55;margin:.55rem 0}
+.api3-getipnlist-page .getipnlist-auth-card a{color:#1269a8;font-size:.85rem;font-weight:750;text-decoration:none}
+.api3-getipnlist-page .getipnlist-auth-card a:hover{text-decoration:underline}
+.api3-getipnlist-page .getipnlist-response-grid{display:grid;gap:1rem;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+.api3-getipnlist-page .getipnlist-table-wrap{border:1px solid #e2eaf3;border-radius:11px;overflow:auto}
+.api3-getipnlist-page .getipnlist-table-wrap table{border-collapse:collapse;min-width:490px;width:100%}
+.api3-getipnlist-page .getipnlist-table-wrap th{background:#f3f7fb;color:#39546d;font-size:.76rem;letter-spacing:.025em;text-align:left}
+.api3-getipnlist-page .getipnlist-table-wrap th,.api3-getipnlist-page .getipnlist-table-wrap td{border-bottom:1px solid #e9eff5;padding:.75rem .7rem;vertical-align:top}
+.api3-getipnlist-page .getipnlist-table-wrap td{color:#526679;font-size:.78rem;line-height:1.5}
+.api3-getipnlist-page .getipnlist-table-wrap tr:last-child td{border-bottom:0}
+.api3-getipnlist-page .getipnlist-table-wrap td:first-child{color:#174a72;font-family:ui-monospace,monospace;font-weight:700;white-space:nowrap}
+.api3-getipnlist-page .getipnlist-code{margin:0;min-width:0}
+.api3-getipnlist-page .getipnlist-code pre{max-height:470px;overflow:auto}
+.api3-getipnlist-page .getipnlist-page-nav{margin-top:.35rem}
+@media(max-width:980px){.api3-getipnlist-page .getipnlist-response-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.api3-getipnlist-page .getipnlist-env-grid,.api3-getipnlist-page .getipnlist-auth-request{grid-template-columns:1fr}.api3-getipnlist-page .getipnlist-request-summary{align-items:flex-start}.api3-getipnlist-page .getipnlist-summary-mark{display:none}.api3-getipnlist-page .getipnlist-table-wrap table{min-width:560px}}

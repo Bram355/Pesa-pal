@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>RecurringPayments - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/></head><body class="api3-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group" open>
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API</a><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>RecurringPayments</span></div><span class="api3-kicker">PESAPAL API 3.0 ? JSON</span><h1>Recurring / Subscription Based Payments</h1><p>Documentation for recurring and subscription based payments.</p></div></section><main id="main" class="api3-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments" aria-current="page">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content"><h2>Recurring / Subscription Based Payments</h2><h3>Definitions</h3><p>Recurring payment is a payment model where customers authorize a business to pull funds from their accounts automatically at regular intervals for ongoing goods and services. The source gives cable bills, cell phone bills, gym memberships, utilities, and magazine subscriptions as examples, and mentions daily, weekly, monthly, or yearly intervals.</p><h3>How can recurring payments benefit your business?</h3><ul><li>Saves customers time.</li><li>Ensures prompt payment.</li><li>Boosts customer loyalty.</li><li>Helps predict cash flow.</li><li>Lowers billing and collection costs.</li></ul><h3>How do i enable recurring payment for my customers?</h3><p>Pass an additional <code>account_number</code> field to SubmitOrderRequest. The source describes it as an account or invoice number that helps identify the payment. It is optional.</p><p>Note: It's critical that you get to understand all other Pesapal API 3.0 endpoints before implementing the recurring feature. Click <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">here</a> to get started.</p><div class="api3-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  &quot;id&quot;: &quot;AA1122-3344ZZ&quot;,
+  &quot;currency&quot;: &quot;KES&quot;,
+  &quot;amount&quot;: 100.00,
+  &quot;description&quot;: &quot;Payment description goes here&quot;,
+  &quot;callback_url&quot;: &quot;https://www.myapplication.com/response-page&quot;,
+  &quot;notification_id&quot;: &quot;fe078e53-78da-4a83-aa89-e7ded5c456e6&quot;,
+  &quot;billing_address&quot;: {
+    &quot;email_address&quot;: &quot;[redacted email]&quot;,
+    &quot;phone_number&quot;: &quot;0723xxxxxx&quot;,
+    &quot;country_code&quot;: &quot;KE&quot;,
+    &quot;first_name&quot;: &quot;John&quot;,
+    &quot;middle_name&quot;: &quot;&quot;,
+    &quot;last_name&quot;: &quot;Doe&quot;,
+    &quot;line_1&quot;: &quot;Pesapal Limited&quot;,
+    &quot;line_2&quot;: &quot;&quot;,
+    &quot;city&quot;: &quot;&quot;,
+    &quot;state&quot;: &quot;&quot;,
+    &quot;postal_code&quot;: &quot;&quot;,
+    &quot;zip_code&quot;: &quot;&quot;
+  },
+  &quot;account_number&quot;: &quot;555-678&quot;
+}</code></pre></div><p>After processing the request, the customer may opt into recurring payments on the Pesapal iframe, set the frequency (Daily, weekly, monthly, quarterly or yearly), the dates, and an amount to be deducted each cycle. The source says a successful enrollment creates a scheduled subscription and sends an email notice and dashboard link. It also describes card tokenization and says Pesapal does not store customer card details.</p><div class="api3-image-placeholder" role="img" aria-label="Original card tokenization diagram unavailable locally"><span>Original card tokenization diagram</span><small>Source image: images/card_tokenization.png (visual unavailable to this preview)</small></div><h3>Is it possible to send the extra subscription parameters (Frequency, amount, period) via the API?</h3><p>The source says an application may pass subscription details to avoid having the user enter them twice. The customer must still accept enrollment on the iframe and cannot edit the details there.</p><p><code>subscription_details</code> is listed as Optional.</p><h4>Subscription Object</h4><div class="api3-table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>start_date</td><td>String</td><td>Mandatory</td><td>Format dd-MM-yyyy.</td></tr><tr><td>end_date</td><td>String</td><td>Mandatory</td><td>Format dd-MM-yyyy.</td></tr><tr><td>frequency</td><td>String</td><td>Mandatory</td><td>Accepted values listed as DAILY, WEEKLY, MONTHLY, YEARLY.</td></tr></tbody></table></div><div class="api3-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  &quot;id&quot;: &quot;AA1122-3344ZZ&quot;,
+  &quot;currency&quot;: &quot;KES&quot;,
+  &quot;amount&quot;: 100.00,
+  &quot;description&quot;: &quot;Payment description goes here&quot;,
+  &quot;callback_url&quot;: &quot;https://www.myapplication.com/response-page&quot;,
+  &quot;notification_id&quot;: &quot;fe078e53-78da-4a83-aa89-e7ded5c456e6&quot;,
+  &quot;billing_address&quot;: {
+    &quot;email_address&quot;: &quot;[redacted email]&quot;,
+    &quot;phone_number&quot;: &quot;0723xxxxxx&quot;,
+    &quot;country_code&quot;: &quot;KE&quot;,
+    &quot;first_name&quot;: &quot;John&quot;,
+    &quot;middle_name&quot;: &quot;&quot;,
+    &quot;last_name&quot;: &quot;Doe&quot;,
+    &quot;line_1&quot;: &quot;Pesapal Limited&quot;,
+    &quot;line_2&quot;: &quot;&quot;,
+    &quot;city&quot;: &quot;&quot;,
+    &quot;state&quot;: &quot;&quot;,
+    &quot;postal_code&quot;: &quot;&quot;,
+    &quot;zip_code&quot;: &quot;&quot;
+  },
+  &quot;account_number&quot;: &quot;555-678&quot;,
+  &quot;subscription_details&quot;: {
+    &quot;start_date&quot;: &quot;24-01-2023&quot;,
+    &quot;end_date&quot;: &quot;31-12-2023&quot;,
+    &quot;frequency&quot;: &quot;DAILY&quot;
+  }
+}</code></pre></div><div class="api3-image-placeholder" role="img" aria-label="Original subscriptions diagram unavailable locally"><span>Original subscriptions diagram</span><small>Source image: images/subscriptions.png (visual unavailable to this preview)</small></div><h3>Can a customer opt out of recurring payments before the end date?</h3><p>The source says customers may cancel at any time and that Pesapal sends email alerts a day or two before card charges.</p><h3>Which cards are currently supported?</h3><p>The source lists Visa and MasterCard.</p><h3>How will Pesapal alert my business about successful recurring payments?</h3><p>On successful schedule creation and execution, Pesapal sends an IPN with <code>OrderNotificationType</code> set to <code>RECURRING</code>. The IPN can use GET or POST, according to the registered IPN method. The listed parameters are OrderTrackingId, OrderNotificationType, and OrderMerchantReference. The source example URL uses OrderNotificationType=RECURRING. <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">See IPN URL registration</a>.</p><p>The IPN omits full payment details; the source directs integrators to call GetTransactionStatus. It says that response adds <code>subscription_transaction_info</code>.</p><div class="api3-table-wrap"><table><thead><tr><th>subscription_transaction_info field</th><th>Description</th></tr></thead><tbody><tr><td>account_reference</td><td>Customer identification number known to your system.</td></tr><tr><td>amount</td><td>Amount paid.</td></tr><tr><td>first_name</td><td>Customer first name.</td></tr><tr><td>last_name</td><td>Customer last name.</td></tr><tr><td>correlation_id</td><td>Pesapal recurring payment identifier.</td></tr></tbody></table></div><div class="api3-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "payment_method": "Visa",
+  "amount": 100,
+  "created_date": "2022-04-30T07:41:09.763",
+  "confirmation_code": "6513008693186320103009",
+  "payment_status_description": "Failed",
+  "description": "Unable to Authorize Transaction.Kindly contact your bank for assistance",
+  "message": "Request processed successfully",
+  "payment_account": "476173**0010",
+  "status_code": 2,
+  "merchant_reference": "1515111111",
+  "payment_status_code": "",
+  "currency": "KES",
+  "subscription_transaction_info": {"account_reference": "555-678", "amount": 100, "first_name": "John", "last_name": "Doe", "correlation_id": 111222},
+  "error": {"error_type": null, "code": null, "message": null, "call_back_url": null},
+  "status": "200"
+}</code></pre></div><h3>What Next?</h3><p>Store the recurring data and provide the subscribed service. The source says the IPN endpoint should respond with JSON status 200 or 500, depending on whether service delivery succeeded.</p><div class="api3-code"><div class="api3-code-head"><span>Sample Recurring IPN Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{"orderNotificationType":"RECURRING","orderTrackingId":"d0fa69d6-f3cd-433b-858e-df86555b86c8","orderMerchantReference":"555-678","status":200}</code></pre></div><div class="api3-callout api3-warning">The source warns that repeated customer complaints about undelivered goods or services can lead to subscriptions being terminated and the profile being banned from the feature.</div><nav class="api3-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus"><small>PREVIOUS</small><span>? GetTransactionStatus</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/refund-request"><small>NEXT</small><span>RefundRequest ?</span></a></nav><p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>

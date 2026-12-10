@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>RefundRequest - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/></head><body class="api3-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group" open>
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API</a><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>RefundRequest</span></div><span class="api3-kicker">PESAPAL API 3.0 ? JSON</span><h1>Refund Request</h1><p>Refund request endpoint documentation.</p></div></section><main id="main" class="api3-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request" aria-current="page">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content"><h2>Refund Request</h2><h3>Definitions</h3><p>The refund request endpoint can refund a previously processed charge to the originally charged credit/debit card or mobile money wallet.</p><p>The source lists these limitations:</p><ol><li>A refund must be approved by the merchant.</li><li>A refund cannot exceed the collected amount.</li><li>Only COMPLETED payments can be refunded.</li><li>Card payments may be partially or fully refunded.</li><li>Mobile payments can only be fully refunded.</li><li>Refunds use the original payment currency.</li><li>Only one refund may be requested for a payment.</li></ol><h3>Endpoint URLs</h3><div class="api3-table-wrap"><table><thead><tr><th>Environment</th><th>URL</th></tr></thead><tbody><tr><td>Sandbox/Demo</td><td><code>https://cybqa.pesapal.com/pesapalv3/api/Transactions/RefundRequest</code></td></tr><tr><td>Production/Live</td><td><code>https://pay.pesapal.com/v3/api/Transactions/RefundRequest</code></td></tr></tbody></table></div><h3>Authentication</h3><p>Bearer Token: Use the token generated during authentication.</p><h3>HTTP request headers</h3><div class="api3-table-wrap"><table><thead><tr><th>Header</th><th>Required</th><th>Value</th></tr></thead><tbody><tr><td>Accept</td><td>Required</td><td><code>application/json</code></td></tr><tr><td>Content-Type</td><td>Required</td><td><code>application/json</code></td></tr></tbody></table></div><h3>Request Parameters</h3><div class="api3-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>confirmation_code</td><td>String</td><td>Required</td><td>Payment confirmation code returned by the processor.</td></tr><tr><td>amount</td><td>Float</td><td>Required</td><td>Amount to refund.</td></tr><tr><td>username</td><td>String</td><td>Required</td><td>Identity of the user initiating the refund.</td></tr><tr><td>remarks</td><td>String</td><td>Required</td><td>Brief reason for the refund.</td></tr></tbody></table></div><div class="api3-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "confirmation_code": "AA11BB22",
+  "amount": "100.00",
+  "username": "John Doe",
+  "remarks": "Service not offered"
+}</code></pre></div><p>A refund request is sent to the finance team. The source describes response <code>error</code> value 200 as refund received and being processed, and 500 as rejected. A 200 response does not mean the refund has been completed; merchant approval is required.</p><div class="api3-table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>error</td><td>Integer</td><td>200: refund received and processing; 500: refund rejected.</td></tr><tr><td>message</td><td>String</td><td>Brief response summary.</td></tr></tbody></table></div><div class="api3-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "status": "200",
+  "message": "Refund request successfully"
+}</code></pre></div><p>The refund API identifies a payment using its confirmation code. The source says to store confirmation codes returned by Get Transaction Status.</p><nav class="api3-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/recurringpayments"><small>PREVIOUS</small><span>? RecurringPayments</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api"><small>NEXT</small><span>OrderCancellation ?</span></a></nav><p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>

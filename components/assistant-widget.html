@@ -1,0 +1,29 @@
+<aside class="assistant-widget" aria-label="AI developer assistant">
+      <section class="assistant-panel" id="assistant-panel" role="dialog" aria-labelledby="assistant-title" aria-modal="false" hidden>
+        <header class="assistant-header">
+          <div class="assistant-avatar" aria-hidden="true">AI</div>
+          <div class="assistant-heading"><h2 id="assistant-title">Pesapal Developer Assistant</h2><p id="assistant-status">Checking local AI service…</p></div>
+          <button class="assistant-close" id="assistant-close" type="button" aria-label="Close assistant">×</button>
+        </header>
+        <div class="assistant-scope"><strong>Verified docs only</strong><span>Answers use the verified content for the page you are viewing. Other pages are added as verified.</span></div>
+        <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
+          <article class="assistant-message assistant-message-bot"><p>Ask about the verified content on this page. I will say when the source does not cover your question.</p></article>
+        </div>
+        <div class="assistant-suggestions" id="assistant-suggestions" aria-label="Suggested questions"><button type="button" data-question="Summarize the verified content on this page.">Summarize this page</button><button type="button" data-question="What does this page say about its main process?">Explain the main process</button></div>
+        <form class="assistant-form" id="assistant-form">
+          <label class="sr-only" for="assistant-input">Ask a question about Pesapal integration</label>
+          <textarea id="assistant-input" name="question" rows="2" maxlength="1000" placeholder="Ask about the verified portal content…" required></textarea>
+          <button class="assistant-send" id="assistant-send" type="submit" aria-label="Send question" disabled><span aria-hidden="true">↑</span></button>
+        </form>
+        <p class="assistant-footnote">Don’t enter passwords, API keys, payment details, or customer data.</p>
+      </section>
+      <button class="assistant-launcher" id="assistant-launcher" type="button" aria-expanded="false" aria-controls="assistant-panel">
+        <span class="assistant-launcher-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="presentation" focusable="false">
+            <path class="launcher-orbit" d="M6 23.5c2.3-8 11.1-13.7 21.4-12.1" />
+            <path class="launcher-mark" d="M13 27V12.5h7.4a5.1 5.1 0 0 1 0 10.2H13" />
+            <circle class="launcher-star" cx="28.6" cy="11.2" r="2.2" />
+          </svg>
+        </span><span>Ask Pesapal</span>
+      </button>
+    </aside>

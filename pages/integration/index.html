@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#081b38" />
+    <meta name="description" content="Steps involved in integrating a website with PesaPal, from the Pesapal Developer Community." />
+    <title>Integration - Overview | Pesapal Developer Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/pages/integration/page.css" />
+  </head>
+  <body class="integration-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link active" href="/integration" aria-current="page">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="integration-main">
+      <section class="integration-hero">
+        <div class="integration-hero-inner">
+          <p class="integration-eyebrow"><a href="/">Home</a><span aria-hidden="true">/</span><span>Integration</span></p>
+          <span class="integration-kicker">PESAPAL DEVELOPER COMMUNITY</span>
+          <h1>Integration</h1>
+          <p class="integration-lede">We have outlined below the steps involved in integrating a website with PesaPal. To view samples and the complete API reference, please click <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">here</a>.</p>
+          <a class="integration-hero-link" href="/how-to-integrate/e-commerce/api-30-json/api-reference">Explore API 3.0 documentation <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <div class="integration-layout">
+        <aside class="integration-toc" aria-label="Integration steps">
+          <span class="integration-toc-title">ON THIS PAGE</span>
+          <a href="#step-1"><span>01</span> Step 1</a>
+          <a href="#step-2"><span>02</span> Step 2</a>
+          <a href="#step-3"><span>03</span> Step 3</a>
+          <a href="#step-4"><span>04</span> Step 4</a>
+          <a href="#step-5"><span>05</span> Step 5</a>
+        </aside>
+
+        <div class="integration-steps">
+          <section class="integration-step" id="step-1" aria-labelledby="step-1-title">
+            <div class="step-heading"><span class="step-index">01</span><div><span class="step-label">STEP 1</span><h2 id="step-1-title">Build your site / application that will accept payments from your customers.</h2></div></div>
+            <div class="step-content">
+              <p>The site / application will:</p>
+              <ul>
+                <li>Collect customer information, such as First Name, Last Name and Email Address</li>
+                <li>Collect payment information, such as Amount and Currency</li>
+              </ul>
+              <p class="integration-note"><strong>Please Note:</strong> the information you collect will be dependent on your site / application requirements. But some information is required by PesaPal</p>
+              <div class="integration-diagram-pending" role="img" aria-label="Original integration diagram unavailable in this local preview" data-source-url="https://developer.pesapal.com/images/integration_steps/integration_step1.png">
+                <span class="diagram-symbol" aria-hidden="true">01</span><span>Original diagram</span><small>Image unavailable in this local preview</small>
+              </div>
+            </div>
+          </section>
+
+          <div class="integration-diagram-pending integration-diagram-between" role="img" aria-label="Original integration diagram unavailable in this local preview" data-source-url="https://developer.pesapal.com/images/integration_steps/api3_integration_step_2.png">
+            <span class="diagram-symbol" aria-hidden="true">02</span><span>Original diagram</span><small>Image unavailable in this local preview</small>
+          </div>
+
+          <section class="integration-step" id="step-2" aria-labelledby="step-2-title">
+            <div class="step-heading"><span class="step-index">02</span><div><span class="step-label">STEP 2</span><h2 id="step-2-title">Package the request to post to PesaPal</h2></div></div>
+            <div class="step-content">
+              <p>Once you have the customer and payment details, you need to package it to send to PesaPal.</p>
+              <p>This involves a few steps as we need to ensure that the communication between your site and PesaPal happens in a secure manner.</p>
+              <p>PesaPal uses JSON Web Tokens (JWT) to make sure that no one else interfers with the request you post to PesaPal</p>
+            </div>
+          </section>
+
+          <section class="integration-step" id="step-3" aria-labelledby="step-3-title">
+            <div class="step-heading"><span class="step-index">03</span><div><span class="step-label">STEP 3</span><h2 id="step-3-title">Post the request to PesaPal and load the PesaPal payments page</h2></div></div>
+            <div class="step-content">
+              <p>When a request is posted, PesaPal will display a payments page. This is where the customer will make the payment.</p>
+              <p>You can embed this payments page directly in your site, providing a seamless experience to your customers. You can do this by inserting an IFrame on the page on your site customers land on when they click pay or checkout.</p>
+              <div class="integration-diagram-pending" role="img" aria-label="Original integration diagram unavailable in this local preview" data-source-url="https://developer.pesapal.com/images/integration_steps/api3_integration_step_3.png">
+                <span class="diagram-symbol" aria-hidden="true">03</span><span>Original diagram</span><small>Image unavailable in this local preview</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="integration-step" id="step-4" aria-labelledby="step-4-title">
+            <div class="step-heading"><span class="step-index">04</span><div><span class="step-label">STEP 4</span><h2 id="step-4-title">Display a post-payment page to your customer</h2></div></div>
+            <div class="step-content">
+              <p>Once the customer has completed the payment proces on PesaPal, they will be redirected to a page on your site.</p>
+              <p>You can use this page to inform the customer that their payment is being processed.</p>
+              <p>Optionally, you can also query PesaPal at this point to see if the payment has completed succesfully, has failed, or is still being processed.</p>
+              <div class="integration-diagram-pending" role="img" aria-label="Original integration diagram unavailable in this local preview" data-source-url="https://developer.pesapal.com/images/integration_steps/integration_step4.png">
+                <span class="diagram-symbol" aria-hidden="true">04</span><span>Original diagram</span><small>Image unavailable in this local preview</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="integration-step" id="step-5" aria-labelledby="step-5-title">
+            <div class="step-heading"><span class="step-index">05</span><div><span class="step-label">STEP 5</span><h2 id="step-5-title">Query PesaPal for payment status</h2></div></div>
+            <div class="step-content">
+              <p>One last step! When you receive an IPN notification from PesaPal, you need to query PesaPal for the payment status using the orderTrackingId that was sent with the notification</p>
+              <p>A PENDING status indicates that the payment is being processed by PesaPal and the final status of payment (COMPLETED or FAILED) is not yet known.</p>
+              <div class="integration-diagram-pending" role="img" aria-label="Original integration diagram unavailable in this local preview" data-source-url="https://developer.pesapal.com/images/integration_steps/api3_integration_step_5.png">
+                <span class="diagram-symbol" aria-hidden="true">05</span><span>Original diagram</span><small>Image unavailable in this local preview</small>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>
+
+    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a><p>Is this article helpful?</p></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>

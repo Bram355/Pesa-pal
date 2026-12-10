@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>GetIPNList - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/api3/getregisteredipn/page.css"/></head><body class="api3-page api3-getipnlist-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero api3-getipnlist-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>GetIPNList</span></div><span class="api3-kicker">PESAPAL API 3.0 &middot; JSON</span><h1>Get Registered IPNs Endpoint - Get Request</h1><p>Fetch registered IPN URLs for a Pesapal merchant account.</p></div></section><main id="main" class="api3-layout api3-getipnlist-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn" aria-current="page">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content api3-getipnlist-content"><section class="getipnlist-intro">
+  <div class="getipnlist-eyebrow"><span class="getipnlist-status-dot"></span> IPN MANAGEMENT</div>
+  <h2>Get Registered IPNs Endpoint - <code>Get Request</code></h2>
+  <p>This endpoint allows you to fetch all registered IPN URLs for a particular Pesapal merchant account.</p>
+  <div class="getipnlist-request-summary"><span class="getipnlist-method">GET</span><span>No payload is required.</span><span class="getipnlist-summary-mark" aria-hidden="true">&#8594;</span><span>JSON response</span></div>
+</section>
+<section class="getipnlist-section" aria-labelledby="getipnlist-endpoint-heading">
+  <div class="getipnlist-heading"><span class="getipnlist-index">01</span><div><p class="getipnlist-section-label">GETIPNLIST API</p><h3 id="getipnlist-endpoint-heading">Endpoint URLs</h3></div></div>
+  <p>The URL to our GetIPNList API is either:</p>
+  <div class="getipnlist-env-grid">
+    <div class="getipnlist-env-card getipnlist-sandbox"><div class="getipnlist-env-label"><span></span>Sandbox / Demo URL</div><code>https://cybqa.pesapal.com/pesapalv3/api/URLSetup/GetIpnList</code></div>
+    <div class="getipnlist-env-card getipnlist-live"><div class="getipnlist-env-label"><span></span>Production / Live URL</div><code>https://pay.pesapal.com/v3/api/URLSetup/GetIpnList</code></div>
+  </div>
+</section>
+<section class="getipnlist-section getipnlist-auth-request" aria-label="Authentication and request details">
+  <div class="getipnlist-auth-card"><div class="getipnlist-auth-icon" aria-hidden="true">B</div><div><p class="getipnlist-section-label">AUTHENTICATION</p><h3>Bearer Token</h3><p>Bearer Token : Use token generated during authentication.</p><a href="/how-to-integrate/e-commerce/api-30-json/authentication">View Authentication <span aria-hidden="true">&#8594;</span></a></div></div>
+  <div class="getipnlist-empty-request"><span class="getipnlist-empty-icon" aria-hidden="true">&#8709;</span><div><p class="getipnlist-section-label">REQUEST</p><h3>No request body</h3><p>No payload is required.</p></div></div>
+</section>
+<section class="getipnlist-section getipnlist-response-section" aria-labelledby="getipnlist-response-heading">
+  <div class="getipnlist-heading"><span class="getipnlist-index">02</span><div><p class="getipnlist-section-label">RESPONSE FORMAT</p><h3 id="getipnlist-response-heading">Response Parameters</h3></div></div>
+  <div class="getipnlist-response-grid"><div class="getipnlist-table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>url</td><td>String</td><td>The notification url Pesapal with send a status alert to.</td></tr><tr><td>created_date</td><td>String</td><td>Date and time the IPN URL was registered <code>UTC</code></td></tr><tr><td>ipn_id</td><td>String</td><td>A unique identifier that's liked to the IPN endpoint URL. <code>GUID</code></td></tr><tr><td>error</td><td>Integer</td><td></td></tr><tr><td>status</td><td>String</td><td>Response code.</td></tr></tbody></table></div>
+    <div class="api3-code getipnlist-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>[
+  {
+    "url": "https://www.myapplication.com/ipn",
+    "created_date": "2022-03-03T17:29:03.7208266Z",
+    "ipn_id": "e32182ca-0983-4fa0-91bc-c3bb813ba750",
+    "error": null,
+    "status": "200"
+  },
+  {
+    "url": "https://ipn.myapplication.com/application2",
+    "created_date": "2021-12-05T04:23:45.5509243Z",
+    "ipn_id": "c3bb813ba750-0983-4fa0-91bc-e32182ca",
+    "error": null,
+    "status": "200"
+  }
+]</code></pre></div>
+  </div>
+</section>
+<nav class="api3-page-nav getipnlist-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/registeripnurl"><small>PREVIOUS</small><span>&larr; RegisterIPNURL</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest"><small>NEXT</small><span>SubmitOrderRequest &rarr;</span></a></nav><p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>

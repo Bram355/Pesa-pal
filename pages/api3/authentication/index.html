@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>Authentication - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/api3/authentication/page.css"/></head>
+<body class="api3-page api3-auth-page"><a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+<section class="api3-hero api3-auth-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>Authentication</span></div><div class="auth-hero-copy"><span class="api3-kicker">PESAPAL API 3.0 &middot; JSON</span><h1>Authentication</h1><p>Pesapal's API Authentication requests are done via a POST request.</p><div class="auth-hero-meta"><span class="auth-method">POST</span><span>Access token</span><span class="auth-meta-divider"></span><span>Maximum period of 5 minutes</span></div></div><div class="auth-token-visual" aria-hidden="true"><span class="token-orbit"></span><span class="token-lock">&#9671;</span><span class="token-expiry">05:00</span></div></div></section>
+<main id="main" class="api3-layout api3-auth-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication" aria-current="page">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content api3-auth-content"><section class="auth-intro-card">
+  <div class="auth-section-label"><span class="auth-section-number">01</span><span>AUTHENTICATION FLOW</span></div>
+  <h2>Authentication Endpoint - <code>Post Request</code></h2>
+  <p>Your Pesapal merchant consumer_key and consumer_secret will be used to generate an access token.</p>
+  <p>This access token is valid for a maximum period of 5 minutes. Use this token (sent as a Bearer Token) to access all other Pesapal API 3.0 endpoints.</p>
+  <div class="auth-flow" aria-label="Authentication flow">
+    <div class="auth-flow-step"><span class="flow-icon flow-key">K</span><span><small>YOUR MERCHANT</small><strong>consumer_key<br/>consumer_secret</strong></span></div>
+    <span class="auth-flow-arrow" aria-hidden="true">&#8594;</span>
+    <div class="auth-flow-step"><span class="flow-icon flow-post">POST</span><span><small>REQUEST TOKEN</small><strong>Authentication API</strong></span></div>
+    <span class="auth-flow-arrow" aria-hidden="true">&#8594;</span>
+    <div class="auth-flow-step"><span class="flow-icon flow-token">&#9671;</span><span><small>RESPONSE</small><strong>Bearer token</strong></span></div>
+  </div>
+</section>
+<section class="auth-section" aria-labelledby="auth-token-url-heading">
+  <div class="auth-section-heading"><span class="auth-section-number">02</span><div><p class="auth-eyebrow">TOKEN GENERATION API</p><h3 id="auth-token-url-heading">Token generation URLs</h3></div></div>
+  <p class="auth-exact-copy">The URL to our token generation API is either:</p>
+  <div class="auth-url-grid">
+    <div class="auth-url-card auth-sandbox"><div class="auth-url-top"><span class="auth-status-dot"></span><strong>Sandbox / Demo URL</strong><span class="auth-env-tag">TEST</span></div><code>https://cybqa.pesapal.com/pesapalv3/api/Auth/RequestToken</code></div>
+    <div class="auth-url-card auth-live"><div class="auth-url-top"><span class="auth-status-dot"></span><strong>Production / Live URL</strong><span class="auth-env-tag">LIVE</span></div><code>https://pay.pesapal.com/v3/api/Auth/RequestToken</code></div>
+  </div>
+</section>
+<section class="auth-section" aria-labelledby="auth-headers-heading">
+  <div class="auth-section-heading"><span class="auth-section-number">03</span><div><p class="auth-eyebrow">REQUEST FORMAT</p><h3 id="auth-headers-heading">HTTP request headers</h3></div></div>
+  <p>Accept: The response format, which is required for operations with a response body.<br/>Content-Type: The request format, which is required for operations with a request body.</p>
+  <div class="auth-table-wrap"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>Accept</td><td><span class="required-label">Required</span></td><td>Should be set to <code>application/json</code></td></tr><tr><td>Content-Type</td><td><span class="required-label">Required</span></td><td>Should be set to <code>application/json</code></td></tr></tbody></table></div>
+</section>
+<section class="auth-section" aria-labelledby="auth-params-heading">
+  <div class="auth-section-heading"><span class="auth-section-number">04</span><div><p class="auth-eyebrow">MERCHANT CREDENTIALS</p><h3 id="auth-params-heading">Request Parameters</h3></div></div>
+  <p>Your live/production consumer_key and consumer_secret will be sent to your merchant email on opening a business/merchant account.</p>
+  <div class="auth-resource-links"><a href="https://www.pesapal.com/dashboard/account/register" target="_blank" rel="noreferrer">Open a live/production business account <span aria-hidden="true">&#8599;</span></a><button class="sandbox-credentials-toggle" type="button" aria-expanded="false" aria-controls="sandbox-credentials-panel">Show sandbox credentials <span aria-hidden="true">&#9662;</span></button></div>
+  <section class="sandbox-credentials-panel" id="sandbox-credentials-panel" hidden aria-label="Sandbox credentials"><div class="sandbox-credentials-panel-head"><strong>Pesapal demo/sandbox credentials</strong><button class="sandbox-credentials-toggle" type="button" aria-expanded="true" aria-controls="sandbox-credentials-panel">Hide</button></div><p class="sandbox-credentials-status" role="status">Credentials will load from Pesapal when requested.</p><pre class="sandbox-credentials-output" data-credentials-output></pre><p class="sandbox-credentials-footnote">Loaded from Pesapal on request; not stored in this project.</p></section>
+  <div class="auth-parameter-grid"><div class="auth-parameter-card"><span class="parameter-index">01</span><div><strong>consumer_key</strong><p>The consumer_key parameter must be set to <code>merchant consumer_key</code></p></div><div class="parameter-chips"><span>String</span><span>Required</span></div></div><div class="auth-parameter-card"><span class="parameter-index">02</span><div><strong>consumer_secret</strong><p>The consumer_secret parameter must be set to <code>merchant consumer_secret.</code></p></div><div class="parameter-chips"><span>String</span><span>Required</span></div></div></div>
+  <div class="api3-code auth-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "consumer_key": "xxxxx",
+  "consumer_secret": "xxxxxx"
+}</code></pre></div>
+</section>
+<section class="auth-section auth-response-section" aria-labelledby="auth-response-heading">
+  <div class="auth-section-heading"><span class="auth-section-number">05</span><div><p class="auth-eyebrow">TOKEN RESPONSE</p><h3 id="auth-response-heading">Response Parameters</h3></div></div>
+  <div class="auth-table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>token</td><td>String</td><td>The access token string as issued by the server. The access token issued will have permission to invoke all Pesapa API operations.</td></tr><tr><td>expiryDate</td><td>String</td><td>Date and time the token will expire. The access token usually expires after 5mins - <code>UTC</code></td></tr><tr><td>error</td><td>Object</td><td>Error object</td></tr><tr><td>status</td><td>String</td><td>Response code</td></tr><tr><td>message</td><td>String</td><td>A brief description about the response received.</td></tr></tbody></table></div>
+  <div class="auth-response-note"><span class="response-note-icon">i</span><span>The original example contains a sample token. It is redacted in this preview.</span></div>
+  <div class="api3-code auth-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "token": "[redacted sample token]",
+  "expiryDate": "2021-08-26T12:29:30.5177702Z",
+  "error": null,
+  "status": "200",
+  "message": "Request processed successfully"
+}</code></pre></div>
+</section>
+<nav class="api3-page-nav auth-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/api-reference"><small>PREVIOUS</small><span>&larr; API Reference</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/registeripnurl"><small>NEXT</small><span>RegisterIPNURL &rarr;</span></a></nav><p class="api3-meta">Is this article helpful?</p></article></main>
+<div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>
+    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>

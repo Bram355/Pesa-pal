@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>RegisterIPNURL - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/api3/registeripnurl/page.css"/></head><body class="api3-page api3-ipn-registration"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero api3-ipn-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>RegisterIPNURL</span></div><div class="ipn-hero-copy"><span class="api3-kicker">PESAPAL API 3.0 &middot; JSON</span><h1>IPN URL Registration</h1><p>Register the notification URL Pesapal will call when a transaction status changes.</p><div class="ipn-hero-meta"><span class="ipn-method">POST</span><span>Required before Submit Order Requests</span><a class="ipn-hero-action" href="#ipn-registration-form-heading">Register IPN URL <span aria-hidden="true">&#8595;</span></a></div></div><div class="ipn-hero-mark" aria-hidden="true"><span class="ipn-mark-ring"></span><span class="ipn-mark-core">IPN</span><span class="ipn-mark-dot"></span></div></div></section><main id="main" class="api3-layout api3-ipn-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl" aria-current="page">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content api3-ipn-content"><section class="ipn-intro-card">
+  <div class="ipn-section-eyebrow"><span class="ipn-live-dot"></span> INSTANT PAYMENT NOTIFICATION</div>
+  <h2>IPN URL Registration Endpoint - <code>Post Request</code></h2>
+  <p>IPN stands for Instant Payment Notification. When a payment is made against a transaction, Pesapal will trigger an IPN call to the notification URL related to this transaction. This notification URL is usually located on your servers. These notifications allows you to be alerted in real time whenever there is a status change for any transaction.</p>
+  <p>An IPN is particular important as it allows you to be notified incase the following happens:</p>
+  <ul class="ipn-reason-grid"><li>Your client gets disconnected after payment due to internet issues</li><li>Your client experiences server errors hence Pesapal and your application gets disconnected before callback URL is loaded.</li><li>Your client exits your application / closes the browser during payment.</li><li>The transaction is rejected.</li></ul>
+  <div class="ipn-public-note"><span class="ipn-note-icon">!</span><p>As such, it's mandatory to have IPN configured to allow Pesapal to notify your servers when a status changes. It's also important to note that this IPN URL must be publicly available. In cases where you have strict server rules preventing external systems reaching your end, you must then whitelist all calls from our domain (pesapal.com). Please be informed that IP whitelisting is not feasible as our IP may change without notice.</p></div>
+  <div class="ipn-required-strip"><span class="ipn-required-number">ID</span><p><strong>Register before submitting orders.</strong> Before sending Submit Order Requests to Pesapal API 3.0, you are expected to register your IPN URL. Upon registration, you receive an IPN ID which is a mandatory field (<code>notification_id</code>) when submitting an order request to Pesapal API 3.0. This notification_id uniquely identifies the endpoint Pesapal will send alerts to whenever a payment status changes for each transaction processed via API 3.0.</p></div>
+</section>
+<section class="ipn-section ipn-registration-portal" aria-labelledby="ipn-registration-form-heading">
+  <div class="ipn-heading"><span class="ipn-section-index">01</span><div><p class="ipn-eyebrow">REGISTER FIRST</p><h3 id="ipn-registration-form-heading">Register an IPN URL</h3></div></div>
+  <p>Register your IPN URL with Pesapal using the Sandbox / Demo or Production / Live environment.</p>
+  <div class="ipn-form-switcher" role="group" aria-label="Choose IPN registration environment">
+    <button class="ipn-form-choice is-selected" type="button" aria-pressed="true" data-environment="sandbox">Sandbox / Demo <span>TEST</span></button>
+    <button class="ipn-form-choice" type="button" aria-pressed="false" data-environment="live">Production / Live <span>LIVE</span></button>
+  </div>
+  <div class="ipn-form-host-note"><span class="ipn-form-host-icon">P</span><p><strong>Register securely with Pesapal</strong><br/>Your credentials are sent through this local server to Pesapal for this request only. They are not stored by the portal.</p></div>
+  <form class="ipn-registration-form" id="ipn-registration-form">
+    <input type="hidden" name="environment" id="ipn-environment" value="sandbox"/>
+    <label class="ipn-form-field"><span>Request Type</span><select name="ipn_notification_type" required><option value="GET">GET</option><option value="POST">POST</option></select></label>
+    <label class="ipn-form-field"><span>Consumer Key</span><input name="consumer_key" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required/></label>
+    <label class="ipn-form-field"><span>Consumer Secret</span><input name="consumer_secret" type="password" autocomplete="new-password" required/></label>
+    <label class="ipn-form-field ipn-url-field"><span>IPN URL</span><input name="url" type="url" placeholder="https://example.com/ipn" autocomplete="url" required/></label>
+    <div class="ipn-form-submit-row"><button class="ipn-submit-button" type="submit">Register IPN URL <span aria-hidden="true">&rarr;</span></button><p class="ipn-submit-status" id="ipn-submit-status" role="status" aria-live="polite"></p></div>
+    <div class="ipn-registration-result" id="ipn-registration-result" hidden></div>
+  </form>
+  <details class="ipn-official-forms"><summary>Pesapal's original online registration forms</summary><p>You can also use our online forms below to register your IPN URLs.</p><div class="ipn-official-form-links"><a href="https://cybqa.pesapal.com/PesapalIframe/PesapalIframe3/IpnRegistration" target="_blank" rel="noreferrer">Sandbox / Demo IPN Registration Form <span aria-hidden="true">&#8599;</span></a><a href="https://pay.pesapal.com/iframe/PesapalIframe3/IpnRegistration" target="_blank" rel="noreferrer">Production / Live IPN Registration Form <span aria-hidden="true">&#8599;</span></a></div></details>
+</section>
+<section class="ipn-section" aria-labelledby="ipn-urls-heading">
+  <div class="ipn-heading"><span class="ipn-section-index">02</span><div><p class="ipn-eyebrow">API ENDPOINT</p><h3 id="ipn-urls-heading">IPN registration URLs</h3></div></div>
+  <p>The URL to our IPN registration API is either:</p>
+  <div class="ipn-url-grid"><div class="ipn-url-card ipn-sandbox-card"><div class="ipn-url-label"><span></span>Sandbox / Demo URL</div><code>https://cybqa.pesapal.com/pesapalv3/api/URLSetup/RegisterIPN</code></div><div class="ipn-url-card ipn-live-card"><div class="ipn-url-label"><span></span>Production / Live URL</div><code>https://pay.pesapal.com/v3/api/URLSetup/RegisterIPN</code></div></div>
+</section>
+<section class="ipn-section" aria-labelledby="ipn-auth-heading">
+  <div class="ipn-heading"><span class="ipn-section-index">03</span><div><p class="ipn-eyebrow">SECURE THE REQUEST</p><h3 id="ipn-auth-heading">Authentication and headers</h3></div></div>
+  <div class="ipn-bearer-card"><span class="ipn-bearer-icon">B</span><p><strong>Authentication</strong><br/>Bearer Token : Use token generated during authentication.</p><a href="/how-to-integrate/e-commerce/api-30-json/authentication">View Authentication &rarr;</a></div>
+  <p>Accept: The response format, which is required for operations with a response body.<br/>Content-Type: The request format, which is required for operations with a request body.</p>
+  <div class="ipn-table-wrap"><table><thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>Accept</td><td><span class="ipn-required-chip">Required</span></td><td>Should be set to <code>application/json</code></td></tr><tr><td>Content-Type</td><td><span class="ipn-required-chip">Required</span></td><td>Should be set to <code>application/json</code></td></tr></tbody></table></div>
+</section>
+<section class="ipn-section" aria-labelledby="ipn-request-heading">
+  <div class="ipn-heading"><span class="ipn-section-index">04</span><div><p class="ipn-eyebrow">REGISTER THE DESTINATION</p><h3 id="ipn-request-heading">Request Parameters</h3></div></div>
+  <div class="ipn-request-grid"><div><div class="ipn-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>url</td><td>String</td><td><span class="ipn-required-chip">Required</span></td><td>The notification url Pesapal with send a status alert to.</td></tr><tr><td>ipn_notification_type</td><td>String</td><td><span class="ipn-required-chip">Required</span></td><td><code>GET</code> or <code>POST</code>. This is the http request method Pesapal will use when triggering the IPN alert.</td></tr></tbody></table></div></div><div class="api3-code ipn-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "url": "https://www.myapplication.com/ipn",
+  "ipn_notification_type": "GET"
+}</code></pre></div></div>
+</section>
+<section class="ipn-section ipn-response-section" aria-labelledby="ipn-response-heading">
+  <div class="ipn-heading"><span class="ipn-section-index">05</span><div><p class="ipn-eyebrow">REGISTRATION RESULT</p><h3 id="ipn-response-heading">Response Parameters</h3></div></div>
+  <div class="ipn-response-grid"><div><div class="ipn-table-wrap"><table><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>url</td><td>The notification url Pesapal will send a status alert to.</td></tr><tr><td>created_date</td><td>Date and time the IPN URL was registered <code>UTC</code></td></tr><tr><td>ipn_id</td><td>A unique identifier that's linked to the IPN endpoint URL. <code>GUID</code></td></tr><tr><td>notification_type</td><td>1 or 0</td></tr><tr><td>ipn_notification_type_description</td><td>The http request method you registered your IPN url as</td></tr><tr><td>ipn_status</td><td>1 or 0 ie Active or Inactive</td></tr><tr><td>ipn_status_decription</td><td>Status description ie Active or Inactive</td></tr><tr><td>error</td><td>An error object containing error_type, code and message if any. Null to signify no error.</td></tr><tr><td>status</td><td>Response code.</td></tr></tbody></table></div><p class="ipn-source-note">The source table spells this field <code>ipn_status_decription</code>; the sample response below uses <code>ipn_status_description</code>.</p></div>
+    <div class="ipn-sample-column"><div class="api3-code ipn-code"><div class="api3-code-head"><span>Sample Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "url": "https://myapplication.com/ipn",
+  "created_date": "2024-06-14T07:50:22.2825997Z",
+  "ipn_id": "84740ab4-3cd9-47da-8a4f-dd1db53494b5",
+  "notification_type": 0,
+  "ipn_notification_type_description": "GET",
+  "ipn_status": 1,
+  "ipn_status_description": "Active",
+  "error": null,
+  "status": "200"
+}</code></pre></div></div>
+  </div>
+</section>
+<nav class="api3-page-nav ipn-page-nav" aria-label="API documentation pages"><a class="api3-page-prev" href="/how-to-integrate/e-commerce/api-30-json/authentication"><small>PREVIOUS</small><span>&larr; Authentication</span></a><a class="api3-page-next" href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn"><small>NEXT</small><span>GetIPNList &rarr;</span></a></nav><p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>
