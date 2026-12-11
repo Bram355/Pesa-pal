@@ -136,6 +136,7 @@ Every page will have its own `pages/api3/<slug>/index.html`; common API document
 - Intro describes recurring authorization and examples; benefit list covers saved time, prompt payment, customer loyalty, cash-flow prediction, lower collection costs.
 - Basic opt-in uses optional `account_number` on SubmitOrderRequest. The page supplies a full request sample and describes iframe enrollment, schedule, and email notification. Source claims Pesapal does not store card details and describes tokenization.
 - Two diagrams are linked: `https://developer.pesapal.com/images/card_tokenization.png` and `https://developer.pesapal.com/images/subscriptions.png`.
+- **Local implementation note (not source content):** Both source image URLs are reachable. Local copies are stored in `pages/api3/recurringpayments/assets/` and shown within this page.
 - Optional `subscription_details` object has required `start_date`, `end_date` (both `dd-MM-yyyy`), and `frequency` (`DAILY`, `WEEKLY`, `MONTHLY`, `YEARLY`). Page includes a second request example and describes the iframe behavior.
 - Says a customer can cancel; page says email reminders are sent a day or two before charges.
 - Source says supported cards are Visa and MasterCard.
@@ -153,8 +154,10 @@ Every page will have its own `pages/api3/<slug>/index.html`; common API document
 - Live endpoint: `https://pay.pesapal.com/v3/api/Transactions/RefundRequest`
 - Bearer token; required JSON `Accept` and `Content-Type` headers.
 - Required request fields: `confirmation_code` (String), `amount` (Float), `username` (String), `remarks` (String). Sample request includes these values.
-- Request goes to finance for processing. Response fields: `error` (Integer; 200 received/processing, 500 rejected), `message` (String). Text explicitly says HTTP/status 200 does not mean refund has completed; merchant approval is required. Sample response included.
+- Request goes to finance to start processing. Response fields: `error` (Integer; 200 received/processing, 500 rejected), `message` (String). The text says status 200 does not mean the refund has been effected; Pesapal needs the merchant's go-ahead before finalizing it. Sample response included.
+- Source discrepancies preserved: the `amount` type is `Float`, while the request example quotes `"100.00"`; the response field table names `error`, while its sample response uses `status`.
 - Advises storing payment confirmation codes from Get Transaction Status.
+- The original route did not state an HTTP method in the inspected page copy; the local guide does not add one.
 - Previous/next, helpfulness prompt, and shared footer.
 
 ## Order cancellation
@@ -165,19 +168,21 @@ Every page will have its own `pages/api3/<slug>/index.html`; common API document
 - Sandbox endpoint: `https://cybqa.pesapal.com/pesapalv3/api/Transactions/CancelOrder`
 - Live endpoint: `https://pay.pesapal.com/v3/api/Transactions/CancelOrder`
 - Bearer token; required JSON `Accept` and `Content-Type` headers.
-- Required `order_tracking_id` (Guid) request parameter; sample request included.
-- Text says a successful cancellation prevents further payment on the cancelled order. Response fields are shown as `status` / `message`; says 200 success and 500 failure, with sample response.
+- Required `order_tracking_id` (Guid) request parameter; sample request uses `xxxxxxxxxxxxxxxxxxxxxxx` as a placeholder. The sample is preserved, and the local page notes merchants must replace it with the actual ID.
+- Text says a successful cancellation prevents further payment on the cancelled order. The response table lists `status` with type `message` and includes `message` (String); prose says 200 means processed successfully and 500 means the request failed. The sample response is preserved.
 - Advises storing the Pesapal order tracking ID returned by SubmitOrderRequest.
-- Previous link, helpfulness prompt, and shared footer.
+- The source page does not explicitly state an HTTP method; the local page does not add one.
+- Previous/next, helpfulness prompt, and shared footer.
 
 ## Additional API3 endpoints (restricted)
 
 **Visible source heading:** `ADDITIONAL API3 Endpoints`.
 
-- Visible intro describes an additional Query API for querying customer transactions by a number or email address sent with Submit Order Request.
-- Page explicitly says documentation/assets are restricted and shows an access notice for visitors who are not logged in or whose profiles have limited access.
-- Links include a login link, registration link, and a contact email. Registration resolves to `/sign-up`. The email link was protected by Cloudflare and its destination could not be opened.
-- No endpoint schema, request/response fields, examples, or assets were accessible. Do not invent or implement the hidden endpoint details.
+- The visible intro describes an additional Query API for querying customer transactions using a Number or Email Address sent during Submit Order Request.
+- Page explicitly says documentation and assets are restricted. Visitors may not be logged in or their profiles may have limited access.
+- The login link resolves to `/forum`; the registration link resolves to `/sign-up`. Both destinations are kept local in the preview.
+- The page directs developers with accounts to request API access using a protected contact email. The email-protection destination could not be read, so the local page tells users to use the contact address displayed on Pesapal's original page rather than inventing an address.
+- No endpoint schema, request/response fields, examples, or assets were publicly accessible. Do not invent or implement hidden endpoint details.
 - Shared footer and helpfulness prompt.
 
 ## Source inconsistencies and access limitations
@@ -187,7 +192,7 @@ Every page will have its own `pages/api3/<slug>/index.html`; common API document
 - GetTransactionStatus lists INVALID/FAILED/COMPLETED/REVERSED and numeric status codes; the separate Integration guide describes PENDING as an interim state. Preserve page attribution and flag the distinction.
 - Recurring payment prose says iframe cadence options include quarterly, but the `frequency` parameter list omits QUARTERLY. Keep both source details distinct.
 - Refund `amount` is typed Float but shown as a quoted string in the sample.
-- Additional API3 details are access restricted. The sign-up route is public, but the login link destination and protected email destination were not conclusively verified.
+- Additional API3 details remain access restricted. The login link resolves to `/forum`, and the registration link resolves to `/sign-up`; the protected email destination is not exposed.
 - The authentication page reveals Pesapal's official sandbox credentials file only on request. Its values were visible during source inspection but have deliberately not been copied into this inventory or project. The local route uses a fixed server-side fetch and does not cache the response.
 
 ## Implementation rules for this module

@@ -1,7 +1,7 @@
 # API 3.0 Parity Review — Pages Reached So Far
 
 **Review date:** 11 December 2026  
-**Scope:** API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, and GetTransactionStatus. API 2.0 is deferred.
+**Scope:** API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, GetTransactionStatus, RecurringPayments, RefundRequest, OrderCancellation, and AdditionalEndpoints. API 2.0 is deferred.
 **Source:** The corresponding pages on [developer.pesapal.com](https://developer.pesapal.com/).
 
 ## Summary
@@ -13,6 +13,14 @@ GetIPNList has now been compared with the source and given a dedicated layout an
 SubmitOrderRequest has now been compared with the source and given a dedicated layout and stylesheet. Its request fields, address object, response details, callback/IPN parameters and examples, and payment status follow-up are present locally.
 
 GetTransactionStatus has now been compared with the source and given a dedicated layout and stylesheet. Its GET endpoints, query parameter, response fields and status mapping, complete sample response, and post-payment guidance are represented locally.
+
+RecurringPayments has been compared with the source and given a dedicated layout and stylesheet. Both request examples, the full subscription object, recurring IPN and response details, and source frequency discrepancy are retained. Both original diagrams remain in the project, with Pesapal-branded display copies shown locally (sample name/email adjusted at the user's request). A local compass flow preview links the order request, customer opt-in, scheduled subscription, and recurring IPN steps.
+
+RefundRequest has now been compared against Pesapal's official indexed page content and given a dedicated layout and stylesheet. Refund conditions, Sandbox/Live URLs, Bearer token and JSON headers, required body fields, request/response examples, finance processing, merchant approval, and confirmation-code guidance are represented locally. The source's `Float`/quoted-string amount difference and `error`/`status` response-name difference are both called out and retained. Direct access to the official page returned a Cloudflare verification screen during this pass, so the comparison used the official Pesapal search-indexed page content and the existing project inventory.
+
+OrderCancellation has now been compared against Pesapal's official indexed page content and given a dedicated layout and stylesheet. The three cancellation constraints, Sandbox/Live endpoints, Bearer token and JSON headers, required `order_tracking_id` (`Guid`), request and response examples, status meanings, and SubmitOrderRequest tracking-ID guidance are represented locally. The source's placeholder x characters despite the Guid type, and its `status` response row with type `message`, are preserved and annotated. The official result was indexed from Pesapal's own developer site.
+
+AdditionalEndpoints has now been compared directly with Pesapal's public access page and given a dedicated layout and stylesheet. The local version preserves the Query API overview, restricted-access notice, verified `/forum` login destination, and `/sign-up` registration route. It notes that the protected contact email could not be read and does not invent it. No restricted endpoint specifications or examples are added.
 
 ## Page comparison
 
@@ -78,20 +86,35 @@ Source: [Pesapal GetTransactionStatus](https://developer.pesapal.com/how-to-inte
 - Preserved the What Next payment storage/service instructions, IPN JSON response example and status meaning, callback-page instruction, and previous/next navigation.
 - Added a route-scoped layout for endpoint cards, request flow, status-code display, response table, source discrepancy note, and code samples.
 
+### RecurringPayments
+
+Source: [Pesapal Recurring / Subscription Based Payments](https://developer.pesapal.com/how-to-integrate/e-commerce/api-30-json/recurringpayments).
+
+- Preserved the source definitions, five benefits, `account_number` explanation/table, both request samples, customer enrollment flow, tokenization text, and subscription-management details.
+- Preserved the `subscription_details` parameter and `start_date`, `end_date`, and `frequency` descriptions, plus the source's requirement that customers accept enrollment on the iframe.
+- Preserved the source mismatch: the iframe section lists quarterly, while the `frequency` field list omits it. The local page calls out both values without changing them.
+- Preserved cancellation, card support, recurring IPN details and sample URL, extra `subscription_transaction_info` fields/sample, What Next guidance, IPN response example, and source warning.
+- The two image links are reachable. Added local copies in `pages/api3/recurringpayments/assets/` and embedded both diagrams in the page.
+- Added page-scoped visual sections for benefits, request samples, data tables, diagrams, IPN details, and the warning. The diagrams and sample payment data remain attributed to the Pesapal source page.
+
 ## Local checks performed
 
-- Direct GET returned HTTP 200 for the six reviewed pages, their page-specific stylesheets, the shared `app.js`, and the next route, RecurringPayments.
+- Direct GET returned HTTP 200 for the seven reviewed pages, their page-specific stylesheets, both RecurringPayments diagrams, the shared `app.js`, and the next route, RefundRequest.
 - Source-value checks confirmed the Postman URL, Sandbox/Live base URLs, authentication endpoints, IPN endpoints, and original online-form destinations in the local files.
 - `node --check app.js` and `python -m py_compile server.py` completed without syntax errors. Generated `__pycache__` files were removed.
 - An invalid registration request was rejected locally with HTTP 400 before any Pesapal API request.
 - The local credential-display endpoint was checked in the preceding work; credential values were not printed or written to this report.
 
+- RefundRequest local route and page stylesheet returned HTTP 200; local copy controls, source discrepancy notes, navigation links, and required content markers were checked in the served HTML.
+- OrderCancellation local route and page stylesheet returned HTTP 200; endpoint URLs, eligibility constraints, request/response samples, source annotations, and local links were checked in the served HTML.
+- AdditionalEndpoints local route and page stylesheet returned HTTP 200; visible access notice, local login/sign-up destinations, and restricted-content boundary were checked in the served HTML.
+
 ## Not verified in this review
 
 - Browser screenshot comparison, responsive appearance, mobile taps, keyboard behavior, and native form submission behavior were not inspected in a browser automation session.
 - No real authentication or IPN registration request was sent during this review. The successful live behavior of the new backend form therefore still depends on a user-submitted Sandbox request.
-- Source content beyond these six API3 pages has not been compared in this checkpoint.
+- Source content beyond these ten API3 pages has not been compared in this checkpoint.
 
 ## Recommended checkpoint
 
-Review the six local pages and, if desired, submit a Sandbox IPN registration using a publicly reachable IPN URL. Review GetTransactionStatus before continuing with RecurringPayments. Keep API 2.0 deferred until the user reopens that module.
+Review the ten API3 routes, including the AdditionalEndpoints access page. API3 page content is now covered; keep API 2.0 deferred. After visual review, continue with Point of Sale API Reference or another approved non-API2 module.

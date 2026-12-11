@@ -21,7 +21,7 @@ Open <http://localhost:8000/>. The preview is local to this computer.
 - `server.py` maps original public routes to their local page files. Routes that are not built yet receive a local pending page.
 - The RegisterIPNURL page submits credentials to Pesapal's documented token and registration endpoints through the local server; credentials are cleared after each request and not written to disk.
 - `docs/homepage-content-inventory.md`, `docs/integration-page-inventory.md`, `docs/api3-content-inventory.md`, and `docs/api2-content-inventory.md` record verified source content and unknowns separately.
-- `docs/api3-parity-review.md` records the source comparison and local checks for the first six API3 pages. API2 work is currently deferred; continue page-by-page with RecurringPayments after the review checkpoint.
+- `docs/api3-parity-review.md` records the source comparison and local checks for the API3 pages reached so far, now including RefundRequest, OrderCancellation, and the restricted AdditionalEndpoints access page. API2 work remains deferred; review API3 before choosing the next module.
 - `docs/PORTAL_MASTERPLAN.md` tracks modules and proposed product enhancements.
 
 When a new page is approved, create a folder under `pages/<route-name>/` for its HTML and page-specific CSS. Keep shared navigation and common styles in the existing shared files, add the original route to `PAGE_FILES` in `server.py`, and create/update a source inventory before implementing technical content.

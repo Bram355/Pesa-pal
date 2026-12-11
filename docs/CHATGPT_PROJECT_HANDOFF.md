@@ -1,4 +1,4 @@
-﻿# Pesapal Developer Portal Project Handoff
+# Pesapal Developer Portal Project Handoff
 
 Use this file to brief ChatGPT when continuing work on this project.
 
@@ -15,7 +15,7 @@ The product direction includes a real AI Developer Assistant on the homepage and
 - `docs/homepage-content-inventory.md` â€” first-pass homepage content and navigation inventory.
 - `docs/integration-page-inventory.md` â€” verified original `/integration` page text, route links, image URLs, and items the inspection tool could not verify.
 - `docs/api3-content-inventory.md` â€” verified API 3.0 route map, endpoint fields, examples, access restrictions, and source inconsistencies. Credential values are intentionally excluded.
-- `docs/api3-parity-review.md` â€” content comparison and local checks for API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, and GetTransactionStatus.
+- `docs/api3-parity-review.md` â€” content comparison and local checks for API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, GetTransactionStatus, RecurringPayments, RefundRequest, OrderCancellation, and AdditionalEndpoints.
 - `docs/api2-content-inventory.md` â€” inspected API 2.0 XML source pages, verified legacy content, links, samples, and unavailable files. No credentials are copied.
 - `docs/ROUTING_FIX_REPORT.md` â€” confirmed cause of the routing 404s, implemented fix, and verification results.
 
@@ -23,9 +23,10 @@ The product direction includes a real AI Developer Assistant on the homepage and
 
 - The homepage is implemented in `index.html`, with shared styles and interactions in `styles.css` and `app.js`.
 - The Integration page has its own `pages/integration/index.html` and `pages/integration/page.css`; `server.py` maps `/integration` to this page file.
-- Every API 3.0 route has its own `pages/api3/<endpoint>/index.html` file; `pages/api3/api3.css` holds shared API styles, and page-specific layout changes stay in that route's folder. API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, and GetTransactionStatus each now have their own `page.css`.
+- Every API 3.0 route has its own `pages/api3/<endpoint>/index.html` file; `pages/api3/api3.css` holds shared API styles, and page-specific layout changes stay in that route's folder. API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, GetTransactionStatus, RecurringPayments, RefundRequest, OrderCancellation, and AdditionalEndpoints each now have their own `page.css`.
 - RegisterIPNURL has a local Sandbox/Live form near the top of the page, with a hero jump link. It calls Pesapal's token and IPN registration APIs through `server.py`. Credentials are held only for the request, not logged or stored; successful responses show the IPN ID needed by SubmitOrderRequest. The original online forms are recorded in `docs/api3-content-inventory.md`.
 - Authentication has a Sandbox-only token quick test. It loads the first official sandbox credential pair only when requested, requests a Sandbox bearer token through the local backend, displays its expiry, and clears credential inputs after the request. Live merchant credentials are not accepted by this tool.
+- RecurringPayments has dedicated page styles, preserved source diagrams, Pesapal-branded display copies with sample name/email updated at the user's request, and a local compass flow preview route.
 - SubmitOrderRequest has a Sandbox playground near the top of the page. It loads a Sandbox token, retrieves the test account's registered IPNs, prefills a demo request with a dynamically generated unique order ID and listed notification ID, then sends only to Pesapal Sandbox on button press. It displays the response and a validated Sandbox checkout link; no live credentials are used.
 - Shared assistant markup is in `components/assistant-widget.html`; its backend selects verified source sections by local route.
 - `server.py` serves the project locally, maps built routes to page files, renders local pending pages for unbuilt routes, and provides `/api/status` and `/api/chat` for page-grounded assistants.
@@ -37,7 +38,7 @@ The product direction includes a real AI Developer Assistant on the homepage and
 - The `/integration` route is now a built local page based on its verified inventory. Five diagram slots are marked unavailable because the original image files could not be accessed by the inspection tool.
 - API 3.0 overview and endpoint routes are built as dedicated local page files. The restricted Additional API3 page only shows the source access notice. The Authentication page and direct local `/api3-demo-keys.txt` route reveal the official sandbox text inline on request through a fixed server-side fetch. Credential values are not stored or cached in the project. Sandbox token and order endpoints are `/api/request-sandbox-token`, `/api/sandbox-ipn-list`, and `/api/submit-sandbox-order`; they target Pesapal Sandbox only.
 - API2 source inspection is recorded, but Module 04 is deferred at the user's request. Do not resume it unless the user asks.
-- The current API3 page-by-page checkpoint covers API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, and GetTransactionStatus. Review SubmitOrderRequest in the local preview, then continue with GetTransactionStatus. API2 remains deferred.
+- The API3 page-by-page checkpoint covers API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, GetTransactionStatus, RecurringPayments, RefundRequest, OrderCancellation, and the restricted AdditionalEndpoints access page. Review the API3 pages in the local preview; API2 remains deferred.
 - The original Introduction menu item resolves to the homepage, so no separate Introduction page has been established.
 - This is local development only. Nothing has been deployed to production or published.
 
@@ -65,11 +66,11 @@ The product direction includes a real AI Developer Assistant on the homepage and
 
 ## Current next step
 
-Review the six API3 pages and `docs/api3-parity-review.md`. Continue the page-by-page API3 review with RecurringPayments after reviewing GetTransactionStatus. API 2.0 is deferred until the user asks to return to it. Keep every page in its own folder, use verified source content, and do not copy credential values. The Additional API3 route remains limited to the source's access notice.
+Review all API3 pages and `docs/api3-parity-review.md`. API2 remains deferred; choose a non-API2 module after visual review. Keep every page in its own folder, use verified source content, and do not copy credential values. The Additional API3 route remains limited to the source's access notice.
 
 ## Prompt to continue in ChatGPT
 
-> Continue the Pesapal Developer Portal rebuild. Read `README.md`, the handoff, `docs/PORTAL_MASTERPLAN.md`, relevant module inventories, and `docs/ROUTING_FIX_REPORT.md` first. Keep local navigation and original routes. Use a separate `pages/<route-name>/` folder for every page. Do not invent unavailable content or copy sandbox credential values. The Homepage, Integration guide, and API3 pages are built. API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, and GetTransactionStatus have parity notes in `docs/api3-parity-review.md`; continue next with RecurringPayments after reviewing GetTransactionStatus. API2 is deferred at the user's request. Keep the preview running and report changes and checks.
+> Continue the Pesapal Developer Portal rebuild. Read `README.md`, the handoff, `docs/PORTAL_MASTERPLAN.md`, relevant module inventories, and `docs/ROUTING_FIX_REPORT.md` first. Keep local navigation and original routes. Use a separate `pages/<route-name>/` folder for every page. Do not invent unavailable content or copy sandbox credential values. The Homepage, Integration guide, and API3 pages are built. API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, GetTransactionStatus, RecurringPayments, RefundRequest, OrderCancellation, and AdditionalEndpoints have parity notes in `docs/api3-parity-review.md`; API3 content is covered, and API2 remains deferred. API2 is deferred at the user's request. Keep the preview running and report changes and checks.
 
 
 
