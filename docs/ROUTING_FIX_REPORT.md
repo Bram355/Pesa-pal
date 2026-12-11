@@ -74,7 +74,7 @@ The original site's navigation and links expose these destinations. For local de
 | API 2.0 - XML parent | `/?Itemid=286` | Query string preserved; local pending page |
 | Integrators | `/index.php?Itemid=159&id=10&option=com_weblinks&view=category` | Local pending page |
 | Sandbox/test credentials | `/api3-demo-keys.txt` | Local pending page; no credential values copied |
-| POS API Reference | `/how-to-integrate/point-of-sale/api-reference` | Local pending page |
+| POS API Reference | `/how-to-integrate/point-of-sale/api-reference` | Built local page in `pages/pos/api-reference/` |
 | POS Wireless Connection | `/how-to-integrate/point-of-sale/wireless-connection` | Local pending page |
 | POS Wired Connection | `/how-to-integrate/point-of-sale/pos-wired-connection` | Local pending page |
 | API 3.0 JSON Reference | `/how-to-integrate/e-commerce/api-30-json/api-reference` | Local pending page |
