@@ -18,6 +18,7 @@ HOST = "127.0.0.1"
 PORT = 8000
 PAGE_FILES = {
     "/integration": ROOT / "pages" / "integration" / "index.html",
+    "/how-to-integrate/point-of-sale/api-reference": ROOT / "pages" / "pos" / "api-reference" / "index.html",
     "/how-to-integrate/e-commerce/api-30-json/api-reference": ROOT / "pages" / "api3" / "api-reference" / "index.html",
     "/how-to-integrate/e-commerce/api-30-json/authentication": ROOT / "pages" / "api3" / "authentication" / "index.html",
     "/how-to-integrate/e-commerce/api-30-json/registeripnurl": ROOT / "pages" / "api3" / "registeripnurl" / "index.html",
@@ -35,7 +36,7 @@ ROUTE_TITLES = {
     "/integration": "Integration",
     "/forum": "Forum",
     "/forum/index": "Forum",
-    "/how-to-integrate/point-of-sale/api-reference": "API Reference",
+    "/how-to-integrate/point-of-sale/api-reference": "Pesapal POS API",
     "/how-to-integrate/point-of-sale/wireless-connection": "Wireless Connection",
     "/how-to-integrate/point-of-sale/pos-wired-connection": "Wired Connection",
     "/how-to-integrate/e-commerce/api-30-json/api-reference": "API Reference",
@@ -160,6 +161,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
         inventory_files = {
             "/": (ROOT / "docs" / "homepage-content-inventory.md", "## Homepage content", "## Images and controls", "Homepage content"),
             "/integration": (ROOT / "docs" / "integration-page-inventory.md", "## Verified page content", "## Images and access status", "Integration guide content"),
+            "/how-to-integrate/point-of-sale/api-reference": (ROOT / "docs" / "pos-content-inventory.md", "## Verified page content", "## Images, buttons, and unknowns", "Pesapal POS API reference"),
             "/how-to-integrate/e-commerce/api-30-json/api-reference": (ROOT / "docs" / "api3-content-inventory.md", "## API reference", "## Authentication", "Pesapal API 3.0 reference"),
             "/how-to-integrate/e-commerce/api-30-json/authentication": (ROOT / "docs" / "api3-content-inventory.md", "## Authentication", "## Register IPN URL", "API 3.0 Authentication"),
             "/how-to-integrate/e-commerce/api-30-json/registeripnurl": (ROOT / "docs" / "api3-content-inventory.md", "## Register IPN URL", "## Get registered IPNs", "IPN URL registration"),

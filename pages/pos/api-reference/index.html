@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>Pesapal POS API - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/pos/api-reference/page.css"/></head><body class="api3-page pos-api-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><span>Point of sale (POS)</span></div><span class="pos-api-kicker">PESAPAL POINT OF SALE</span><h1>Pesapal POS API</h1><p>Two ways to receive transaction data from Pesapal Sabi machines.</p></div></section><main id="main" class="api3-layout pos-api-layout"><nav class="pos-sidebar" aria-label="Point of sale documentation"><span class="pos-sidebar-title">POINT OF SALE</span><a href="/how-to-integrate/point-of-sale/api-reference" aria-current="page">API Reference</a><a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a><a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a></nav><article class="pos-content">
+<section class="pos-intro-card">
+  <span class="pos-eyebrow"><i></i> PESAPAL SABI MACHINES</span>
+  <h2>Receive transaction data after customers pay</h2>
+  <p>Our Pesapal Sabi machines have the ability to allow businesses / merchants receive transactional data once customers make payment using these machines.</p>
+  <p>There are 2 ways you can receive payments done on the Pesapal Sabi machines:</p>
+</section>
+<section class="pos-methods" aria-label="Ways to receive Sabi machine payments">
+  <article class="pos-method pos-method-wireless">
+    <div class="pos-method-top"><span class="pos-method-number">01</span><span class="pos-method-icon" aria-hidden="true"><i></i><b></b><em></em></span></div>
+    <small>WIRELESS CONNECTION</small>
+    <h2>Secure data delivery over the internet</h2>
+    <p>This refers to a secure over the internet, HTTP POST REST (Representational State Transfer) API. You will need to share with Pesapal a secured URL (SSL enabled), to which Pesapal will post transactional data for each successful payment made via your Pesapal Sabi machine.</p>
+    <a class="pos-method-link" href="/how-to-integrate/point-of-sale/wireless-connection">Open the Wireless Connection page <span aria-hidden="true">&#8594;</span></a>
+  </article>
+  <article class="pos-method pos-method-wired">
+    <div class="pos-method-top"><span class="pos-method-number">02</span><span class="pos-method-icon pos-wire-icon" aria-hidden="true"><i></i><b></b><em></em></span></div>
+    <small>WIRED CONNECTION</small>
+    <h2>Connect an on-premises POS to Pesapal devices</h2>
+    <p>This refers to a connection between your computer hosting your on-premises POS and the Pesapal Devices through a cable from the PDQ or PinPad. The connection enables the transfer of data from your POS to Pesapal Devices. Pesapal Devices undertake the transactions and send back responses to your POS to undertake next steps based on the response received.</p>
+    <div class="pos-restricted-badge"><span aria-hidden="true">&#128274;</span> Wired API details are access restricted</div>
+  </article>
+</section>
+<section class="pos-access-panel" aria-labelledby="pos-access-title">
+  <div class="pos-access-lock" aria-hidden="true"><span></span></div>
+  <div class="pos-access-main">
+    <small>ACCESS RESTRICTION NOTICE (WIRED CONNECTION)</small>
+    <h2 id="pos-access-title">Wired connection documentation is limited</h2>
+    <p>Access to Pesapal's Sabi Wired connection APIs is restricted, and availability of documentation and assets is limited.</p>
+    <div class="pos-access-steps">
+      <div><b>Have a developer account?</b><p>Contact Pesapal to request access to the wired connection documentation. The contact email shown in the original page is protected and could not be read.</p></div>
+      <div><b>Need a developer account?</b><p>Register first, then contact Pesapal to request access.</p><a href="/sign-up">Open the local sign-up route <span aria-hidden="true">&#8594;</span></a></div>
+    </div>
+  </div>
+</section>
+<p class="pos-source-note">The wireless documentation is publicly available through the link above. No restricted wired endpoint specifications or assets are reproduced here.</p>
+<p class="api3-meta">Is this article helpful?</p>
+</article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>
