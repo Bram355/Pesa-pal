@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>Recurring Payments Flow Preview - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/api3/recurringpayments-flow/page.css"/></head><body class="api3-page api3-recurring-flow-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><a href="/?Itemid=194">E-commerce</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a><span>/</span><span>Flow Preview</span></div><span class="api3-kicker">PESAPAL API 3.0 &middot; JSON &middot; VISUAL GUIDE</span><h1>Recurring Payments Compass</h1><p>A simplified map from order request to each scheduled payment notification.</p></div></section><main id="main" class="api3-layout api3-recurring-layout"><nav class="api3-sidebar" aria-label="API 3.0 documentation"><span class="api3-sidebar-title">API 3.0 - JSON</span><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a><a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a><a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments" aria-current="page">RecurringPayments</a><a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a><a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a><a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a></nav><article class="api3-content recurring-content flow-content">
+<section class="flow-intro-card">
+  <span class="flow-intro-eyebrow">RECURRING PAYMENTS · FLOW PREVIEW</span>
+  <h2>Follow the recurring payment journey</h2>
+  <p>This visual guide summarizes Pesapal's published steps: submit an order, let the customer opt in on the Pesapal iframe, then handle recurring IPNs for scheduled payments.</p>
+  <p><strong>This is a diagram preview, not a live test.</strong> It does not submit an order or contact Pesapal.</p>
+</section>
+
+<section class="flow-diagram-section" aria-labelledby="flow-diagram-title">
+  <div class="flow-diagram-heading"><div><small>FOUR DIRECTIONS · ONE RECURRING CYCLE</small><h2 id="flow-diagram-title">The subscription compass</h2></div><a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">Back to RecurringPayments &#8599;</a></div>
+  <div class="recurring-flow-map" aria-label="Four step recurring payment flow">
+    <svg class="recurring-flow-arrows" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
+      <defs><marker id="flow-arrow-head" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#30ad9c"/></marker></defs>
+      <path d="M560 118 C700 135 780 190 817 280" marker-end="url(#flow-arrow-head)"/>
+      <path d="M820 420 C780 520 690 575 570 615" marker-end="url(#flow-arrow-head)"/>
+      <path d="M430 615 C300 575 205 510 174 420" marker-end="url(#flow-arrow-head)"/>
+      <path class="flow-loop-arrow" d="M165 315 C160 220 285 118 430 112" marker-end="url(#flow-arrow-head)"/>
+    </svg>
+    <ol class="recurring-flow-steps">
+      <li class="flow-step flow-step-north">
+        <span class="flow-step-direction"><b>N</b><small>01 · START</small></span>
+        <h3>Submit the order</h3>
+        <p>Send <code>SubmitOrderRequest</code> with <code>account_number</code>. You may also include optional <code>subscription_details</code>.</p>
+        <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">Open SubmitOrderRequest &#8594;</a>
+      </li>
+      <li class="flow-step flow-step-east">
+        <span class="flow-step-direction"><b>E</b><small>02 · CUSTOMER</small></span>
+        <h3>Customer opts in</h3>
+        <p>After the SubmitOrderRequest succeeds, the customer can opt into recurring payments on the Pesapal iframe. They choose frequency, start and end dates, and an amount unless your request supplies the subscription details.</p>
+        <span class="flow-step-tag">Customer consent required</span>
+      </li>
+      <li class="flow-step flow-step-south">
+        <span class="flow-step-direction"><b>S</b><small>03 · SCHEDULE</small></span>
+        <h3>Schedule and charges</h3>
+        <p>After the customer makes a successful payment, Pesapal creates the scheduled subscription. Pesapal emails the customer a confirmation with a link to manage the subscription. Scheduled charges follow the subscription.</p>
+        <span class="flow-step-tag">Schedule repeats</span>
+      </li>
+      <li class="flow-step flow-step-west">
+        <span class="flow-step-direction"><b>W</b><small>04 · MERCHANT</small></span>
+        <h3>Handle each recurring IPN</h3>
+        <p>When a scheduled payment succeeds, Pesapal sends an IPN with <code>OrderNotificationType=RECURRING</code>. Fetch payment details with <code>GetTransactionStatus</code>, store them, provide the subscribed service, then respond to the IPN.</p>
+        <div class="flow-step-links"><a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a><a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">Register IPN</a></div>
+      </li>
+    </ol>
+    <div class="recurring-flow-rose" aria-hidden="true"><span class="rose-n">N</span><span class="rose-e">E</span><span class="rose-s">S</span><span class="rose-w">W</span><i></i><b>RECURRING<br/>PAYMENTS</b></div>
+    <span class="flow-loop-label" aria-hidden="true">Recurring IPN for each successful scheduled charge</span>
+  </div>
+  <div class="flow-response-strip"><span class="flow-response-icon" aria-hidden="true">&#10003;</span><p><strong>After handling the event:</strong> Respond to the IPN with status <code>200</code> when it is received and processed, or <code>500</code> if there was an issue delivering the service.</p></div>
+  <aside class="flow-source-note"><strong>Frequency exactly as published:</strong> The iframe description lists daily, weekly, monthly, quarterly, or yearly. The optional <code>subscription_details.frequency</code> field lists DAILY, WEEKLY, MONTHLY, or YEARLY. Pesapal's page gives different lists in these two places; confirm the accepted API value with Pesapal before relying on quarterly.</aside>
+</section>
+
+<section class="flow-quick-links" aria-label="Related RecurringPayments documentation">
+  <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments"><small>FULL GUIDE</small><strong>Recurring / Subscription Based Payments &#8594;</strong></a>
+  <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest"><small>FIRST API STEP</small><strong>SubmitOrderRequest &#8594;</strong></a>
+</section>
+
+
+</main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>Â©2009-2017 PesaPalâ„¢, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>
+
