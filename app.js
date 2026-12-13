@@ -485,6 +485,12 @@ async function initializeAssistant() {
     const question = input.value.trim();
     if (question) { input.value = ''; ask(question); }
   });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (input.value.trim() && ready && !busy) form.requestSubmit();
+    }
+  });
   suggestions.addEventListener('click', (event) => {
     const button = event.target.closest('[data-question]');
     if (button) ask(button.dataset.question);
