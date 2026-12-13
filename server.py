@@ -16,6 +16,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PORT", "8000"))
+API3_REFERENCE = "/how-to-integrate/e-commerce/api-30-json/api-reference"
+API2_ROUTE_PREFIX = "/how-to-integrate/e-commerce/api-20-xml"
 PAGE_FILES = {
     "/integration": ROOT / "pages" / "integration" / "index.html",
     "/how-to-integrate/point-of-sale/api-reference": ROOT / "pages" / "pos" / "api-reference" / "index.html",
@@ -118,6 +120,14 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         route = urlsplit(self.path).path
+        query = urlsplit(self.path).query
+        if ((route in {"/", "/index.php"} and "Itemid=286" in query)
+                or route == API2_ROUTE_PREFIX or route.startswith(API2_ROUTE_PREFIX + "/")
+                or route.startswith("/pages/api2/") or route.startswith("/pages/samples-downloads/")):
+            self.send_response(302)
+            self.send_header("Location", API3_REFERENCE)
+            self.end_headers()
+            return
         if route == "/api/status":
             provider = os.environ.get("AI_PROVIDER", "gemini").lower()
             key_name = {"gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}.get(provider)

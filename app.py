@@ -12,6 +12,10 @@ from urllib.parse import unquote, urlsplit
 from server import ASSET_SUFFIXES, PAGE_FILES, ROOT, ROUTE_TITLES, PortalHandler
 
 
+API3_REFERENCE = "/how-to-integrate/e-commerce/api-30-json/api-reference"
+API2_ROUTE_PREFIX = "/how-to-integrate/e-commerce/api-20-xml"
+
+
 GET_API_ROUTES = {"/api/status", "/api/sandbox-credentials", "/api/sandbox-ipn-list"}
 POST_LIMITS = {
     "/api/chat": 16000,
@@ -156,6 +160,17 @@ def application(environ, start_response):
     raw_path = environ.get("PATH_INFO", "/")
     route = unquote(urlsplit(raw_path).path)
     query = environ.get("QUERY_STRING", "")
+
+    if method in {"GET", "HEAD"} and (
+        (route in {"/", "/index.php"} and "Itemid=286" in query)
+        or route == API2_ROUTE_PREFIX
+        or route.startswith(API2_ROUTE_PREFIX + "/")
+        or route == "/pages/api2"
+        or route.startswith("/pages/api2/")
+        or route == "/pages/samples-downloads"
+        or route.startswith("/pages/samples-downloads/")
+    ):
+        return _response(start_response, 302, b"", [("Location", API3_REFERENCE), ("Cache-Control", "no-store")], method)
 
     if method == "GET" and route == "/healthz":
         return _response(start_response, 200, b"ok", [("Content-Type", "text/plain; charset=utf-8"), ("Cache-Control", "no-store")])

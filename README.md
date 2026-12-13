@@ -16,7 +16,8 @@ Open <http://localhost:8000/>. If that port is occupied, set `$env:PORT = '8001'
 - `pages/integration/index.html` is the Integration page file.
 - `pages/integration/page.css` contains styles used only by the Integration page.
 - `pages/pos/<page>/` contains each POS page and its isolated stylesheet. The Samples & Downloads index is in `pages/samples-downloads/`; Official Extensions documentation and the verified setup guides are in `pages/official-extensions/`; read-only Forum pages are in `pages/forum/`; the Recommended Integrators directory is in `pages/integrators/`; the local Sign-Up bridge is in `pages/signup/`.
-- `pages/api3/<endpoint>/index.html` contains the API 3.0 overview and a separate file for each endpoint page; `pages/api3/api3.css` holds shared API documentation styles. `pages/api2/<page>/index.html` contains the source-informed API 2.0 reference, step-by-step, IPN, PHP, and .Net pages; Pesapal marks API 2.0 deprecated.
+- `pages/api3/<endpoint>/index.html` contains the API 3.0 overview and a separate file for each endpoint page; `pages/api3/api3.css` holds shared API documentation styles. Legacy API 2.0 page source remains in `pages/api2/` for reference but is not served by the portal.
+- API 2.0 has been removed from portal navigation. Legacy API 2.0 URLs redirect to the API 3.0 reference.
 - `components/assistant-widget.html` is the shared Pesapal assistant UI mounted by built pages.
 - `styles.css` and `app.js` contain shared site styles and behavior.
 - `server.py` maps original public routes to their local page files. Routes that are not built yet receive a local pending page.
