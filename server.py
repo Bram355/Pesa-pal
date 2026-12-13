@@ -2,6 +2,7 @@
 
 import html
 import json
+import logging
 import math
 import os
 import re
@@ -14,6 +15,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
+LOGGER = logging.getLogger(__name__)
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PORT", "8000"))
 API3_REFERENCE = "/how-to-integrate/e-commerce/api-30-json/api-reference"
@@ -281,7 +283,25 @@ class PortalHandler(SimpleHTTPRequestHandler):
             if not sources:
                 sources = [{"label": source_label, "href": page}]
             self._json(200, {"answer": answer, "sources": sources})
-        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
+        except urllib.error.HTTPError as error:
+            LOGGER.warning("AI provider returned HTTP %s", error.code)
+            if error.code == 429:
+                message = "The AI provider's free-tier limit may have been reached. Check its quota or try again later."
+            elif error.code in {401, 403}:
+                message = "The AI provider rejected the configured key. Check the key in Render's environment settings."
+            elif error.code == 404:
+                message = "The configured AI model was not found. Check the model setting."
+            else:
+                message = "The AI provider is temporarily unavailable. Please try again later."
+            self._json(502, {"error": message})
+        except TimeoutError:
+            LOGGER.warning("AI provider request timed out")
+            self._json(504, {"error": "The AI provider took too long to respond. Please try again."})
+        except urllib.error.URLError as error:
+            LOGGER.warning("AI provider connection failed (%s)", type(error.reason).__name__)
+            self._json(502, {"error": "Could not reach the AI provider. Please try again later."})
+        except (ValueError, json.JSONDecodeError):
+            LOGGER.warning("AI provider returned an invalid or empty response")
             self._json(502, {"error": "The AI service could not answer right now. Please try again."})
 
     def _request_sandbox_token(self):
