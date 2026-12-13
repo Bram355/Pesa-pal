@@ -52,7 +52,7 @@ The product direction includes a real AI Developer Assistant on the homepage and
 - The project files are in the user's local project folder. Continue by opening this folder in Codex/ChatGPT or by uploading this handoff file into a new conversation.
 - The preview is local to this computer. The port 8000 process is an older server; the current `server.py` preview is available at `http://localhost:8001/` because `PORT=8001` was set for this session.
 - No special permission is needed for local edits in this project, reading the supplied project files, checking the public original site, or running local route checks.
-- Ask before publishing/deploying to production, pushing changes to a remote repository, changing external systems, or handling secrets. The user selected OpenAI API with a backend; billable API use stays disabled until the user configures their key locally.
+- The user now prefers a free AI option. Gemini is the configured default; its provider key must be added privately in Render by the account owner. Do not request credentials in chat or put them in project files.
 - Never request or place provider credentials in frontend files, project documents, or chat.
 - Ask before replacing the existing static implementation with React/Vite; the supplied summary requests that stack, but the current project does not contain it.
 - Continue through the module sequence under the user's direction. Keep each page in its own `pages/<route-name>/` folder and keep each inventory's verified content separate from proposed interface enhancements.

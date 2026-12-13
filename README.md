@@ -30,7 +30,7 @@ When a new page is approved, create a folder under `pages/<route-name>/` for its
 
 ## AI assistant
 
-The homepage, Integration, API 3.0, POS, and Samples & Downloads assistants use the OpenAI Responses API from the Python backend and read only the verified inventory section for the current page. Set `OPENAI_API_KEY` in the server process environment before restarting `python server.py`. Never put API credentials in frontend files or commit them. The assistants remain disabled if no key is configured. Other technical documentation must be verified and added before the assistant answers from those pages.
+The homepage, Integration, API 3.0, POS, and Samples & Downloads assistants read only the verified inventory section for the current page. The default provider is Gemini (`AI_PROVIDER=gemini`, `GEMINI_API_KEY`, optional `GEMINI_MODEL`, default `gemini-3.8-flash`); OpenAI remains available with `AI_PROVIDER=openai`, `OPENAI_API_KEY`, and optional `OPENAI_MODEL`. Never put API credentials in frontend files or commit them. The assistant remains disabled if its provider key is missing. Gemini's free tier has eligibility and rate limits, and Google may use free-tier submitted content to improve its products. Other technical documentation must be verified and added before the assistant answers from those pages.
 
 ## Backend deployment
 

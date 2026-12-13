@@ -119,7 +119,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         route = urlsplit(self.path).path
         if route == "/api/status":
-            self._json(200, {"ready": bool(os.environ.get("OPENAI_API_KEY"))})
+            provider = os.environ.get("AI_PROVIDER", "gemini").lower()
+            key_name = {"gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}.get(provider)
+            self._json(200, {"ready": bool(key_name and os.environ.get(key_name))})
             return
         if route == "/api/sandbox-credentials":
             self._sandbox_credentials()
@@ -183,7 +185,11 @@ class PortalHandler(SimpleHTTPRequestHandler):
         except (ValueError, TypeError, json.JSONDecodeError):
             self._json(400, {"error": "Send a valid question, up to 1,000 characters."})
             return
-        api_key = os.environ.get("OPENAI_API_KEY")
+        provider = os.environ.get("AI_PROVIDER", "gemini").lower()
+        if provider not in {"gemini", "openai"}:
+            self._json(503, {"error": "The AI provider is not configured correctly."})
+            return
+        api_key = os.environ.get("GEMINI_API_KEY" if provider == "gemini" else "OPENAI_API_KEY")
         if not api_key:
             self._json(503, {"error": "The AI service is not configured in this preview yet."})
             return
@@ -229,14 +235,31 @@ class PortalHandler(SimpleHTTPRequestHandler):
                         "technical facts, routes, or credentials. If the source does not establish an answer, say the verified page "
                         "content does not cover it. Keep answers concise. Link to relevant local routes stated in the source using Markdown links.\n\n"
                         "VERIFIED SOURCE:\n" + source)
-        request_body = json.dumps({"model": os.environ.get("OPENAI_MODEL", "gpt-6.2-astra"), "instructions": instructions,
-                                   "input": clean, "max_output_tokens": 800, "store": False}).encode("utf-8")
-        request = urllib.request.Request("https://api.openai.com/v1/responses", data=request_body,
-             headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"}, method="POST")
         try:
+            if provider == "gemini":
+                model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+                request_body = json.dumps({
+                    "system_instruction": {"parts": [{"text": instructions}]},
+                    "contents": [{"role": "model" if item["role"] == "assistant" else "user",
+                                  "parts": [{"text": item["content"]}]} for item in clean],
+                    "generationConfig": {"maxOutputTokens": 800},
+                }).encode("utf-8")
+                request = urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    data=request_body,
+                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"}, method="POST")
+            else:
+                request_body = json.dumps({"model": os.environ.get("OPENAI_MODEL", "gpt-6.2-astra"), "instructions": instructions,
+                                           "input": clean, "max_output_tokens": 800, "store": False}).encode("utf-8")
+                request = urllib.request.Request("https://api.openai.com/v1/responses", data=request_body,
+                     headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"}, method="POST")
             with urllib.request.urlopen(request, timeout=45) as response:
                 result = json.loads(response.read())
-            answer = result.get("output_text") or "".join(block.get("text", "") for item in result.get("output", []) for block in item.get("content", []) if block.get("type") == "output_text")
+            if provider == "gemini":
+                answer = "".join(part.get("text", "") for candidate in result.get("candidates", [])
+                                 for part in candidate.get("content", {}).get("parts", []))
+            else:
+                answer = result.get("output_text") or "".join(block.get("text", "") for item in result.get("output", []) for block in item.get("content", []) if block.get("type") == "output_text")
             if not answer:
                 raise ValueError("Empty model response")
             known_routes = set(ROUTE_TITLES) | {"/"}

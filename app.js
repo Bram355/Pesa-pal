@@ -495,7 +495,7 @@ async function initializeAssistant() {
     status.textContent = ready ? 'AI connected · answers grounded in verified page content' : 'AI backend is not configured in this preview';
     input.disabled = !ready;
     send.disabled = !ready;
-    if (!ready) addMessage('The AI assistant is currently unavailable. Configure OPENAI_API_KEY on the local server to enable it. No questions are sent until then.', 'bot');
+    if (!ready) addMessage('The AI assistant is currently unavailable. Configure the selected AI provider key on the server to enable it. No questions are sent until then.', 'bot');
   }).catch(() => { status.textContent = 'Could not check AI service status'; });
 }
 

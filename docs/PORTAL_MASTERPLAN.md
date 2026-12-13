@@ -10,7 +10,7 @@ The work proceeds one module at a time. A module is inspected, inventoried, impl
 
 The portal should include a useful AI Developer Assistant on the homepage and make it available throughout the documentation experience when later modules are approved. It should answer Pesapal integration questions using verified portal documentation, point users to the relevant local page, and clearly say when the source material does not answer a question.
 
-The user selected the OpenAI API with a server backend. The homepage and Integration page assistants use the OpenAI Responses API from `server.py`, default to `gpt-6.2-astra` (overridable with `OPENAI_MODEL`), and select only the verified inventory for the current page. They must say when that source does not answer a question, link to local pages, and never invent Pesapal technical facts. Keep `OPENAI_API_KEY` in the server environment only; never put credentials in browser JavaScript, source files, or chat. The local preview reports when the key is missing and makes no simulated answers. AI usage is billable and has not been called until a key is configured by the user.
+The assistant uses a server-side provider. Gemini is the default (`AI_PROVIDER=gemini`, default model `gemini-3.8-flash`); OpenAI remains supported with `AI_PROVIDER=openai`. It selects only the verified inventory for the current page, links to local pages, and says when its source does not answer. Keep provider keys in the host environment only. Gemini's free tier has eligibility and rate limits, and Google may use free-tier content to improve products. The assistant remains disabled until a key is configured.
 
 ## Current state
 
@@ -175,10 +175,10 @@ These are product suggestions based on external documentation patterns, not feat
 
 ## Homepage AI setup and limits
 
-- Configure `OPENAI_API_KEY` in the environment of the local Python server. Do not place it in `.env` unless local secret-file handling is deliberately added and secured.
-- Optional model override: `OPENAI_MODEL`; default is `gpt-6.2-astra`.
+- For Gemini, configure `GEMINI_API_KEY` in the local Python server environment; optional settings are `AI_PROVIDER=gemini` and `GEMINI_MODEL` (default `gemini-3.8-flash`). OpenAI is also supported with `AI_PROVIDER=openai`, `OPENAI_API_KEY`, and `OPENAI_MODEL`.
+- Never place provider keys in frontend assets, source control, or chat.
 - Restart `python server.py` after setting environment values, then reopen `http://localhost:8000/`.
 - Until the key exists, the widget is disabled and clearly reports that the backend is not configured.
 - Current grounding covers only the verified homepage inventory. It does not yet contain API technical pages.
 - Before any production deployment, add authentication or abuse protection, rate limiting, monitoring, and deployment secret management; this localhost-only preview is not production-ready.
-- No live API request has been made; an OpenAI key must be configured before an end-to-end answer can be exercised.
+- No live AI request has been made; a provider key must be configured before an end-to-end answer can be exercised.
