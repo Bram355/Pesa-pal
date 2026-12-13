@@ -6,6 +6,7 @@ import logging
 import math
 import os
 import re
+import time
 import uuid
 import urllib.error
 import urllib.request
@@ -265,8 +266,17 @@ class PortalHandler(SimpleHTTPRequestHandler):
                                            "input": clean, "max_output_tokens": 800, "store": False}).encode("utf-8")
                 request = urllib.request.Request("https://api.openai.com/v1/responses", data=request_body,
                      headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(request, timeout=45) as response:
-                result = json.loads(response.read())
+            try:
+                with urllib.request.urlopen(request, timeout=45) as response:
+                    result = json.loads(response.read())
+            except urllib.error.HTTPError as first_error:
+                if first_error.code not in {500, 502, 503, 504}:
+                    raise
+                LOGGER.warning("AI provider returned HTTP %s; retrying once", first_error.code)
+                first_error.close()
+                time.sleep(1)
+                with urllib.request.urlopen(request, timeout=45) as response:
+                    result = json.loads(response.read())
             if provider == "gemini":
                 answer = "".join(part.get("text", "") for candidate in result.get("candidates", [])
                                  for part in candidate.get("content", {}).get("parts", []))
@@ -291,6 +301,8 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 message = "The AI provider rejected the configured key. Check the key in Render's environment settings."
             elif error.code == 404:
                 message = "The configured AI model was not found. Check the model setting."
+            elif error.code in {500, 502, 503, 504}:
+                message = f"The AI provider returned a temporary error (HTTP {error.code}). Please try again shortly."
             else:
                 message = "The AI provider is temporarily unavailable. Please try again later."
             self._json(502, {"error": message})
