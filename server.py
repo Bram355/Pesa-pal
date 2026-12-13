@@ -249,7 +249,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                         "VERIFIED SOURCE:\n" + source)
         try:
             if provider == "gemini":
-                model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+                model = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
                 request_body = json.dumps({
                     "system_instruction": {"parts": [{"text": instructions}]},
                     "contents": [{"role": "model" if item["role"] == "assistant" else "user",
