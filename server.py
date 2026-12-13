@@ -57,7 +57,7 @@ PAGE_FILES = {
     "/how-to-integrate/e-commerce/api-30-json/order-cancellation-api": ROOT / "pages" / "api3" / "order-cancellation-api" / "index.html",
     "/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints": ROOT / "pages" / "api3" / "additional-api3-endpoints" / "index.html",
 }
-ASSET_SUFFIXES = {".css", ".js", ".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico", ".woff", ".woff2"}
+ASSET_SUFFIXES = {".css", ".js", ".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico", ".woff", ".woff2", ".webm"}
 ROUTE_TITLES = {
     "/integration": "Integration",
     "/forum": "Forum",

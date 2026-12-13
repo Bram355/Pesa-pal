@@ -10,6 +10,8 @@ python server.py
 
 Open <http://localhost:8000/>. If that port is occupied, set `$env:PORT = '8001'` before `python server.py` and open <http://localhost:8001/>. The preview is local to this computer.
 
+The user walkthrough video is [`artifacts/portal-user-walkthrough.webm`](artifacts/portal-user-walkthrough.webm) and is served at `/artifacts/portal-user-walkthrough.webm` on the deployed portal.
+
 ## Page-by-page project structure
 
 - `index.html` is the homepage page file.
