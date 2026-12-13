@@ -1,5 +1,7 @@
 ﻿# Homepage Routing Fix Report
 
+> Historical routing report: its original route table records an earlier stage of the rebuild. For current route coverage and remaining gaps, use `docs/PORTAL_PARITY_AUDIT.md` and `PAGE_FILES` in `server.py`.
+
 > **Historical snapshot:** This report documents the original routing repair. Its route table and ?pending? labels describe the state immediately after that repair, not the current build. Current module/page status is tracked in `PORTAL_MASTERPLAN.md` and `CHATGPT_PROJECT_HANDOFF.md`.
 
 ## Current implementation addendum (10 December 2026)
@@ -75,7 +77,7 @@ The original site's navigation and links expose these destinations. For local de
 | Integrators | `/index.php?Itemid=159&id=10&option=com_weblinks&view=category` | Local pending page |
 | Sandbox/test credentials | `/api3-demo-keys.txt` | Local pending page; no credential values copied |
 | POS API Reference | `/how-to-integrate/point-of-sale/api-reference` | Built local page in `pages/pos/api-reference/` |
-| POS Wireless Connection | `/how-to-integrate/point-of-sale/wireless-connection` | Local pending page |
+| POS Wireless Connection | `/how-to-integrate/point-of-sale/wireless-connection` | Built local page in `pages/pos/wireless-connection/` |
 | POS Wired Connection | `/how-to-integrate/point-of-sale/pos-wired-connection` | Local pending page |
 | API 3.0 JSON Reference | `/how-to-integrate/e-commerce/api-30-json/api-reference` | Local pending page |
 | API 3.0 Authentication | `/how-to-integrate/e-commerce/api-30-json/authentication` | Local pending page |

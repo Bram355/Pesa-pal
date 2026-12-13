@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081b38"/><title>Wireless Connection - Pesapal Developer Community</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><link rel="stylesheet" href="/styles.css"/><link rel="stylesheet" href="/pages/api3/api3.css"/><link rel="stylesheet" href="/pages/pos/api-reference/page.css"/><link rel="stylesheet" href="/pages/pos/wireless-connection/page.css"/></head><body class="api3-page pos-wireless-page"><a class="skip-link" href="#main">Skip to content</a>    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Pesapal Developer Community home">
+          <span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/">Developer</a>
+          <a class="nav-link" href="/forum">Forum</a>
+          <a class="nav-link" href="/">Introduction</a>
+          <a class="nav-link" href="/integration">Integration</a>
+          <details class="nav-group">
+            <summary>API <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown">
+              <div class="nav-column">
+                <span class="nav-label">Point of sale (POS)</span>
+                <a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a>
+                <a href="/how-to-integrate/point-of-sale/wireless-connection">Wireless Connection</a>
+                <a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=194">E-commerce</a>
+                <span class="nav-label">API 3.0 - JSON</span>
+                <a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">RegisterIPNURL</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/getregisteredipn">GetIPNList</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">SubmitOrderRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">GetTransactionStatus</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/refund-request">RefundRequest</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/order-cancellation-api">OrderCancellation</a>
+                <a href="/how-to-integrate/e-commerce/api-30-json/additional-api3-endpoints">AdditionalEndpoints</a>
+              </div>
+              <div class="nav-column">
+                <a class="nav-label nav-parent-label" href="/?Itemid=286">API 2.0 - XML</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/samples-downloads">Samples &amp; Downloads</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/api-reference">API Reference</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/step-by-step">Step By Step</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/ipn">IPN</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/php-sample">PHP Sample</a>
+                <a href="/how-to-integrate/e-commerce/api-20-xml/net-sample">.Net Sample</a>
+              </div>
+            </div>
+          </details>
+          <details class="nav-group plugins-group">
+            <summary>Official Pesapal plugins <span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-dropdown small-dropdown">
+              <a href="/official-extensions">Download Plugins</a>
+              <a href="/official-extensions/documentation">Documentation</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header><section class="api3-hero"><div class="api3-hero-inner"><div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API</span><span>/</span><span>Point of sale (POS)</span></div><span class="pos-api-kicker">PESAPAL POINT OF SALE</span><h1>WIRELESS CONNECTIVITY</h1><p>Notification and verification endpoints for Pesapal Sabi machine payments.</p></div></section><main id="main" class="api3-layout pos-wireless-layout"><nav class="pos-sidebar" aria-label="Point of sale documentation"><span class="pos-sidebar-title">POINT OF SALE</span><a href="/how-to-integrate/point-of-sale/api-reference">API Reference</a><a href="/how-to-integrate/point-of-sale/wireless-connection" aria-current="page">Wireless Connection</a><a href="/how-to-integrate/point-of-sale/pos-wired-connection">Wired Connection</a></nav><article class="pos-wireless-content">
+<section class="wireless-intro">
+  <span class="wireless-eyebrow"><i></i> PESAPAL SABI MACHINES</span>
+  <h2>Send payment details wirelessly to your system</h2>
+  <p>Achieving seamless integration with your Point of Sale (POS) is possible through wireless transmission of payment details to your designated endpoint.</p>
+  <p>The initiation of this request will originate from the POS devices, and upon a successful transaction, the relevant information will be transmitted to your specified endpoint, allowing you to efficiently settle the bill on your end.</p>
+  <p>This guide covers both endpoints you need to implement: one to receive transaction notifications from Pesapal and one to verify a transaction before settling it in your system.</p>
+  <p>To facilitate the reception of payments within their external systems, merchants are required to provide Pesapal with a secure URL using SSL encryption. Pesapal will then initiate an HTTP POST request to the merchant system, sending the transaction details with the specified parameters.</p>
+</section>
+<figure class="wireless-source-figure"><div class="wireless-image-unavailable"><span aria-hidden="true">&#9635;</span><strong>Pesapal's source diagram could not be retrieved for this local preview.</strong><small>Source asset: developer.pesapal.com/images/wireless1.png</small></div><figcaption>Image shown on the original Wireless Connection page; its visual content could not be verified.</figcaption></figure>
+<section class="wireless-implementation" aria-labelledby="wireless-overview-title">
+  <div class="wireless-section-title"><span>01</span><div><small>IMPLEMENTATION OVERVIEW</small><h2 id="wireless-overview-title">Two endpoints work together</h2></div></div>
+  <div class="wireless-flow"><article><span>1</span><b>Transaction Notification Endpoint</b><p>Pesapal sends completed transaction details to the merchant endpoint.</p></article><i aria-hidden="true">&#8594;</i><article><span>2</span><b>Transaction Verification Endpoint</b><p>Merchant verifies the transaction status using the <code>confirmation_code</code> received from the notification payload.</p></article></div>
+</section>
+<section class="wireless-endpoint" aria-labelledby="notification-title">
+  <div class="wireless-section-title"><span>02</span><div><small>ENDPOINT 1: TRANSACTION NOTIFICATION -POST REQUEST</small><h2 id="notification-title">Receive a completed payment notification</h2></div></div>
+  <p>After a customer completes a payment on a Pesapal terminal, Pesapal sends an HTTP POST request to your SSL-secured endpoint containing the transaction details. You must provide Pesapal with your endpoint URL in advance.</p>
+  <aside class="wireless-security-note"><span aria-hidden="true">&#128274;</span><p>For security purposes, Pesapal will include authentication credentials provided by the merchant in the request headers. Merchants should validate these credentials before processing the received transaction information.</p></aside>
+  <h3>Request headers</h3>
+  <div class="wireless-table-wrap"><table><thead><tr><th>Header</th><th>Data Type</th><th>Description</th></tr></thead><tbody><tr><td><code>Consumerkey</code></td><td>String</td><td>Merchant application username.</td></tr><tr><td><code>Consumersecret</code></td><td>String</td><td>Merchant application password.</td></tr></tbody></table></div>
+  <h3>Request parameters</h3>
+  <div class="wireless-table-wrap"><table><thead><tr><th>Parameter</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead><tbody>
+    <tr><td><code>first_name</code></td><td>String</td><td>Represents the first name of the customer</td><td>John</td></tr>
+    <tr><td><code>last_name</code></td><td>String</td><td>Represents the last name of the customer</td><td>Doe</td></tr>
+    <tr><td><code>phone</code></td><td>String</td><td>Represents the phone number of the customer if provided</td><td>0712345678</td></tr>
+    <tr><td><code>amount</code></td><td>Decimal</td><td>Represents the amount paid by the customer</td><td>1.00</td></tr>
+    <tr><td><code>payment_option</code></td><td>String</td><td>Represents the payment option used by the customer e.g. Visa, MasterCard, Mpesa</td><td>Visa</td></tr>
+    <tr><td><code>transaction_date</code></td><td>datetime</td><td>Represents the date and time when the transaction was completed</td><td>2019-08-14T14:41:21.4612553Z</td></tr>
+    <tr><td><code>currency</code></td><td>String</td><td>Represents the currency used during the transaction</td><td>KES, USD</td></tr>
+    <tr><td><code>merchant_reference</code></td><td>String</td><td>Represents the merchant reference if it was provided by the merchant</td><td>1234</td></tr>
+    <tr><td><code>id</code></td><td>int</td><td>Represents the Pesapal unique transaction ID</td><td>12</td></tr>
+    <tr><td><code>confirmation_code</code></td><td>String</td><td>Represents the payment confirmation code received for M-Pesa or card payments</td><td>QWE1234</td></tr>
+  </tbody></table></div>
+  <div class="api3-code wireless-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "id":10463,
+  "first_name":"joe",
+  "last_name":"doe",
+  "phone":"+254712345678",
+  "amount":1.0,
+  "payment_option":"Visa",
+  "transaction_date":"2022-02-04T14:19:05.0210431Z",
+  "currency":"KES",
+  "merchant_reference":"TEST",
+  "confirmation_code":"test10"
+}</code></pre></div>
+  <div class="wireless-response-intro"><span>HTTP 200</span><p>Once you have received and processed the notification, respond to Pesapal with an HTTP 200.</p></div>
+  <div class="api3-code wireless-code"><div class="api3-code-head"><span>Expected Json Response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "status":"200",
+  "message":"Ok"
+}</code></pre></div>
+</section>
+<section class="wireless-endpoint wireless-verify" aria-labelledby="verification-title">
+  <div class="wireless-section-title"><span>03</span><div><small>ENDPOINT 2: TRANSACTION VERIFICATION -POST REQUEST</small><h2 id="verification-title">Verify before you settle or fulfill</h2></div></div>
+  <p>After receiving a notification (Endpoint 1), call this Pesapal-hosted endpoint to independently confirm the transaction status before completing any order, service activation, or settlement. The verification response is the final source of truth.</p>
+  <div class="wireless-api-url"><div><small>VERIFICATION ENDPOINT</small><code>https://ext.pesapal.com/api/transactions/verifytransaction</code></div><span>Pesapal-hosted</span></div>
+  <aside class="wireless-security-note"><span aria-hidden="true">&#128274;</span><p>An API key is required. Share your server's IP address with Pesapal to receive your key. Include the API key on every request using the <code>APIKey</code> header.</p></aside>
+  <h3>Authentication header</h3>
+  <div class="wireless-table-wrap"><table><thead><tr><th>Header</th><th>Value shown in source</th></tr></thead><tbody><tr><td><code>APIKey</code></td><td><code>Your API key xxx</code></td></tr></tbody></table></div>
+  <h3>Request body parameter</h3>
+  <div class="wireless-table-wrap"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>confirmation_code</code></td><td>String</td><td>The <code>confirmation_code</code> received in the Endpoint 1 notification payload (e.g. <code>QWE1234</code>).</td></tr></tbody></table></div>
+  <div class="api3-code wireless-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "confirmation_code": "QWE1234"
+}</code></pre></div>
+  <h3>Sample response</h3>
+  <div class="api3-code wireless-code"><div class="api3-code-head"><span>Verification response</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
+  "amount": 1.00,
+  "posting_status": 0,
+  "transaction_date": "2026-06-17T07:19:53.767",
+  "status": 1,
+  "status_description": "completed",
+  "currency": "KES",
+  "merchant_ref": "test",
+  "payment_option": "MasterCard",
+  "confirmation_code": "QWE1234",
+  "posting_status_description": "Success"
+}</code></pre></div>
+  <aside class="wireless-contact-note"><strong>Source note:</strong> Pesapal offers tailored support for this payload and displays a contact email on the original page. The protected email address could not be recovered for this preview.</aside>
+</section>
+<p class="api3-meta">Is this article helpful?</p>
+</article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
+      <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
+      <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
+    </footer><script src="/app.js"></script></body></html>

@@ -14,7 +14,7 @@ The user selected the OpenAI API with a server backend. The homepage and Integra
 
 ## Current state
 
-- Current progress: **Module 01 â€” Homepage** and **Module 02 â€” Integration Guide** are implemented. **Module 03 â€” API 3.0 JSON** has a verified inventory and dedicated local page files. API Reference, Authentication, RegisterIPNURL, GetIPNList, SubmitOrderRequest, GetTransactionStatus, RecurringPayments, RefundRequest, OrderCancellation, and the restricted AdditionalEndpoints access page have been reviewed and refreshed page by page; the comparison checkpoint is `docs/api3-parity-review.md`. API3 content coverage is complete. The Point of Sale module is now in progress, beginning with the POS API Reference; its inventory and parity review are in `docs/pos-content-inventory.md` and `docs/pos-parity-review.md`. API2 remains deferred. **Module 04 — API 2.0 XML** is inventoried in `docs/api2-content-inventory.md` and deferred at the user's request. Browser visual review remains outstanding.
+- Current progress: Homepage, Integration Guide, and API 3.0 JSON pages are implemented. All three POS pages are implemented. Module 06 Samples & Downloads has a local resource index. Module 07 Official Extensions has the Documentation listing and four verified setup guides. Module 08 Forum has read-only local pages for recent-topic entry, categories, rules, help, and search guidance. The Recommended Integrators source directory is rebuilt locally, and Sign-Up is represented by a local bridge to Pesapal's registration form. The Shopify article is unverified and the protected plugin-download listing remains pending. The other five API 2.0 pages now have source-informed local summaries. Desktop and corrected 390-pixel mobile captures are complete for POS and Samples & Downloads; the local preview uses `http://localhost:8000/` when started.
 - The initial homepage is in `index.html`, `styles.css`, and `app.js`.
 - The Integration page is in `pages/integration/index.html` with page-scoped styles in `pages/integration/page.css`; `/integration` is mapped to that page by `server.py`.
 - API 3.0 routes have their own folders under `pages/api3/`; shared API documentation styling is in `pages/api3/api3.css`, with page-specific stylesheets for reviewed pages. The shared assistant UI lives in `components/assistant-widget.html` and its backend selects the verified source section for the current route.
@@ -75,7 +75,7 @@ The original responses for `/?Itemid=194` and `/?Itemid=286` were not accessible
 
 Preserve the Developer Community introduction, API 3.0 REST/JSON description, API 2.0 deprecation notice, sample resources, recommended integrators, forum text, sandbox link, community paragraph, prominent integration/sample links, feedback prompt, footer links, and complete navigation. The first-pass content record is `docs/homepage-content-inventory.md`.
 
-**Next work:** keep all destinations local with a clear pending state for unbuilt pages; verify navigation clicks, direct routes, refresh, history, mobile menus, and homepage content against the original; then request review and approval.
+**Next work:** review the new API 2.0 pages and complete final route and browser checks. Corrected mobile emulation shows POS/Samples content fits. Official Extensions docs are implemented where source content was available; protected downloads and two menu-parent routes remain unresolved.
 
 ### Introduction navigation item (no separate page established)
 
@@ -91,29 +91,39 @@ Inspect and preserve the original reference, authentication, IPN registration/li
 
 ### Module 04 â€” API 2.0 XML
 
-Preserve the legacy reference, samples/downloads, step-by-step guide, IPN, PHP sample, and .Net sample. Retain the deprecated status and original examples. Source inspection is complete; implementation is pending inventory review.
+Preserve the legacy reference, samples/downloads, step-by-step guide, IPN, PHP sample, and .Net sample. Retain the deprecated status and original examples. Source inspection is complete. Samples & Downloads is implemented in Module 06; the other five API 2.0 pages now have local source-informed summaries.
 
-Source inspection for all six API 2.0 pages is recorded in `docs/api2-content-inventory.md`, including verified copy, linked downloads and images, and inaccessible assets. **Status:** deferred at the user's request. Resume this module only when the user asks to return to API 2.0.
+Source inspection for all six API 2.0 pages is recorded in `docs/api2-content-inventory.md`. The Samples & Downloads resource index is built separately under Module 06. **Status:** API Reference, Step By Step, IPN, PHP Sample, and .Net Sample have source-informed local pages under `pages/api2/`. The historical code is labeled as legacy; unavailable diagrams and download payloads are not reconstructed.
 
 ### Module 05 â€” Point of Sale
 
 Inspect and preserve API Reference, Wireless Connection, and Wired Connection pages, including any access restrictions and linked resources.
 
+**Current status:** All three local pages and route mappings are implemented. Route and stylesheet HTTP checks passed on the current server code at port 8001. The port 8000 preview belongs to an older process; the current server is running at `http://localhost:8001/`. Desktop captures were reviewed. Corrected 390-pixel emulation shows the pages fit; the POS sidebar scrolls horizontally by design.
+
 ### Module 06 â€” Samples and Downloads
 
 Verify each source download and sample link. Preserve the external GitHub API 3 sample destination and any original file destinations.
 
+**Current status:** The resource index is built at `/how-to-integrate/e-commerce/api-20-xml/samples-downloads`. Twelve original download links and the API 3 GitHub sample link are recorded in `docs/samples-downloads-content-inventory.md` and parity-reviewed. DLL and ZIP payloads could not be inspected; their direct source destinations are preserved. Desktop and corrected 390-pixel mobile captures were reviewed; content fits, and the API 2.0 sidebar scrolls horizontally by design.
+
 ### Module 07 â€” Official Extensions
+
+**Current status:** The Documentation listing and four verifiable guides are built and inventoried. The Shopify article body was unavailable to inspection and is marked unverified. The Download Plugins route is behind a verification interstitial and remains pending. All local routes returned HTTP 200 on port 8001. See `docs/official-extensions-content-inventory.md` and `docs/official-extensions-parity-review.md`.
 
 Inspect the plugin listing and documentation pages, then preserve source links, titles, and instructions.
 
 ### Module 08 â€” Developer Forum
 
+**Current status:** Read-only pages are built for `/forum`, `/forum/index`, `/forum/rules`, `/forum/help`, and `/forum/search`. Live topics and forum functions remain on the original service. Routes returned HTTP 200; corrected 390-pixel mobile captures fit. See `docs/forum-content-inventory.md` and `docs/forum-parity-review.md`.
+
 Preserve the original forum destination and behavior where applicable. Do not imitate forum functionality without a separate approved scope.
 
 ### Module 09 â€” Final Integration and Quality Assurance
 
-After module approvals, verify all routes, direct access, refresh, back/forward, responsive layouts, accessibility, completeness, and deployment readiness.
+The Recommended Integrators source page is implemented at `/index.php?Itemid=159&id=10&option=com_weblinks&view=category`; Sign-Up is a local bridge to the official form. Route and stylesheet checks pass. See the `docs/integrators-*` and `docs/signup-*` inventories and reviews.
+
+Next, complete direct-route, refresh, back/forward, responsive, accessibility, and content checks across all built pages. The remaining route gaps are protected plugin downloads and two unverified query-string parent routes; the Shopify article body also remains unavailable.
 
 ## Content and route rules
 

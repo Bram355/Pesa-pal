@@ -1,6 +1,6 @@
 # API 2.0 XML Module — Source Content Inventory
 
-**Status:** Source inspection completed; local page implementation is not started. This file records public page content and destinations for review before implementation.
+**Status:** Source inspection is complete. Samples & Downloads is implemented under Module 06. The API Reference, Step By Step, IPN, PHP Sample, and .Net Sample now have local source-informed pages. Legacy code has been summarized with its historical status and source links; unavailable source diagrams and binary targets are not reconstructed.
 
 **Inspection date:** 10 December 2026 (Africa/Nairobi)
 
@@ -15,7 +15,7 @@ The page text below is verified from the current public pages. Linked files are 
 | Page | Original route | Status |
 |---|---|---|
 | API Reference | `/how-to-integrate/e-commerce/api-20-xml/api-reference` | Opened; full page text inspected |
-| Samples & Downloads | `/how-to-integrate/e-commerce/api-20-xml/samples-downloads` | Opened; links inspected |
+| Samples & Downloads | `/how-to-integrate/e-commerce/api-20-xml/samples-downloads` | Source inventoried and local resource index implemented under Module 06 |
 | Step By Step | `/how-to-integrate/e-commerce/api-20-xml/step-by-step` | Opened; six steps and four image links inspected |
 | IPN | `/how-to-integrate/e-commerce/api-20-xml/ipn` | Opened; text and PHP/.Net examples inspected |
 | PHP Sample | `/how-to-integrate/e-commerce/api-20-xml/php-sample` | Opened; page example inspected; linked PDF also opened |
