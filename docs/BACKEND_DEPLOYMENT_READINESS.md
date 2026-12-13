@@ -2,7 +2,9 @@
 
 ## Current state
 
-`server.py` is a local preview server built on Python's standard-library `http.server`. It serves the portal and proxies selected requests to OpenAI and Pesapal. It binds to `127.0.0.1` and is suitable for local review, not direct public deployment.
+`server.py` is the local preview server built on Python's standard-library `http.server`. It binds to `127.0.0.1` and is suitable for local review.
+
+`app.py` is the production WSGI entry point. It serves the same local pages and dispatches the existing API handlers through a WSGI interface. `requirements.txt` pins Gunicorn, the production WSGI server. On Render, use `pip install -r requirements.txt` as the build command and `gunicorn app:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60` as the start command. The app includes `/healthz` for the platform health check.
 
 The current backend has no database, account system, or persistent merchant credential storage. A database is not needed for the current read-only portal and request-proxy features.
 
@@ -18,7 +20,7 @@ The current backend has no database, account system, or persistent merchant cred
 ## Required before public launch
 
 1. **Choose the hosting target and domain.** Keep the Python application on a private process/network interface and put it behind the host's HTTPS proxy or load balancer.
-2. **Replace the development server.** Run the application with a production-capable Python server/runtime supported by the selected host. Do not expose `http.server` directly to the internet.
+2. **Configure a production service.** Deploy `app:application` with Gunicorn. Do not expose `server.py` or Python's `http.server` directly to the internet.
 3. **Configure secrets in the host.** `OPENAI_API_KEY` is optional and enables the assistant. `OPENAI_MODEL` is optional; the current default is `gpt-6.2-astra`. Never put secrets in frontend files, source control, or browser responses. Merchant credentials should remain request-scoped.
 4. **Add abuse and spend controls.** Apply rate limits to `/api/chat` and Pesapal proxy endpoints at the edge or application layer. Set request and connection timeouts, concurrency limits, and an OpenAI spend alert/budget appropriate to the owner.
 5. **Set origin policy.** Keep the frontend and API same-origin where possible. If they must use separate origins, allow only the exact production origin and the required methods and headers; do not enable wildcard credentialed CORS.

@@ -20,6 +20,7 @@ Open <http://localhost:8000/>. If that port is occupied, set `$env:PORT = '8001'
 - `components/assistant-widget.html` is the shared Pesapal assistant UI mounted by built pages.
 - `styles.css` and `app.js` contain shared site styles and behavior.
 - `server.py` maps original public routes to their local page files. Routes that are not built yet receive a local pending page.
+- `app.py` is the production WSGI entry point. Install `requirements.txt`, then run `gunicorn app:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --timeout 60` in a Linux host environment. `server.py` remains the local preview server.
 - The RegisterIPNURL page submits credentials to Pesapal's documented token and registration endpoints through the local server; credentials are cleared after each request and not written to disk.
 - Source inventories record verified content and unknowns separately: `docs/homepage-content-inventory.md`, `docs/integration-page-inventory.md`, `docs/api3-content-inventory.md`, `docs/api2-content-inventory.md`, `docs/samples-downloads-content-inventory.md`, and `docs/official-extensions-content-inventory.md`, `docs/forum-content-inventory.md`, `docs/integrators-content-inventory.md`, and `docs/signup-content-inventory.md`.
 - `docs/api3-parity-review.md` records source comparison and checks for API3 pages. POS inventories and parity reviews are in the corresponding `docs/pos-*.md` files. Samples & Downloads, API 2.0, Official Extensions, the Forum, Recommended Integrators, and Sign-Up have source inventories and parity notes.
