@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: pesapal-developer-portal-preview
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit

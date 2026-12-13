@@ -35,3 +35,5 @@ The homepage, Integration, API 3.0, POS, and Samples & Downloads assistants use 
 ## Backend deployment
 
 `server.py` is for local preview and is not ready to expose directly to the public internet. See [`docs/BACKEND_DEPLOYMENT_READINESS.md`](docs/BACKEND_DEPLOYMENT_READINESS.md) for what is implemented and the deployment work required before launch.
+
+For a personal Render preview, `render.yaml` defines a free web service with AI disabled. In Render, choose **New > Blueprint**, connect this GitHub repository, and approve the Blueprint. The preview uses Render's temporary `onrender.com` address; no custom domain is required.

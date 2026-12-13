@@ -30,4 +30,8 @@ The current backend has no database, account system, or persistent merchant cred
 
 ## Hosting information needed for the final deployment plan
 
-The remaining external decision is the hosting provider and public domain. Once those are known, map the provider's runtime, secret manager, TLS, edge rate limiting, logs, and health checks to the items above. Do not send API keys or merchant credentials in chat; configure them through the provider's secret settings.
+The repository now includes `render.yaml` for a personal, free Render preview. It uses the repository's `main` branch, Gunicorn WSGI entry point, and `/healthz` health check. It does not configure `OPENAI_API_KEY`, a custom domain, or paid resources.
+
+To create the preview, sign in to a personal Render account, choose **New > Blueprint**, connect `Bram355/Pesa-pal`, and approve the Blueprint. Render creates a temporary `onrender.com` address. The address is publicly reachable; free services can sleep when idle, so this is for personal review rather than production. No domain purchase or DNS change is needed for this step.
+
+Before enabling AI or inviting public users, add endpoint rate limits and spend controls. Configure any API key only in Render's secret settings; do not send API keys or merchant credentials in chat.
