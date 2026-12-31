@@ -405,9 +405,20 @@ class PortalHandler(SimpleHTTPRequestHandler):
             with urllib.request.urlopen(request, timeout=20) as response:
                 result = json.loads(response.read())
             if not isinstance(result, dict) or not isinstance(result.get("token"), str) or not result["token"]:
+                provider_error = result.get("error") if isinstance(result, dict) else None
+                provider_code = provider_error.get("code") if isinstance(provider_error, dict) else None
+                provider_code = provider_code if isinstance(provider_code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", provider_code) else None
+                provider_status = result.get("status") if isinstance(result, dict) else None
+                details = []
+                if provider_status is not None:
+                    details.append(f"status {str(provider_status)[:30]}")
+                if provider_code:
+                    details.append(f"code {provider_code}")
+                detail_text = f" ({'; '.join(details)})" if details else ""
                 self._json(502, {
-                    "error": f"Pesapal did not issue a {environment_name} token. Check the credentials and try again.",
-                    "status": result.get("status") if isinstance(result, dict) else None,
+                    "error": f"Pesapal {environment_name} authentication did not return a token{detail_text}. Check that these credentials belong to the {environment_name} environment.",
+                    "status": provider_status,
+                    "provider_code": provider_code,
                 })
                 return
             self._json(200, {
