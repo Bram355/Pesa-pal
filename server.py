@@ -53,6 +53,8 @@ SANDBOX_DEFAULT_COUNTRY = "Kenya"
 API3_REFERENCE = "/how-to-integrate/e-commerce/api-30-json/api-reference"
 API2_ROUTE_PREFIX = "/how-to-integrate/e-commerce/api-20-xml"
 PAGE_FILES = {
+    "/official-extensions": ROOT / "pages" / "official-extensions" / "index.html",
+    "/plugins": ROOT / "pages" / "official-extensions" / "index.html",
     "/integration": ROOT / "pages" / "integration" / "index.html",
     "/how-to-integrate/point-of-sale/api-reference": ROOT / "pages" / "pos" / "api-reference" / "index.html",
     "/how-to-integrate/point-of-sale/wireless-connection": ROOT / "pages" / "pos" / "wireless-connection" / "index.html",
