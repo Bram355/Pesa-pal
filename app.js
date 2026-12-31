@@ -15,6 +15,14 @@ if (menuButton && navigation) {
   });
 }
 
+async function loadSandboxCredentials(country = 'Kenya') {
+  const response = await fetch(`/api/sandbox-credentials?country=${encodeURIComponent(country)}`, { cache: 'no-store' });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Could not load Sandbox credentials.');
+  if (!data.consumer_key || !data.consumer_secret) throw new Error('Sandbox credentials were not available for this country.');
+  return data;
+}
+
 document.addEventListener('click', async (event) => {
   const button = event.target.closest('.copy-code');
   if (!button) return;
@@ -51,7 +59,7 @@ document.addEventListener('click', async (event) => {
     if (output) output.textContent = '';
     if (status) {
       status.hidden = false;
-      status.textContent = 'Credentials will load from Pesapal when requested.';
+      status.textContent = 'Official Pesapal Sandbox demo credentials.';
     }
     return;
   }
@@ -59,10 +67,10 @@ document.addEventListener('click', async (event) => {
   if (output) output.textContent = '';
   if (status) {
     status.hidden = false;
-    status.textContent = 'Loading official sandbox credentials from Pesapal…';
+    status.textContent = 'Loading Pesapal Sandbox demo credentials…';
   }
   try {
-    const response = await fetch('/api/sandbox-credentials', { cache: 'no-store' });
+    const response = await fetch('/api/sandbox-credentials?all=1', { cache: 'no-store' });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Could not load the sandbox credentials.');
     if (panel.hidden || panel.dataset.requestId !== String(requestId)) return;
@@ -77,6 +85,7 @@ document.addEventListener('click', async (event) => {
 const authTokenForm = document.querySelector('#auth-token-form');
 const authLoadSandboxButton = document.querySelector('#auth-load-sandbox');
 if (authTokenForm && authLoadSandboxButton) {
+  const countryField = document.querySelector('#auth-sandbox-country');
   const keyField = authTokenForm.elements.consumer_key;
   const secretField = authTokenForm.elements.consumer_secret;
   const submitButton = authTokenForm.querySelector('.auth-token-submit');
@@ -97,21 +106,16 @@ if (authTokenForm && authLoadSandboxButton) {
     tokenValue = '';
     if (tokenOutput) tokenOutput.textContent = '';
     if (expiryOutput) expiryOutput.textContent = '';
-    status.textContent = 'Loading official sandbox credentials from Pesapal…';
+    status.textContent = `Loading ${countryField?.value || 'Kenya'} Sandbox credentials…`;
 
     try {
-      const response = await fetch('/api/sandbox-credentials', { cache: 'no-store' });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Could not load the sandbox credentials.');
-      const key = data.credentials.match(/^\s*consumer_key\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
-      const secret = data.credentials.match(/^\s*consumer_secret\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
-      if (!key || !secret) throw new Error('Pesapal’s sandbox credential format could not be read.');
-      keyField.value = key;
-      secretField.value = secret;
+      const data = await loadSandboxCredentials(countryField?.value || 'Kenya');
+      keyField.value = data.consumer_key;
+      secretField.value = data.consumer_secret;
       keyField.disabled = false;
       secretField.disabled = false;
       submitButton.disabled = false;
-      status.textContent = 'Official sandbox credentials loaded. Request a token when ready.';
+      status.textContent = `${data.country} Sandbox credentials loaded. Request a token when ready.`;
     } catch (error) {
       status.textContent = error.message;
     } finally {
@@ -129,6 +133,7 @@ if (authTokenForm && authLoadSandboxButton) {
     if (expiryOutput) expiryOutput.textContent = '';
     status.textContent = 'Requesting a sandbox bearer token from Pesapal…';
     const credentials = { consumer_key: keyField.value, consumer_secret: secretField.value };
+    try { sessionStorage.removeItem('pesapalSandboxAuth'); } catch { /* Ignore unavailable session storage. */ }
 
     try {
       const response = await fetch('/api/request-sandbox-token', {
@@ -140,6 +145,9 @@ if (authTokenForm && authLoadSandboxButton) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Pesapal could not issue a sandbox token.');
       tokenValue = data.token;
+      try {
+        sessionStorage.setItem('pesapalSandboxAuth', JSON.stringify({ token: tokenValue, expiresAt: Date.now() + 5 * 60 * 1000 }));
+      } catch { /* The token remains available on this page even if session storage is blocked. */ }
       if (tokenOutput) tokenOutput.textContent = tokenValue;
       if (expiryOutput) expiryOutput.textContent = data.expiryDate ? `Expires ${data.expiryDate} (UTC)` : 'Pesapal issued a sandbox token.';
       if (resultPanel) resultPanel.hidden = false;
@@ -176,12 +184,47 @@ document.addEventListener('click', (event) => {
   if (!['sandbox', 'live'].includes(environment)) return;
   const environmentField = document.querySelector('#ipn-environment');
   if (environmentField) environmentField.value = environment;
+  const countryField = document.querySelector('#ipn-sandbox-country-field');
+  const loadCredentialsButton = document.querySelector('#ipn-load-sandbox');
+  const consumerKey = document.querySelector('#ipn-registration-form')?.elements.consumer_key;
+  const consumerSecret = document.querySelector('#ipn-registration-form')?.elements.consumer_secret;
+  if (environment === 'live') {
+    if (countryField) countryField.hidden = true;
+    if (loadCredentialsButton) loadCredentialsButton.hidden = true;
+    if (consumerKey) consumerKey.value = '';
+    if (consumerSecret) consumerSecret.value = '';
+  } else {
+    if (countryField) countryField.hidden = false;
+    if (loadCredentialsButton) loadCredentialsButton.hidden = false;
+  }
   choice.parentElement.querySelectorAll('.ipn-form-choice').forEach((button) => {
     const selected = button === choice;
     button.classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
   });
 });
+
+const ipnLoadSandboxButton = document.querySelector('#ipn-load-sandbox');
+if (ipnLoadSandboxButton) {
+  const form = document.querySelector('#ipn-registration-form');
+  const countryField = document.querySelector('#ipn-sandbox-country');
+  const status = document.querySelector('#ipn-submit-status');
+  ipnLoadSandboxButton.addEventListener('click', async () => {
+    const country = countryField?.value || 'Kenya';
+    ipnLoadSandboxButton.disabled = true;
+    status.textContent = `Loading ${country} Sandbox credentials…`;
+    try {
+      const credentials = await loadSandboxCredentials(country);
+      form.elements.consumer_key.value = credentials.consumer_key;
+      form.elements.consumer_secret.value = credentials.consumer_secret;
+      status.textContent = `${credentials.country} Sandbox credentials loaded. They will be cleared after registration.`;
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      ipnLoadSandboxButton.disabled = false;
+    }
+  });
+}
 
 document.addEventListener('submit', async (event) => {
   const form = event.target.closest('#ipn-registration-form');
@@ -226,7 +269,12 @@ document.addEventListener('submit', async (event) => {
     idValue.textContent = registration.ipn_id || 'Pesapal did not include an IPN ID in its response.';
     resultBox.append(message, idLabel, idValue);
     resultBox.hidden = false;
-    status.textContent = 'Registration completed. Credentials have been cleared from the form.';
+    if (payload.environment === 'sandbox' && typeof registration.ipn_id === 'string' && registration.ipn_id) {
+      try { sessionStorage.setItem('pesapalSandboxNotificationId', registration.ipn_id); } catch { /* The registration result remains visible on this page. */ }
+    }
+    status.textContent = payload.environment === 'sandbox'
+      ? 'Registration completed. Credentials were cleared; the Sandbox notification ID is ready to use on the SubmitOrderRequest page in this tab.'
+      : 'Registration completed. Credentials have been cleared from the form.';
   } catch (error) {
     status.textContent = `${error.message} Credentials have been cleared from the form.`;
   } finally {
@@ -248,6 +296,9 @@ if (submitOrderPlayground) {
   const resultPanel = document.querySelector('#submitorder-playground-result');
   const responseOutput = document.querySelector('#submitorder-response-json');
   const checkoutLink = document.querySelector('#submitorder-checkout-link');
+  const sandboxCountry = document.querySelector('#submitorder-sandbox-country');
+  const bearerTokenField = document.querySelector('#submitorder-bearer-token');
+  const notificationIdField = document.querySelector('#submitorder-notification-id');
   let sandboxToken = '';
 
   const setStatus = (message, state = '') => {
@@ -255,14 +306,46 @@ if (submitOrderPlayground) {
     status.dataset.state = state;
   };
 
-  function firstSandboxCredentials(text) {
-    const key = text.match(/^\s*consumer_key\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
-    const secret = text.match(/^\s*consumer_secret\s*[:=]\s*["']?([^\r\n"']+?)["']?\s*$/im)?.[1]?.trim();
-    if (!key || !secret) throw new Error('Pesapal’s sandbox credential format could not be read.');
-    return { consumer_key: key, consumer_secret: secret };
+  try {
+    const savedAuth = JSON.parse(sessionStorage.getItem('pesapalSandboxAuth') || 'null');
+    if (savedAuth?.token && Number(savedAuth.expiresAt) > Date.now()) {
+      bearerTokenField.value = savedAuth.token;
+      sandboxToken = savedAuth.token;
+    } else if (savedAuth) {
+      sessionStorage.removeItem('pesapalSandboxAuth');
+    }
+    notificationIdField.value = sessionStorage.getItem('pesapalSandboxNotificationId') || '';
+    if (sandboxToken && notificationIdField.value) {
+      const order = JSON.parse(requestEditor.value);
+      order.id = `DEMO-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+      order.notification_id = notificationIdField.value;
+      requestEditor.value = JSON.stringify(order, null, 2);
+      sendButton.disabled = false;
+      setStatus('Your saved Sandbox bearer token and registered IPN are ready. Review the order and send it here.', 'success');
+    } else {
+      setStatus('Authenticate and register a Sandbox IPN in this tab, or enter the token and notification ID here.');
+    }
+  } catch {
+    setStatus('Enter a Sandbox bearer token and registered notification ID, or prepare them with the demo account.');
   }
 
   prepareButton.addEventListener('click', async () => {
+    if (bearerTokenField.value.trim() && notificationIdField.value.trim()) {
+      sandboxToken = bearerTokenField.value.trim();
+      try {
+        const order = JSON.parse(requestEditor.value);
+        order.id = `DEMO-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+        order.notification_id = notificationIdField.value.trim();
+        requestEditor.value = JSON.stringify(order, null, 2);
+        sendButton.disabled = false;
+        resultPanel.hidden = true;
+        checkoutLink.hidden = true;
+        setStatus('Token and notification ID are ready. Review the order and send it here.', 'success');
+      } catch {
+        setStatus('The request body must be valid JSON.', 'error');
+      }
+      return;
+    }
     prepareButton.disabled = true;
     sendButton.disabled = true;
     sandboxToken = '';
@@ -271,14 +354,12 @@ if (submitOrderPlayground) {
     ipnWrap.hidden = true;
     resultPanel.hidden = true;
     checkoutLink.hidden = true;
-    setStatus('Loading Pesapal’s official Sandbox credentials…');
+    setStatus(`Loading ${sandboxCountry?.value || 'Kenya'} Sandbox credentials…`);
     let credentials = { consumer_key: '', consumer_secret: '' };
 
     try {
-      const credentialsResponse = await fetch('/api/sandbox-credentials', { cache: 'no-store' });
-      const credentialsData = await credentialsResponse.json();
-      if (!credentialsResponse.ok) throw new Error(credentialsData.error || 'Could not load official Sandbox credentials.');
-      credentials = firstSandboxCredentials(credentialsData.credentials);
+      const credentialsData = await loadSandboxCredentials(sandboxCountry?.value || 'Kenya');
+      credentials = { consumer_key: credentialsData.consumer_key, consumer_secret: credentialsData.consumer_secret };
       setStatus('Requesting a fresh Sandbox bearer token…');
 
       const tokenResponse = await fetch('/api/request-sandbox-token', {
@@ -288,6 +369,7 @@ if (submitOrderPlayground) {
       const tokenData = await tokenResponse.json();
       if (!tokenResponse.ok) throw new Error(tokenData.error || 'Could not get a Sandbox bearer token.');
       sandboxToken = tokenData.token;
+      bearerTokenField.value = sandboxToken;
 
       setStatus('Finding a registered notification ID for the Sandbox test account…');
       const ipnResponse = await fetch('/api/sandbox-ipn-list', {
@@ -315,6 +397,7 @@ if (submitOrderPlayground) {
       const order = JSON.parse(requestEditor.value);
       order.id = `DEMO-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
       order.notification_id = ipnSelect.value;
+      notificationIdField.value = ipnSelect.value;
       requestEditor.value = JSON.stringify(order, null, 2);
       sendButton.disabled = false;
       setStatus('Sandbox request is ready. Review the sample, then send when you’re ready.', 'success');
@@ -332,6 +415,7 @@ if (submitOrderPlayground) {
     try {
       const order = JSON.parse(requestEditor.value);
       order.notification_id = ipnSelect.value;
+      notificationIdField.value = ipnSelect.value;
       requestEditor.value = JSON.stringify(order, null, 2);
     } catch {
       setStatus('The request body is not valid JSON. Correct it before sending.', 'error');
@@ -340,8 +424,9 @@ if (submitOrderPlayground) {
 
   submitOrderPlayground.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!sandboxToken) {
-      setStatus('Prepare a fresh Sandbox request before sending.', 'error');
+    sandboxToken = bearerTokenField.value.trim() || sandboxToken;
+    if (!sandboxToken || !notificationIdField.value.trim()) {
+      setStatus('Enter or load a Sandbox bearer token and registered notification ID before sending.', 'error');
       sendButton.disabled = true;
       return;
     }
@@ -352,6 +437,7 @@ if (submitOrderPlayground) {
       setStatus('The request body must be valid JSON.', 'error');
       return;
     }
+    order.notification_id = notificationIdField.value.trim();
 
     sendButton.disabled = true;
     prepareButton.disabled = true;
@@ -367,6 +453,9 @@ if (submitOrderPlayground) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Pesapal Sandbox rejected this order request.');
+      bearerTokenField.value = '';
+      sandboxToken = '';
+      try { sessionStorage.removeItem('pesapalSandboxAuth'); } catch { /* Ignore unavailable session storage. */ }
       const result = data.result;
       responseOutput.textContent = JSON.stringify(result, null, 2);
       resultPanel.hidden = false;
@@ -383,10 +472,13 @@ if (submitOrderPlayground) {
       const providerMessage = typeof result?.error?.message === 'string' ? result.error.message : '';
       setStatus(rejected ? (providerMessage || 'Pesapal returned an error response. Review the Sandbox response below.') : 'Pesapal Sandbox returned a response. The test token has been cleared.', rejected ? 'error' : 'success');
     } catch (error) {
+      responseOutput.textContent = JSON.stringify({ error: error.message || 'The order request failed before Pesapal returned a response.' }, null, 2);
+      resultPanel.hidden = false;
+      checkoutLink.hidden = true;
       setStatus(error.message, 'error');
     } finally {
       prepareButton.disabled = false;
-      sendButton.disabled = true;
+      sendButton.disabled = !bearerTokenField.value.trim() || !notificationIdField.value.trim();
     }
   });
 }

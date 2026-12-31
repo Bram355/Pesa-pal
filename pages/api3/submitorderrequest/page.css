@@ -9,6 +9,11 @@
 .api3-submitorder-page .submitorder-playground-head p{color:#07845c;font-size:.68rem;font-weight:850;letter-spacing:.12em;margin:0 0 .25rem}
 .api3-submitorder-page .submitorder-playground-head h3{color:#143b32;font-size:1.2rem;margin:0}
 .api3-submitorder-page .submitorder-playground-copy,.api3-submitorder-page .submitorder-playground-footnote{color:#526c64;font-size:.84rem;line-height:1.7}
+.api3-submitorder-page .submitorder-auth-fields{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.9rem 0}
+.api3-submitorder-page .submitorder-auth-fields label{color:#24483c;display:block;font-size:.78rem;font-weight:800}
+.api3-submitorder-page .submitorder-auth-fields input,.api3-submitorder-page #submitorder-sandbox-country{background:#fff;border:1px solid #cfe2d9;border-radius:7px;color:#31574b;font:inherit;font-size:.82rem;margin-top:.35rem;max-width:100%;padding:.65rem;width:100%}
+.api3-submitorder-page .submitorder-auth-fields input:focus-visible,.api3-submitorder-page #submitorder-sandbox-country:focus-visible{outline:3px solid #4ecaa2;outline-offset:2px}
+@media(max-width:640px){.api3-submitorder-page .submitorder-auth-fields{grid-template-columns:1fr}}
 .api3-submitorder-page .submitorder-prepare,.api3-submitorder-page .submitorder-send{background:#09845f;border:1px solid #087b59;border-radius:8px;color:#fff;cursor:pointer;font-size:.84rem;font-weight:800;padding:.72rem 1rem}
 .api3-submitorder-page .submitorder-prepare:hover,.api3-submitorder-page .submitorder-send:hover:not(:disabled){background:#066c4d}
 .api3-submitorder-page .submitorder-prepare:disabled,.api3-submitorder-page .submitorder-send:disabled{cursor:not-allowed;opacity:.52}

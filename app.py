@@ -113,12 +113,12 @@ def _fallback_page(route, query):
 
     shown_route = html.escape(route + (f"?{query}" if query else ""))
     if route == "/api3-demo-keys.txt":
-        message = "Sandbox credentials are retrieved from Pesapal only when you choose to reveal them. They are not stored in this project."
+        message = "Official public demo merchant credentials for Sandbox testing are available on request. They do not work with the live API."
         credential_control = (
             '<button class="fallback-original sandbox-credentials-toggle" type="button" '
             'aria-expanded="false" aria-controls="sandbox-credentials-panel">Show sandbox credentials</button>'
             '<section class="sandbox-credentials-panel" id="sandbox-credentials-panel" hidden>'
-            '<p class="sandbox-credentials-status" role="status">Credentials will load from Pesapal when requested.</p>'
+            '<p class="sandbox-credentials-status" role="status">Official Sandbox demo credentials.</p>'
             '<pre class="sandbox-credentials-output" data-credentials-output></pre></section>'
         )
     else:

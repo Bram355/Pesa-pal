@@ -66,15 +66,18 @@
 </section>
 <section class="auth-token-tool" aria-labelledby="auth-token-tool-title">
     <div class="auth-token-tool-heading"><span class="auth-token-tool-icon" aria-hidden="true">&#8594;</span><div><p class="auth-eyebrow">SANDBOX QUICK TEST</p><h4 id="auth-token-tool-title">Get a sandbox bearer token</h4></div></div>
-    <p>Load Pesapal's official sandbox credentials, then request a short-lived token. This tool sends credentials to Pesapal's Sandbox endpoint only; do not enter live credentials here.</p>
-    <button class="auth-load-sandbox" id="auth-load-sandbox" type="button">Load official sandbox credentials</button>
+    <p>Choose the demo merchant country, load its official Sandbox credentials, then request a short-lived token. These demo keys work only with Pesapal Sandbox.</p>
+    <label class="auth-sandbox-country" for="auth-sandbox-country">Demo merchant country
+      <select id="auth-sandbox-country"><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Malawi</option><option>Rwanda</option><option>Zambia</option><option>Zimbabwe</option></select>
+    </label>
+    <button class="auth-load-sandbox" id="auth-load-sandbox" type="button">Load selected Sandbox credentials</button>
     <form id="auth-token-form" autocomplete="off">
       <div class="auth-token-fields"><label>consumer_key<input name="consumer_key" type="password" autocomplete="off" spellcheck="false" required disabled/></label><label>consumer_secret<input name="consumer_secret" type="password" autocomplete="new-password" spellcheck="false" required disabled/></label></div>
       <button class="auth-token-submit" type="submit" disabled>Request sandbox bearer token</button>
       <p class="auth-token-status" id="auth-token-status" role="status" aria-live="polite">Load the official sandbox credentials to begin.</p>
       <div class="auth-token-result" id="auth-token-result" hidden><div><strong>Bearer token</strong><button class="auth-token-copy" type="button">Copy token</button></div><pre><code data-token-output></code></pre><p data-token-expiry></p></div>
     </form>
-    <p class="auth-token-privacy">Credentials are fetched from Pesapal only when requested, used for this sandbox request, and cleared from the form afterward. The token is shown here and is not stored.</p>
+    <p class="auth-token-privacy">These official public demo keys are used only for this Sandbox request and cleared from the form afterward. The bearer token is kept in this browser tab for up to five minutes so the SubmitOrderRequest page can use it, then removed after an order or when the tab closes.</p>
   </section>
 <section class="auth-section" aria-labelledby="auth-token-url-heading">
   <div class="auth-section-heading"><span class="auth-section-number">02</span><div><p class="auth-eyebrow">TOKEN GENERATION API</p><h3 id="auth-token-url-heading">Token generation URLs</h3></div></div>
@@ -93,7 +96,7 @@
   <div class="auth-section-heading"><span class="auth-section-number">04</span><div><p class="auth-eyebrow">MERCHANT CREDENTIALS</p><h3 id="auth-params-heading">Request Parameters</h3></div></div>
   <p>Your live/production consumer_key and consumer_secret will be sent to your merchant email on opening a business/merchant account.</p>
   <div class="auth-resource-links"><a href="https://www.pesapal.com/dashboard/account/register" target="_blank" rel="noreferrer">Open a live/production business account <span aria-hidden="true">&#8599;</span></a><button class="sandbox-credentials-toggle" type="button" aria-expanded="false" aria-controls="sandbox-credentials-panel">Show sandbox credentials <span aria-hidden="true">&#9662;</span></button></div>
-  <section class="sandbox-credentials-panel" id="sandbox-credentials-panel" hidden aria-label="Sandbox credentials"><div class="sandbox-credentials-panel-head"><strong>Pesapal demo/sandbox credentials</strong><button class="sandbox-credentials-toggle" type="button" aria-expanded="true" aria-controls="sandbox-credentials-panel">Hide</button></div><p class="sandbox-credentials-status" role="status">Credentials will load from Pesapal when requested.</p><pre class="sandbox-credentials-output" data-credentials-output></pre><p class="sandbox-credentials-footnote">Loaded from Pesapal on request; not stored in this project.</p></section>
+  <section class="sandbox-credentials-panel" id="sandbox-credentials-panel" hidden aria-label="Sandbox credentials"><div class="sandbox-credentials-panel-head"><strong>Pesapal demo/sandbox credentials</strong><button class="sandbox-credentials-toggle" type="button" aria-expanded="true" aria-controls="sandbox-credentials-panel">Hide</button></div><p class="sandbox-credentials-status" role="status">Credentials are included from Pesapal's official Sandbox test data.</p><pre class="sandbox-credentials-output" data-credentials-output></pre><p class="sandbox-credentials-footnote">These are public demo merchant keys for Sandbox testing only. Never use them with the live API. <a href="https://developer.pesapal.com/start/test-data/#sandbox-keys" target="_blank" rel="noreferrer">View Pesapal's current Sandbox keys</a>.</p></section>
   <div class="auth-parameter-grid"><div class="auth-parameter-card"><span class="parameter-index">01</span><div><strong>consumer_key</strong><p>The consumer_key parameter must be set to <code>merchant consumer_key</code></p></div><div class="parameter-chips"><span>String</span><span>Required</span></div></div><div class="auth-parameter-card"><span class="parameter-index">02</span><div><strong>consumer_secret</strong><p>The consumer_secret parameter must be set to <code>merchant consumer_secret.</code></p></div><div class="parameter-chips"><span>String</span><span>Required</span></div></div></div>
   <div class="api3-code auth-code"><div class="api3-code-head"><span>Sample Request</span><button type="button" class="copy-code">Copy</button></div><pre><code>{
   "consumer_key": "xxxxx",

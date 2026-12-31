@@ -56,8 +56,14 @@
 </section>
 <section class="submitorder-playground" aria-labelledby="submitorder-playground-title">
   <div class="submitorder-playground-head"><span class="submitorder-playground-icon" aria-hidden="true">&#9655;</span><div><p>SANDBOX API PLAYGROUND</p><h3 id="submitorder-playground-title">Try SubmitOrderRequest here</h3></div></div>
-  <p class="submitorder-playground-copy">Prepare a sample order with Pesapal's official Sandbox credentials and a registered Sandbox IPN. Review or edit the request, then send it directly to Pesapal from this page. This creates a Sandbox order only.</p>
-  <button id="submitorder-prepare" class="submitorder-prepare" type="button">Prepare sandbox request</button>
+  <p class="submitorder-playground-copy">Use the bearer token from Authentication and the notification ID from IPN registration, then send your order directly to Pesapal Sandbox from this page. If you arrived here in the same tab, those values load automatically. This creates a Sandbox order only.</p>
+  <label for="submitorder-sandbox-country">Sandbox demo merchant country</label>
+  <select id="submitorder-sandbox-country"><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Malawi</option><option>Rwanda</option><option>Zambia</option><option>Zimbabwe</option></select>
+  <div class="submitorder-auth-fields">
+    <label for="submitorder-bearer-token">Sandbox bearer token<input id="submitorder-bearer-token" type="password" autocomplete="off" spellcheck="false" placeholder="Generated on the Authentication page"/></label>
+    <label for="submitorder-notification-id">Registered notification_id<input id="submitorder-notification-id" type="text" autocomplete="off" spellcheck="false" placeholder="Returned by IPN registration"/></label>
+  </div>
+  <button id="submitorder-prepare" class="submitorder-prepare" type="button">Prepare request with token and IPN</button>
   <p id="submitorder-playground-status" class="submitorder-playground-status" role="status" aria-live="polite">Prepare a fresh Sandbox token and load a registered notification ID before sending.</p>
   <div class="submitorder-ipn-choice" hidden><label for="submitorder-ipn-select">Registered Sandbox IPN</label><select id="submitorder-ipn-select" disabled><option value="">Load registered IPNs first</option></select></div>
   <form id="submitorder-playground-form">
@@ -92,7 +98,21 @@
     <div class="submitorder-result-head"><strong>Pesapal Sandbox response</strong><a id="submitorder-checkout-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Sandbox payment page &#8599;</a></div>
     <pre><code id="submitorder-response-json"></code></pre>
   </section>
-  <p class="submitorder-playground-footnote">The payment URL opens Pesapal's Sandbox checkout only when you choose the link. The callback URL above is the documentation example; replace it with your own public test callback if you need to receive the redirect. If no registered IPN appears, first <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">register a Sandbox IPN</a> using a publicly reachable test URL. Live credentials are not used by this tool.</p>
+  <p class="submitorder-playground-footnote">The payment URL opens Pesapal's Sandbox checkout only when you choose the link. The callback URL above is the documentation example; replace it with your own public test callback if you need to receive the redirect. Enter any valid <code>notification_id</code>; this local tool sends it to Pesapal without checking it against the IPN list first. Pesapal may still require the ID to be registered. To register an IPN, use the <a href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">Sandbox IPN registration page</a> with a publicly reachable test URL. Live credentials are not used by this tool.</p>
+  <details class="submitorder-test-data">
+    <summary>Sandbox test cards and payment outcomes</summary>
+    <p>Use these values only on the Pesapal Sandbox checkout page opened from <code>redirect_url</code>. They do not work in live mode.</p>
+    <div class="submitorder-table-wrap"><table><thead><tr><th>Outcome</th><th>Card</th><th>Number</th><th>Expiry</th><th>CVV</th></tr></thead><tbody>
+      <tr><td>Completes</td><td>Visa</td><td><code>4761 7390 0101 0010</code></td><td>07/28</td><td>123</td></tr>
+      <tr><td>Completes</td><td>Mastercard</td><td><code>5200 0000 0000 0114</code></td><td>07/28</td><td>123</td></tr>
+      <tr><td>Completes</td><td>Amex</td><td><code>3400 000000 03961</code></td><td>07/28</td><td>1234</td></tr>
+      <tr><td>3D Secure</td><td>Visa</td><td><code>4000 0000 0000 1091</code></td><td>07/28</td><td>123</td></tr>
+      <tr><td>3D Secure</td><td>Mastercard</td><td><code>5200 0000 0000 0007</code></td><td>07/28</td><td>123</td></tr>
+      <tr><td>Declined</td><td>Visa</td><td><code>4000 0000 0000 1018</code></td><td>07/28</td><td>123</td></tr>
+    </tbody></table></div>
+    <p>For saved transaction-status response tests, Pesapal documents <code>status_code</code> 1 for completed, 0 for invalid, 2 for failed, and 3 for reversed.</p>
+    <p>Source: <a href="https://developer.pesapal.com/start/test-data/" target="_blank" rel="noreferrer">Pesapal Sandbox and test data documentation</a>.</p>
+  </details>
 </section>
 
 <section class="submitorder-section" aria-labelledby="submitorder-endpoints-title">

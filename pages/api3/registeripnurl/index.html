@@ -66,6 +66,8 @@
   <form class="ipn-registration-form" id="ipn-registration-form">
     <input type="hidden" name="environment" id="ipn-environment" value="sandbox"/>
     <label class="ipn-form-field"><span>Request Type</span><select name="ipn_notification_type" required><option value="GET">GET</option><option value="POST">POST</option></select></label>
+    <label class="ipn-form-field" id="ipn-sandbox-country-field"><span>Sandbox demo merchant country</span><select id="ipn-sandbox-country"><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Malawi</option><option>Rwanda</option><option>Zambia</option><option>Zimbabwe</option></select></label>
+    <button class="ipn-submit-button ipn-load-sandbox" id="ipn-load-sandbox" type="button">Load Sandbox credentials</button>
     <label class="ipn-form-field"><span>Consumer Key</span><input name="consumer_key" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required/></label>
     <label class="ipn-form-field"><span>Consumer Secret</span><input name="consumer_secret" type="password" autocomplete="new-password" required/></label>
     <label class="ipn-form-field ipn-url-field"><span>IPN URL</span><input name="url" type="url" placeholder="https://example.com/ipn" autocomplete="url" required/></label>

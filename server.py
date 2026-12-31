@@ -12,13 +12,44 @@ import urllib.error
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
 LOGGER = logging.getLogger(__name__)
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PORT", "8000"))
+SANDBOX_CREDENTIALS_BY_COUNTRY = {
+    "Kenya": {
+        "consumer_key": "qkio1BGGYAXTu2JOfm7XSXNruoZsrqEW",
+        "consumer_secret": "osGQ364R49cXKeOYSpaOnT++rHs=",
+    },
+    "Uganda": {
+        "consumer_key": "TDpigBOOhs+zAl8cwH2Fl82jJGyD8xev",
+        "consumer_secret": "1KpqkfsMaihIcOlhnBo/gBZ5smw=",
+    },
+    "Tanzania": {
+        "consumer_key": "ngW+UEcnDhltUc5fxPfrCD987xMh3Lx8",
+        "consumer_secret": "q27RChYs5UkypdcNYKzuUw460Dg=",
+    },
+    "Malawi": {
+        "consumer_key": "htMsEFfIVHfhqBL9O0ykz8wuedfFyg1s",
+        "consumer_secret": "DcwkVNIiyijNWn1fdL/pa4K6khc=",
+    },
+    "Rwanda": {
+        "consumer_key": "wCGzX1fNzvtI5lMR5M4AxvxBmLpFgZzp",
+        "consumer_secret": "uU7R9g2IHn9dkrKDVIfcPppktIo=",
+    },
+    "Zambia": {
+        "consumer_key": "v988cq7bMB6AjktYo/drFpe6k2r/y7z3",
+        "consumer_secret": "3p0F/KcY8WAi36LntpPf/Ss0MhQ=",
+    },
+    "Zimbabwe": {
+        "consumer_key": "vknEWEEFeygxAX+C9TPOhvkbkPsj8qXK",
+        "consumer_secret": "MOOP31smKijvusQbNXn/s7m8jC8=",
+    },
+}
+SANDBOX_DEFAULT_COUNTRY = "Kenya"
 API3_REFERENCE = "/how-to-integrate/e-commerce/api-30-json/api-reference"
 API2_ROUTE_PREFIX = "/how-to-integrate/e-commerce/api-20-xml"
 PAGE_FILES = {
@@ -145,23 +176,40 @@ class PortalHandler(SimpleHTTPRequestHandler):
         self._serve_path(head_only=False)
 
     def _sandbox_credentials(self):
-        source_url = "https://developer.pesapal.com/api3-demo-keys.txt"
-        request = urllib.request.Request(source_url, headers={"Accept": "text/plain"})
-        try:
-            with urllib.request.urlopen(request, timeout=10) as response:
-                content_type = response.headers.get_content_type()
-                if content_type == "text/html":
-                    raise ValueError("The official credential resource did not return plain text.")
-                payload = response.read(8193)
-            if len(payload) > 8192:
-                raise ValueError("The official credential resource is larger than expected.")
-            credentials = payload.decode("utf-8-sig").strip()
-            if not credentials:
-                raise ValueError("The official credential resource was empty.")
-        except (urllib.error.URLError, TimeoutError, UnicodeDecodeError, ValueError):
-            self._json(502, {"error": "Pesapal's official sandbox credential resource could not be loaded right now."})
+        query = parse_qs(urlsplit(self.path).query)
+        requested_country = query.get("country", [SANDBOX_DEFAULT_COUNTRY])[0].strip().casefold()
+        country = next(
+            (name for name in SANDBOX_CREDENTIALS_BY_COUNTRY if name.casefold() == requested_country),
+            None,
+        )
+        if country is None:
+            self._json(400, {"error": "Choose a supported Pesapal Sandbox merchant country."})
             return
-        self._json(200, {"credentials": credentials})
+
+        credentials = SANDBOX_CREDENTIALS_BY_COUNTRY[country]
+        if query.get("all", ["0"])[0] == "1":
+            lines = []
+            for name, values in SANDBOX_CREDENTIALS_BY_COUNTRY.items():
+                lines.extend((
+                    f"{name} demo merchant",
+                    f"consumer_key: {values['consumer_key']}",
+                    f"consumer_secret: {values['consumer_secret']}",
+                    "",
+                ))
+        else:
+            lines = [
+                f"{country} demo merchant",
+                f"consumer_key: {credentials['consumer_key']}",
+                f"consumer_secret: {credentials['consumer_secret']}",
+            ]
+        self._json(200, {
+            "country": country,
+            "countries": list(SANDBOX_CREDENTIALS_BY_COUNTRY),
+            "consumer_key": credentials["consumer_key"],
+            "consumer_secret": credentials["consumer_secret"],
+            "credentials": "\n".join(lines),
+            "source": "https://developer.pesapal.com/start/test-data/#sandbox-keys",
+        })
 
     def do_POST(self):
         route = urlsplit(self.path).path
@@ -457,10 +505,6 @@ class PortalHandler(SimpleHTTPRequestHandler):
             return
 
         try:
-            ipns = self._fetch_sandbox_ipns(token.strip())
-            if not any(isinstance(item, dict) and item.get("ipn_id") == notification_id for item in ipns):
-                self._json(400, {"error": "This notification_id is not registered for the Sandbox test account. Prepare the request again and select a listed IPN."})
-                return
             request = urllib.request.Request(
                 "https://cybqa.pesapal.com/pesapalv3/api/Transactions/SubmitOrderRequest",
                 data=json.dumps(order).encode("utf-8"),
@@ -582,8 +626,8 @@ class PortalHandler(SimpleHTTPRequestHandler):
         display_route = html.escape(route + (f"?{parsed.query}" if parsed.query else ""))
         display_title = html.escape(title)
         if route == "/api3-demo-keys.txt":
-            message = "Sandbox credentials are retrieved from Pesapal only when you choose to reveal them. They are not stored in this project."
-            credential_link = '<button class="fallback-original sandbox-credentials-toggle" type="button" aria-expanded="false" aria-controls="sandbox-credentials-panel">Show sandbox credentials</button><section class="sandbox-credentials-panel" id="sandbox-credentials-panel" hidden><p class="sandbox-credentials-status" role="status">Credentials will load from Pesapal when requested.</p><pre class="sandbox-credentials-output" data-credentials-output></pre></section>'
+            message = "Official public demo merchant credentials for Sandbox testing are available on request. They do not work with the live API."
+            credential_link = '<button class="fallback-original sandbox-credentials-toggle" type="button" aria-expanded="false" aria-controls="sandbox-credentials-panel">Show sandbox credentials</button><section class="sandbox-credentials-panel" id="sandbox-credentials-panel" hidden><p class="sandbox-credentials-status" role="status">Official Sandbox demo credentials.</p><pre class="sandbox-credentials-output" data-credentials-output></pre></section>'
         else:
             message = "This destination has not been rebuilt yet. Its original route is preserved, and verified content will be added when this page is in scope."
             credential_link = ""
