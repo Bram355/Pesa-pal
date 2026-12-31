@@ -1,16 +1,17 @@
 (() => {
-  const heroTags = document.querySelector('.api3-reference-hero-tags');
   const orbit = document.querySelector('.api3-reference-orbit');
-  if (!heroTags || !orbit || document.querySelector('#api3-guide-dialog')) return;
+  const homeVisual = document.querySelector('.hero-visual');
+  const launchHost = orbit || homeVisual;
+  if (!launchHost || document.querySelector('#api3-guide-dialog')) return;
 
   const launch = document.createElement('button');
   launch.type = 'button';
-  launch.className = 'api3-guide-launch api3-guide-launch-orbit';
+  launch.className = orbit ? 'api3-guide-launch api3-guide-launch-orbit' : 'api3-guide-launch api3-guide-launch-home';
   launch.setAttribute('aria-haspopup', 'dialog');
   launch.setAttribute('aria-controls', 'api3-guide-dialog');
   launch.innerHTML = '<span aria-hidden="true">✦</span> Tap me for guidance';
-  orbit.removeAttribute('aria-hidden');
-  orbit.append(launch);
+  launchHost.removeAttribute('aria-hidden');
+  launchHost.append(launch);
 
 
   const dialog = document.createElement('dialog');
