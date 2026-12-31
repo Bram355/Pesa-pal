@@ -171,7 +171,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
             self._sandbox_credentials()
             return
         if route == "/api/sandbox-ipn-list":
-            self._sandbox_ipn_list()
+            self._ipn_list(force_sandbox=True)
+            return
+        if route == "/api/ipn-list":
+            self._ipn_list()
             return
         self._serve_path(head_only=False)
 
@@ -223,7 +226,10 @@ class PortalHandler(SimpleHTTPRequestHandler):
             self._register_ipn()
             return
         if route == "/api/submit-sandbox-order":
-            self._submit_sandbox_order()
+            self._submit_order(force_sandbox=True)
+            return
+        if route == "/api/submit-order":
+            self._submit_order()
             return
         if route != "/api/chat":
             self._json(404, {"error": "Not found"})
@@ -432,14 +438,19 @@ class PortalHandler(SimpleHTTPRequestHandler):
         except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
             self._json(502, {"error": f"Could not reach Pesapal's {environment_name} authentication service. Try again shortly."})
 
-    def _sandbox_ipn_list(self):
+    def _ipn_list(self, force_sandbox=False):
+        query = parse_qs(urlsplit(self.path).query)
+        environment = "sandbox" if force_sandbox else query.get("environment", [""])[0]
+        if environment not in {"sandbox", "live"}:
+            self._json(400, {"error": "Choose Sandbox or Live before loading registered IPNs."})
+            return
         authorization = self.headers.get("Authorization", "")
         token = authorization[7:].strip() if authorization.lower().startswith("bearer ") else ""
         if not token or len(token) > 8192:
-            self._json(401, {"error": "Prepare a Sandbox token before loading registered IPNs."})
+            self._json(401, {"error": f"Prepare a {environment.title()} token before loading registered IPNs."})
             return
         try:
-            ipns = self._fetch_sandbox_ipns(token)
+            ipns = self._fetch_ipns(token, environment)
             safe_ipns = [
                 {"url": item.get("url"), "ipn_id": item.get("ipn_id"), "created_date": item.get("created_date")}
                 for item in ipns
@@ -447,14 +458,15 @@ class PortalHandler(SimpleHTTPRequestHandler):
             ]
             self._json(200, {"ipns": safe_ipns})
         except urllib.error.HTTPError as error:
-            self._json(502, {"error": f"Pesapal could not load registered Sandbox IPNs (HTTP {error.code}). Prepare a fresh token and retry."})
+            self._json(502, {"error": f"Pesapal could not load registered {environment.title()} IPNs (HTTP {error.code}). Prepare a fresh token and retry."})
         except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
-            self._json(502, {"error": "Could not load registered Sandbox IPNs. Try again shortly."})
+            self._json(502, {"error": f"Could not load registered {environment.title()} IPNs. Try again shortly."})
 
     @staticmethod
-    def _fetch_sandbox_ipns(token):
+    def _fetch_ipns(token, environment):
+        base_url = "https://cybqa.pesapal.com/pesapalv3" if environment == "sandbox" else "https://pay.pesapal.com/v3"
         request = urllib.request.Request(
-            "https://cybqa.pesapal.com/pesapalv3/api/URLSetup/GetIpnList",
+            base_url + "/api/URLSetup/GetIpnList",
             headers={"Accept": "application/json", "Content-Type": "application/json", "Authorization": "Bearer " + token},
             method="GET",
         )
@@ -464,9 +476,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
             return data
         if isinstance(data, dict) and isinstance(data.get("ipns"), list):
             return data["ipns"]
-        raise ValueError("Unexpected Sandbox IPN list response")
+        raise ValueError("Unexpected IPN list response")
 
-    def _submit_sandbox_order(self):
+    def _submit_order(self, force_sandbox=False):
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if size < 1 or size > 16000:
@@ -474,6 +486,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 return
             payload = json.loads(self.rfile.read(size))
             if not isinstance(payload, dict):
+                raise ValueError()
+            environment = "sandbox" if force_sandbox else payload.get("environment")
+            if environment not in {"sandbox", "live"}:
                 raise ValueError()
             token = payload.get("token")
             order = payload.get("order")
@@ -520,12 +535,15 @@ class PortalHandler(SimpleHTTPRequestHandler):
             if "branch" in order and (not isinstance(order["branch"], str) or len(order["branch"]) > 100):
                 raise ValueError()
         except (ValueError, TypeError, KeyError, OverflowError, json.JSONDecodeError):
-            self._json(400, {"error": "Check the Sandbox request body. Required fields, URL formats, and the registered notification_id must be valid."})
+            environment_name = "Sandbox" if force_sandbox or locals().get("environment") == "sandbox" else "Live"
+            self._json(400, {"error": f"Check the {environment_name} request body. Required fields, URL formats, and the registered notification_id must be valid."})
             return
 
+        environment_name = "Sandbox" if environment == "sandbox" else "Live"
+        base_url = "https://cybqa.pesapal.com/pesapalv3" if environment == "sandbox" else "https://pay.pesapal.com/v3"
         try:
             request = urllib.request.Request(
-                "https://cybqa.pesapal.com/pesapalv3/api/Transactions/SubmitOrderRequest",
+                base_url + "/api/Transactions/SubmitOrderRequest",
                 data=json.dumps(order).encode("utf-8"),
                 headers={"Accept": "application/json", "Content-Type": "application/json", "Authorization": "Bearer " + token.strip()},
                 method="POST",
@@ -536,9 +554,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 raise ValueError("Unexpected SubmitOrderRequest response")
             self._json(200, {"result": result})
         except urllib.error.HTTPError as error:
-            self._json(502, {"error": f"Pesapal Sandbox rejected the order request (HTTP {error.code}). Prepare a fresh request and review its fields."})
+            self._json(502, {"error": f"Pesapal {environment_name} rejected the order request (HTTP {error.code}). Prepare a fresh request and review its fields."})
         except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
-            self._json(502, {"error": "Could not complete the order request with Pesapal Sandbox. Prepare again and retry."})
+            self._json(502, {"error": f"Could not complete the order request with Pesapal {environment_name}. Prepare again and retry."})
 
     def _register_ipn(self):
         try:

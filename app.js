@@ -164,9 +164,9 @@ if (authTokenForm && authLoadSandboxButton) {
     if (expiryOutput) expiryOutput.textContent = '';
     status.textContent = `Requesting a ${isSandbox ? 'Sandbox' : 'Live'} bearer token from Pesapal…`;
     const credentials = { environment, consumer_key: keyField.value, consumer_secret: secretField.value };
-    if (isSandbox) {
-      try { sessionStorage.removeItem('pesapalSandboxAuth'); } catch { /* Ignore unavailable session storage. */ }
-    }
+    const authStorageKey = `pesapal${isSandbox ? 'Sandbox' : 'Live'}Auth`;
+    try { sessionStorage.removeItem(authStorageKey); } catch { /* Ignore unavailable session storage. */ }
+    if (isSandbox) try { sessionStorage.removeItem('pesapalSandboxAuth'); } catch { /* Ignore unavailable session storage. */ }
 
     try {
       const response = await fetch('/api/request-token', {
@@ -178,11 +178,10 @@ if (authTokenForm && authLoadSandboxButton) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || `Pesapal could not issue a ${isSandbox ? 'Sandbox' : 'Live'} token.`);
       tokenValue = data.token;
-      if (isSandbox) {
-        try {
-          sessionStorage.setItem('pesapalSandboxAuth', JSON.stringify({ token: tokenValue, expiresAt: Date.now() + 5 * 60 * 1000 }));
-        } catch { /* The token remains available on this page even if session storage is blocked. */ }
-      }
+      const providerExpiry = data.expiryDate ? Date.parse(data.expiryDate) : NaN;
+      const expiresAt = Number.isFinite(providerExpiry) ? providerExpiry : Date.now() + 5 * 60 * 1000;
+      try { sessionStorage.setItem(authStorageKey, JSON.stringify({ token: tokenValue, expiresAt, environment })); } catch { /* The token remains available on this page even if session storage is blocked. */ }
+      if (isSandbox) try { sessionStorage.setItem('pesapalSandboxAuth', JSON.stringify({ token: tokenValue, expiresAt, environment })); } catch { /* Keep compatibility with already-open Sandbox pages. */ }
       if (tokenOutput) tokenOutput.textContent = tokenValue;
       if (expiryOutput) expiryOutput.textContent = data.expiryDate ? `Expires ${data.expiryDate} (UTC)` : `Pesapal issued a ${isSandbox ? 'Sandbox' : 'Live'} token.`;
       if (resultPanel) resultPanel.hidden = false;
@@ -304,8 +303,9 @@ document.addEventListener('submit', async (event) => {
     idValue.textContent = registration.ipn_id || 'Pesapal did not include an IPN ID in its response.';
     resultBox.append(message, idLabel, idValue);
     resultBox.hidden = false;
-    if (payload.environment === 'sandbox' && typeof registration.ipn_id === 'string' && registration.ipn_id) {
-      try { sessionStorage.setItem('pesapalSandboxNotificationId', registration.ipn_id); } catch { /* The registration result remains visible on this page. */ }
+    if (typeof registration.ipn_id === 'string' && registration.ipn_id) {
+      const notificationStorageKey = payload.environment === 'live' ? 'pesapalLiveNotificationId' : 'pesapalSandboxNotificationId';
+      try { sessionStorage.setItem(notificationStorageKey, registration.ipn_id); } catch { /* The registration result remains visible on this page. */ }
     }
     status.textContent = payload.environment === 'sandbox'
       ? 'Registration completed. Credentials were cleared; the Sandbox notification ID is ready to use on the SubmitOrderRequest page in this tab.'
