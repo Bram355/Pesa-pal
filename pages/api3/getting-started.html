@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#081b38"/>
+  <title>API 3.0 Getting Started - Pesapal Developer Portal</title>
+  <link rel="stylesheet" href="/styles.css"/>
+  <link rel="stylesheet" href="/pages/api3/api3.css"/>
+</head>
+<body class="api3-page api3-quickstart-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="/" aria-label="Pesapal Developer Portal home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a>
+    <nav class="quickstart-topnav" aria-label="Page navigation"><a href="/">Developer</a><a href="/how-to-integrate/e-commerce/api-30-json/api-reference">API Reference</a><a href="/how-to-integrate/e-commerce/api-30-json/authentication">Authentication</a></nav>
+  </div></header>
+  <section class="api3-hero quickstart-hero"><div class="api3-hero-inner">
+    <div class="api3-breadcrumbs"><a href="/">Home</a><span>/</span><span>API 3.0 - JSON</span><span>/</span><span>Getting Started</span></div>
+    <span class="api3-kicker">A PLAIN-LANGUAGE WALKTHROUGH</span>
+    <h1>From first token to payment status</h1>
+    <p>Follow these steps in order. Start in Sandbox to practise without moving real money, then switch to Live when your merchant account and website are ready.</p>
+  </div></section>
+  <main id="main" class="api3-layout quickstart-layout">
+    <nav class="api3-sidebar" aria-label="API 3.0 guide navigation">
+      <span class="api3-sidebar-title">YOUR API JOURNEY</span>
+      <a href="#choose-environment">Choose an environment</a><a href="#before-you-start">Before you start</a><a href="#step-auth">1. Get a token</a><a href="#step-ipn">2. Register an IPN</a><a href="#step-order">3. Send an order</a><a href="#step-status">4. Check payment status</a><a href="#when-going-live">When going Live</a>
+    </nav>
+    <article class="api3-content quickstart-content">
+      <section class="quickstart-environments" id="choose-environment">
+        <p class="quickstart-eyebrow">FIRST, PICK ONE</p><h2>Sandbox is practice. Live is real.</h2>
+        <div class="quickstart-env-grid">
+          <div class="quickstart-env sandbox"><span class="quickstart-env-tag">PRACTICE</span><h3>Sandbox / Demo</h3><p>Use public demo credentials and test cards. Orders and payments stay in the test environment; they do not charge a real customer.</p><code>https://cybqa.pesapal.com/pesapalv3</code><a href="https://developer.pesapal.com/start/test-data/" target="_blank" rel="noreferrer">Official Sandbox test data ↗</a></div>
+          <div class="quickstart-env live"><span class="quickstart-env-tag">PRODUCTION</span><h3>Production / Live</h3><p>Use the key and secret Pesapal issued for your merchant account. Real payment orders can be created, and a customer may pay real money.</p><code>https://pay.pesapal.com/v3</code><a href="https://developer.pesapal.com/api/authentication/" target="_blank" rel="noreferrer">Pesapal authentication guide ↗</a></div>
+        </div>
+        <p class="quickstart-callout"><strong>Keep them matched.</strong> A Sandbox token must go with a Sandbox IPN and Sandbox order. A Live token must go with a Live IPN and Live order. The keys and tokens do not cross between environments.</p>
+      </section>
+
+      <section class="quickstart-prereq" id="before-you-start"><h2>Before you start: where will Pesapal notify you?</h2>
+        <p>An IPN is Pesapal’s server-to-server notification when a payment changes. Its URL must be public and reachable on the internet. You need an endpoint on your own website or backend to receive it.</p>
+        <p>This portal can register that URL and help send test orders. It does <strong>not</strong> host the notification receiver, save your orders, or automatically fulfil purchases. You can explore the Sandbox request flow without a receiver, but you will not have a complete merchant payment integration.</p>
+      </section>
+
+      <section class="quickstart-step" id="step-auth"><span class="quickstart-step-number">01</span><div>
+        <p class="quickstart-eyebrow">AUTHENTICATE</p><h2>Get your short-lived bearer token</h2>
+        <p>Think of the token as a temporary pass that lets the next API calls identify your merchant account. It lasts at most five minutes, so request a fresh one when it expires.</p>
+        <ul><li><strong>Sandbox:</strong> choose Sandbox, load the demo credentials for your country, then request a token.</li><li><strong>Live:</strong> choose Live and enter the credentials Pesapal issued for your merchant account. Sandbox credentials will fail in Live.</li></ul>
+        <a class="quickstart-action" href="/how-to-integrate/e-commerce/api-30-json/authentication">Open Authentication <span aria-hidden="true">→</span></a>
+      </div></section>
+
+      <section class="quickstart-step" id="step-ipn"><span class="quickstart-step-number">02</span><div>
+        <p class="quickstart-eyebrow">REGISTER ONCE PER URL</p><h2>Register your notification address</h2>
+        <p>Choose the same environment, provide your public IPN URL, select GET or POST, and register it. For Sandbox, load the demo credentials on the registration page. For Live, enter your Live merchant key and secret again; the form uses them for this request and clears them afterward. Pesapal returns an IPN ID. Every order needs this ID in its <code>notification_id</code> field.</p>
+        <p>Keep the result in the same browser tab. This portal saves the environment’s ID for the next step. If the account’s IPN list is empty, the order page can use an ID saved from successful registration.</p>
+        <a class="quickstart-action" href="/how-to-integrate/e-commerce/api-30-json/registeripnurl">Open Register IPN URL <span aria-hidden="true">→</span></a>
+      </div></section>
+
+      <section class="quickstart-step" id="step-order"><span class="quickstart-step-number">03</span><div>
+        <p class="quickstart-eyebrow">CREATE THE PAYMENT REQUEST</p><h2>Prepare and send an order</h2>
+        <p>Open Submit Order Request in the same tab. Pick the matching environment and prepare the request. The token and IPN ID are filled in for you. Review the amount, currency, customer contact details, and callback URL before sending.</p>
+        <ul><li>Sandbox opens Pesapal’s test checkout. Use only the test cards listed in the official Sandbox guide.</li><li>Live sends the request to Production and asks you to confirm. Use your real callback URL and order details.</li></ul>
+        <a class="quickstart-action" href="/how-to-integrate/e-commerce/api-30-json/submitorderrequest">Open Submit Order Request <span aria-hidden="true">→</span></a>
+      </div></section>
+
+      <section class="quickstart-step" id="step-status"><span class="quickstart-step-number">04</span><div>
+        <p class="quickstart-eyebrow">VERIFY BEFORE FULFILLING</p><h2>Check whether the payment completed</h2>
+        <p>Submitting an order only creates a payment request. The callback and IPN say that something happened; they do not prove the customer paid. Use the returned order tracking ID to check transaction status.</p>
+        <div class="quickstart-status-list"><p><code>1</code><strong>Completed</strong> Payment confirmed.</p><p><code>0</code><strong>Invalid or pending</strong> Do not fulfil; check again later if pending.</p><p><code>2</code><strong>Failed</strong> Payment did not complete.</p><p><code>3</code><strong>Reversed</strong> A completed payment was reversed.</p></div>
+        <a class="quickstart-action" href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus">Open Get Transaction Status <span aria-hidden="true">→</span></a>
+      </div></section>
+
+      <section class="quickstart-live" id="when-going-live"><p class="quickstart-eyebrow">BEFORE PRODUCTION</p><h2>Live checklist</h2>
+        <ol><li>Use your own Live merchant credentials and Live IPN registration.</li><li>Use a real public callback/IPN endpoint your team operates.</li><li>Set the real amount, currency, customer details, and a unique order reference.</li><li>Verify payment state server-to-server before delivering goods or services.</li><li>Keep credentials and tokens private. Never share them in screenshots, messages, or source files.</li></ol>
+        <p>For a real business integration, store orders and payment status on your own backend. This public developer preview is a learning and request-testing tool, not your payment system.</p>
+      </section>
+
+      <section class="quickstart-troubleshoot"><h2>If you get stuck</h2><dl>
+        <dt>“Invalid consumer key or secret”</dt><dd>Check that the credentials belong to the selected environment. Live and Sandbox keys are different.</dd>
+        <dt>“No registered IPN”</dt><dd>Register an IPN in the same environment and use its returned ID. Keep registration and order steps in the same tab.</dd>
+        <dt>“Token expired” or authorization error</dt><dd>Return to Authentication, request a fresh token, then prepare the order again.</dd>
+        <dt>Order was accepted but payment is not complete</dt><dd>Open the checkout link and finish payment. Then check the tracking ID with Get Transaction Status.</dd>
+      </dl></section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-main"><a class="brand footer-brand" href="/"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div><div class="footer-bottom"><span>Pesapal API 3.0 learning guide</span><nav aria-label="Footer links"><a href="https://developer.pesapal.com/" target="_blank" rel="noreferrer">Official Pesapal docs ↗</a></nav></div></footer>
+</body>
+</html>

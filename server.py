@@ -1,4 +1,4 @@
-﻿"""Small development server for the Pesapal homepage and route fallbacks."""
+"""Small development server for the Pesapal homepage and route fallbacks."""
 
 import html
 import json
@@ -77,6 +77,7 @@ PAGE_FILES = {
     "/forum/help": ROOT / "pages" / "forum" / "help.html",
     "/forum/search": ROOT / "pages" / "forum" / "search.html",
     "/how-to-integrate/e-commerce/api-30-json/api-reference": ROOT / "pages" / "api3" / "api-reference" / "index.html",
+    "/how-to-integrate/e-commerce/api-30-json/getting-started": ROOT / "pages" / "api3" / "getting-started.html",
     "/how-to-integrate/e-commerce/api-30-json/authentication": ROOT / "pages" / "api3" / "authentication" / "index.html",
     "/how-to-integrate/e-commerce/api-30-json/registeripnurl": ROOT / "pages" / "api3" / "registeripnurl" / "index.html",
     "/how-to-integrate/e-commerce/api-30-json/getregisteredipn": ROOT / "pages" / "api3" / "getregisteredipn" / "index.html",
@@ -100,6 +101,7 @@ ROUTE_TITLES = {
     "/how-to-integrate/point-of-sale/wireless-connection": "Wireless Connection",
     "/how-to-integrate/point-of-sale/pos-wired-connection": "Wired Connection",
     "/how-to-integrate/e-commerce/api-30-json/api-reference": "API Reference",
+    "/how-to-integrate/e-commerce/api-30-json/getting-started": "API 3.0 Getting Started",
     "/how-to-integrate/e-commerce/api-30-json/authentication": "Authentication",
     "/how-to-integrate/e-commerce/api-30-json/registeripnurl": "RegisterIPNURL",
     "/how-to-integrate/e-commerce/api-30-json/getregisteredipn": "GetIPNList",
