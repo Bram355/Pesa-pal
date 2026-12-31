@@ -73,6 +73,10 @@
   notificationField.addEventListener('input', () => {
     sendButton.disabled = !tokenField.value.trim() || !notificationField.value.trim();
   });
+  try {
+    const lastEnvironment = sessionStorage.getItem('pesapalLastEnvironment');
+    if (lastEnvironment === 'sandbox' || lastEnvironment === 'live') environmentField.value = lastEnvironment;
+  } catch { /* Use the Sandbox default if session storage is unavailable. */ }
   refreshEnvironment();
 
   prepareButton.addEventListener('click', async (event) => {
