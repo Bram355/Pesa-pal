@@ -151,3 +151,20 @@
   .api3-reference-content .api3-page-nav span { font-size: 10px; }
 }
 @media(max-width:520px){.api3-guide-dialog{border-radius:12px;padding:16px}.api3-guide-envs{grid-template-columns:1fr}.api3-guide-launch{font-size:10px}}
+/* API Reference hero: center the right-side orbit and use one animated guidance button. */
+.api3-reference-page .api3-reference-hero .api3-hero-inner{grid-template-columns:minmax(0,1fr) minmax(270px,.72fr);grid-template-rows:auto auto auto auto;column-gap:38px;align-items:center}
+.api3-reference-page .api3-reference-hero .api3-breadcrumbs{grid-column:1/-1;grid-row:1}
+.api3-reference-page .api3-reference-hero .api3-kicker{grid-column:1;grid-row:2;align-self:end}
+.api3-reference-page .api3-reference-hero h1{grid-column:2;grid-row:2;justify-self:center;align-self:end;max-width:100%;text-align:center}
+.api3-reference-page .api3-reference-hero p{grid-column:1;grid-row:3}
+.api3-reference-page .api3-reference-hero .api3-reference-hero-tags{grid-column:1;grid-row:4}
+.api3-reference-page .api3-reference-hero .api3-reference-orbit{grid-column:2;grid-row:3/span 2;align-self:center;justify-self:center;display:grid}
+.api3-guide-launch-mobile{display:none!important}
+.api3-guide-launch-orbit{appearance:none!important;position:absolute;top:8px;left:8px;right:auto;bottom:auto;width:116px;height:34px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:0;padding:5px 8px;border:1px solid rgba(210,250,249,.7);border-radius:999px;background:linear-gradient(135deg,#1b9c94,#1674ad)!important;color:#fff!important;box-shadow:0 7px 18px rgba(0,0,0,.28),0 0 0 3px rgba(91,225,213,.12);font-size:10px;line-height:1.1;text-align:center;white-space:normal;transform:none;z-index:4;animation:api3-guide-corner-ad 9s ease-in-out infinite,api3-guide-ad-flicker 3.1s steps(1,end) infinite}
+.api3-guide-launch-orbit:hover{transform:none;box-shadow:0 10px 22px rgba(0,0,0,.32),0 0 0 4px rgba(91,225,213,.2)}
+@keyframes api3-guide-corner-ad{0%,100%{top:8px;left:8px}25%{top:8px;left:28px}50%{top:110px;left:28px}75%{top:110px;left:8px}}
+@keyframes api3-guide-ad-flicker{0%,18%,20%,58%,60%,100%{opacity:1;filter:brightness(1)}19%,59%{opacity:.55;filter:brightness(1.3)}}
+@media(max-width:760px){.api3-reference-page .api3-reference-hero .api3-hero-inner{grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);column-gap:18px}.api3-reference-page .api3-reference-hero h1{font-size:clamp(29px,5vw,44px)}.api3-reference-page .api3-reference-orbit{width:132px;height:132px}.api3-guide-launch-orbit{width:96px;height:30px;animation-name:api3-guide-corner-ad-small,api3-guide-ad-flicker}}
+@keyframes api3-guide-corner-ad-small{0%,100%{top:6px;left:6px}25%{top:6px;left:30px}50%{top:96px;left:30px}75%{top:96px;left:6px}}
+@media(max-width:560px){.api3-reference-page .api3-reference-hero .api3-hero-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto;row-gap:0}.api3-reference-page .api3-reference-hero .api3-breadcrumbs{grid-column:1;grid-row:1}.api3-reference-page .api3-reference-hero .api3-kicker{grid-column:1;grid-row:2}.api3-reference-page .api3-reference-hero h1{grid-column:1;grid-row:3;justify-self:start;text-align:left}.api3-reference-page .api3-reference-hero p{grid-column:1;grid-row:4}.api3-reference-page .api3-reference-hero .api3-reference-hero-tags{grid-column:1;grid-row:5}.api3-reference-page .api3-reference-hero .api3-reference-orbit{grid-column:1;grid-row:6;width:132px;height:132px;margin:18px auto 6px}.api3-guide-launch-orbit{width:96px;height:30px;animation-name:api3-guide-corner-ad-small,api3-guide-ad-flicker}}
+@media(prefers-reduced-motion:reduce){.api3-guide-launch-orbit{animation:none;top:50%;left:50%;transform:translate(-50%,-50%)}}

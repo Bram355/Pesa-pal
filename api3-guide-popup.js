@@ -12,9 +12,6 @@
   orbit.removeAttribute('aria-hidden');
   orbit.append(launch);
 
-  const mobileLaunch = launch.cloneNode(true);
-  mobileLaunch.className = 'api3-guide-launch api3-guide-launch-mobile';
-  heroTags.insertAdjacentElement('afterend', mobileLaunch);
 
   const dialog = document.createElement('dialog');
   dialog.id = 'api3-guide-dialog';
@@ -42,7 +39,7 @@
   document.body.append(dialog);
 
   const close = dialog.querySelector('.api3-guide-close');
-  [launch, mobileLaunch].forEach((button) => button.addEventListener('click', () => dialog.showModal()));
+  launch.addEventListener('click', () => dialog.showModal());
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
