@@ -97,10 +97,10 @@
     <button class="submitorder-send" type="submit" disabled>Send Sandbox request</button>
   </form>
   <section class="submitorder-playground-result" id="submitorder-playground-result" hidden aria-label="Pesapal response">
-    <div class="submitorder-result-head"><strong id="submitorder-result-title">Pesapal response</strong><a id="submitorder-checkout-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open payment page &#8599;</a></div>
+    <div class="submitorder-result-head"><strong id="submitorder-result-title">Pesapal response</strong><a id="submitorder-status-link" href="/how-to-integrate/e-commerce/api-30-json/gettransactionstatus" hidden>Check transaction status</a><a id="submitorder-checkout-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open payment page &#8599;</a></div>
     <pre><code id="submitorder-response-json"></code></pre>
   </section>
-  <p class="submitorder-playground-footnote">Sandbox requests create test orders. Live requests are sent to Pesapal Production and can create real payment orders; verify the environment, amount, callback URL, and billing details before confirming. Register an IPN URL for the same environment before sending an order.</p>
+  <p class="submitorder-playground-footnote">Sandbox requests create test orders. Live requests are sent to Pesapal Production and can create real payment orders; verify the environment, amount, callback URL, and billing details before confirming. Register an IPN URL for the same environment before sending an order. For subscriptions, add the documented <code>account_number</code> and <code>subscription_details</code> fields to the JSON body; see <a href="/how-to-integrate/e-commerce/api-30-json/recurringpayments">RecurringPayments</a>.</p>
   <details class="submitorder-test-data">
     <summary>Sandbox test cards and payment outcomes</summary>
     <p>Use these values only on the Pesapal Sandbox checkout page opened from <code>redirect_url</code>. They do not work in live mode.</p>
@@ -257,4 +257,4 @@
 <p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
       <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
       <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
-    </footer><script src="/app.js?v=pesapal-env-orders-1"></script><script src="/submit-order-env.js?v=pesapal-env-orders-1"></script></body></html>
+    </footer><script src="/app.js?v=pesapal-env-orders-1"></script><script src="/submit-order-env.js?v=pesapal-env-orders-2"></script></body></html>

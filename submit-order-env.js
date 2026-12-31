@@ -17,6 +17,7 @@
   const responseOutput = document.querySelector('#submitorder-response-json');
   const resultTitle = document.querySelector('#submitorder-result-title');
   const checkoutLink = document.querySelector('#submitorder-checkout-link');
+  const statusLink = document.querySelector('#submitorder-status-link');
   let activeToken = '';
 
   const environment = () => environmentField.value === 'live' ? 'live' : 'sandbox';
@@ -60,6 +61,7 @@
     ipnWrap.hidden = true;
     resultPanel.hidden = true;
     checkoutLink.hidden = true;
+    statusLink.hidden = true;
     setStatus(activeToken && notificationField.value
       ? `Your ${name(env)} bearer token and registered IPN are ready. Review the order and send it here.`
       : `Request a ${name(env)} token and register a ${name(env)} IPN in this tab, then prepare the order.`, activeToken && notificationField.value ? 'success' : '');
@@ -90,6 +92,7 @@
     ipnSelect.replaceChildren(new Option(`Loading ${name(env)} IPNs...`, ''));
     resultPanel.hidden = true;
     checkoutLink.hidden = true;
+    statusLink.hidden = true;
     let credentials;
 
     try {
@@ -198,6 +201,7 @@
     sendButton.disabled = true;
     resultPanel.hidden = true;
     checkoutLink.hidden = true;
+    statusLink.hidden = true;
     setStatus(`Sending this order to Pesapal ${name(env)}...`);
     try {
       const response = await fetch('/api/submit-order', {
@@ -211,6 +215,11 @@
       const result = data.result;
       responseOutput.textContent = JSON.stringify(result, null, 2);
       resultPanel.hidden = false;
+      if (typeof result?.order_tracking_id === 'string' && result.order_tracking_id) {
+        try { sessionStorage.setItem(`pesapal${env === 'live' ? 'Live' : 'Sandbox'}OrderTrackingId`, result.order_tracking_id); } catch { /* Keep the response available on this page. */ }
+        statusLink.href = '/how-to-integrate/e-commerce/api-30-json/gettransactionstatus';
+        statusLink.hidden = false;
+      }
       if (typeof result?.redirect_url === 'string') {
         try {
           const checkout = new URL(result.redirect_url);

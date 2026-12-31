@@ -16,7 +16,7 @@ API3_REFERENCE = "/how-to-integrate/e-commerce/api-30-json/api-reference"
 API2_ROUTE_PREFIX = "/how-to-integrate/e-commerce/api-20-xml"
 
 
-GET_API_ROUTES = {"/api/status", "/api/sandbox-credentials", "/api/sandbox-ipn-list", "/api/ipn-list"}
+GET_API_ROUTES = {"/api/status", "/api/sandbox-credentials", "/api/sandbox-ipn-list", "/api/ipn-list", "/api/transaction-status"}
 POST_LIMITS = {
     "/api/chat": 16000,
     "/api/request-token": 4096,

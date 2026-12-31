@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
@@ -175,6 +175,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
             return
         if route == "/api/ipn-list":
             self._ipn_list()
+            return
+        if route == "/api/transaction-status":
+            self._transaction_status()
             return
         self._serve_path(head_only=False)
 
@@ -478,6 +481,40 @@ class PortalHandler(SimpleHTTPRequestHandler):
             return data["ipns"]
         raise ValueError("Unexpected IPN list response")
 
+    def _transaction_status(self):
+        query = parse_qs(urlsplit(self.path).query)
+        environment = query.get("environment", [""])[0]
+        order_tracking_id = query.get("orderTrackingId", [""])[0]
+        if environment not in {"sandbox", "live"}:
+            self._json(400, {"error": "Choose Sandbox or Live before checking transaction status."})
+            return
+        try:
+            order_tracking_id = str(uuid.UUID(order_tracking_id))
+        except (ValueError, AttributeError):
+            self._json(400, {"error": "Enter a valid Pesapal order tracking ID."})
+            return
+        authorization = self.headers.get("Authorization", "")
+        token = authorization[7:].strip() if authorization.lower().startswith("bearer ") else ""
+        if not token or len(token) > 8192:
+            self._json(401, {"error": f"Prepare a {environment.title()} token before checking transaction status."})
+            return
+        base_url = "https://cybqa.pesapal.com/pesapalv3" if environment == "sandbox" else "https://pay.pesapal.com/v3"
+        request = urllib.request.Request(
+            base_url + "/api/Transactions/GetTransactionStatus?" + urlencode({"orderTrackingId": order_tracking_id}),
+            headers={"Accept": "application/json", "Content-Type": "application/json", "Authorization": "Bearer " + token},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                result = json.loads(response.read())
+            if not isinstance(result, dict):
+                raise ValueError("Unexpected transaction status response")
+            self._json(200, {"result": result})
+        except urllib.error.HTTPError as error:
+            self._json(502, {"error": f"Pesapal {environment.title()} rejected the transaction-status request (HTTP {error.code}). Check the token and tracking ID."})
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
+            self._json(502, {"error": f"Could not load transaction status from Pesapal {environment.title()}. Try again shortly."})
+
     def _submit_order(self, force_sandbox=False):
         try:
             size = int(self.headers.get("Content-Length", "0"))
@@ -496,7 +533,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 raise ValueError()
             if not isinstance(order, dict):
                 raise ValueError()
-            allowed = {"id", "currency", "amount", "description", "redirect_mode", "callback_url", "cancellation_url", "notification_id", "branch", "billing_address"}
+            allowed = {"id", "currency", "amount", "description", "redirect_mode", "callback_url", "cancellation_url", "notification_id", "branch", "billing_address", "account_number", "subscription_details"}
             if set(order) - allowed:
                 raise ValueError()
             if not isinstance(order.get("id"), str) or not re.fullmatch(r"[A-Za-z0-9._:-]{1,50}", order["id"]):
@@ -534,6 +571,21 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 raise ValueError()
             if "branch" in order and (not isinstance(order["branch"], str) or len(order["branch"]) > 100):
                 raise ValueError()
+            if "account_number" in order and (not isinstance(order["account_number"], str) or not order["account_number"].strip() or len(order["account_number"]) > 100):
+                raise ValueError()
+            if "subscription_details" in order:
+                subscription = order["subscription_details"]
+                required_subscription_fields = {"start_date", "end_date", "frequency"}
+                if not isinstance(subscription, dict) or set(subscription) != required_subscription_fields:
+                    raise ValueError()
+                if any(not isinstance(subscription.get(field), str) for field in required_subscription_fields):
+                    raise ValueError()
+                if not re.fullmatch(r"\d{2}-\d{2}-\d{4}", subscription["start_date"]) or not re.fullmatch(r"\d{2}-\d{2}-\d{4}", subscription["end_date"]):
+                    raise ValueError()
+                start_date = time.strptime(subscription["start_date"], "%d-%m-%Y")
+                end_date = time.strptime(subscription["end_date"], "%d-%m-%Y")
+                if end_date < start_date or subscription["frequency"] not in {"DAILY", "WEEKLY", "MONTHLY", "YEARLY"} or "account_number" not in order:
+                    raise ValueError()
         except (ValueError, TypeError, KeyError, OverflowError, json.JSONDecodeError):
             environment_name = "Sandbox" if force_sandbox or locals().get("environment") == "sandbox" else "Live"
             self._json(400, {"error": f"Check the {environment_name} request body. Required fields, URL formats, and the registered notification_id must be valid."})

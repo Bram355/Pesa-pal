@@ -24,10 +24,12 @@ The user walkthrough video is [`artifacts/portal-user-walkthrough.webm`](artifac
 - `styles.css` and `app.js` contain shared site styles and behavior.
 - `server.py` maps original public routes to their local page files. Routes that are not built yet receive a local pending page.
 - `app.py` is the production WSGI entry point. Install `requirements.txt`, then run `gunicorn app:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --timeout 60` in a Linux host environment. `server.py` remains the local preview server.
-- The RegisterIPNURL page submits credentials to Pesapal's documented token and registration endpoints through the local server; credentials are cleared after each request and not written to disk.
+- The Authentication and RegisterIPNURL pages send credentials through the server for the selected Sandbox or Live request. Merchant credentials are cleared from the form and are not intentionally persisted. Short-lived bearer tokens and registered IPN IDs are kept in the current browser tab so SubmitOrderRequest can select matching environment values.
+- SubmitOrderRequest supports Sandbox and Live, with a confirmation before a Live order. GetTransactionStatus can check the latest order tracking ID from the same tab. These tools do not receive IPN callbacks or maintain an order database; a merchant application must provide its own public callback/IPN handler and durable payment records.
 - Source inventories record verified content and unknowns separately: `docs/homepage-content-inventory.md`, `docs/integration-page-inventory.md`, `docs/api3-content-inventory.md`, `docs/api2-content-inventory.md`, `docs/samples-downloads-content-inventory.md`, and `docs/official-extensions-content-inventory.md`, `docs/forum-content-inventory.md`, `docs/integrators-content-inventory.md`, and `docs/signup-content-inventory.md`.
 - `docs/api3-parity-review.md` records source comparison and checks for API3 pages. POS inventories and parity reviews are in the corresponding `docs/pos-*.md` files. Samples & Downloads, API 2.0, Official Extensions, the Forum, Recommended Integrators, and Sign-Up have source inventories and parity notes.
 - `docs/PORTAL_MASTERPLAN.md` tracks modules and proposed product enhancements. `docs/PORTAL_PARITY_AUDIT.md` compares live portal coverage with the current local build and records remaining gaps. `docs/BACKEND_DEPLOYMENT_READINESS.md` lists the work required before public deployment.
+- `docs/PROJECT_AUDIT.md` summarizes API tool coverage, production-readiness gaps, and the recommended next steps.
 
 When a new page is approved, create a folder under `pages/<route-name>/` for its HTML and page-specific CSS. Keep shared navigation and common styles in the existing shared files, add the original route to `PAGE_FILES` in `server.py`, and create/update a source inventory before implementing technical content.
 
@@ -39,4 +41,4 @@ The homepage, Integration, API 3.0, POS, and Samples & Downloads assistants read
 
 `server.py` is for local preview and is not ready to expose directly to the public internet. See [`docs/BACKEND_DEPLOYMENT_READINESS.md`](docs/BACKEND_DEPLOYMENT_READINESS.md) for what is implemented and the deployment work required before launch.
 
-For a personal Render preview, `render.yaml` defines a free web service with AI disabled. In Render, choose **New > Blueprint**, connect this GitHub repository, and approve the Blueprint. The preview uses Render's temporary `onrender.com` address; no custom domain is required.
+For a personal Render preview, `render.yaml` defines a free web service with AI disabled. The current preview is deployed from the `main` branch at <https://pesapal-developer-portal-preview.onrender.com>. The preview uses Render's temporary `onrender.com` address; no custom domain is required.

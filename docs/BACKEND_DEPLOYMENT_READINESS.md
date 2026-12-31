@@ -12,21 +12,22 @@ The current backend has no database, account system, or persistent merchant cred
 
 - `GET /api/status` reports whether the selected provider key is configured.
 - `POST /api/chat` accepts bounded page-grounded assistant requests and calls Gemini or OpenAI from the server.
-- Sandbox tools fetch official demo credentials on demand and proxy token, IPN-list, and order requests to Pesapal Sandbox.
-- `POST /api/register-ipn` proxies registration requests to the selected Pesapal environment.
+- Sandbox demo credentials are represented in server configuration from Pesapal's published test-data resource and are returned on request.
+- Authentication, IPN-list, SubmitOrderRequest, and transaction-status proxies support both Sandbox and Live Pesapal endpoints. `POST /api/register-ipn` registers an IPN in the selected environment.
+- Browser-tab session storage holds the short-lived bearer token, IPN ID, and latest order tracking ID for convenience. The portal does not persist merchant credentials, orders, or payment state on the server.
 - Request payloads are size-limited and validated; third-party calls have timeouts; API responses use `Cache-Control: no-store`.
 - Merchant credentials are accepted for the request and are not intentionally written to project files.
 
-## Required before public launch
+## Required before inviting public users or relying on Live payments
 
-1. **Choose the hosting target and domain.** Keep the Python application on a private process/network interface and put it behind the host's HTTPS proxy or load balancer.
-2. **Configure a production service.** Deploy `app:application` with Gunicorn. Do not expose `server.py` or Python's `http.server` directly to the internet.
+1. **Treat the current Render service as a preview.** It is publicly reachable and can proxy Live requests, but it is not a production payment application. Keep `app:application` behind Render's HTTPS proxy; do not expose `server.py` or Python's `http.server` directly to the public internet.
+2. **Build a merchant callback/IPN receiver.** The portal can register an IPN URL but does not receive notifications, verify payment status on callback automatically, acknowledge notifications, or store transactions. A merchant app needs a publicly reachable handler, idempotent status verification, durable order records, and fulfillment rules.
 3. **Configure secrets in the host.** Gemini is the default: `AI_PROVIDER=gemini`, `GEMINI_API_KEY`, and optional `GEMINI_MODEL` (default `gemini-3.6-flash`). OpenAI can be selected with `AI_PROVIDER=openai`, `OPENAI_API_KEY`, and optional `OPENAI_MODEL`. Never put secrets in source control or browser responses. Merchant credentials should remain request-scoped.
-4. **Add abuse and spend controls.** Apply rate limits to `/api/chat` and Pesapal proxy endpoints at the edge or application layer. Set request and connection timeouts and concurrency limits. Gemini free-tier availability and quota depend on account eligibility; avoid enabling billing if the goal is to remain free.
+4. **Add abuse and spend controls.** Request bodies are bounded and provider calls time out, but there is no per-client rate limit. Add rate limits to `/api/chat` and Pesapal proxy endpoints at the edge or application layer. Set connection and concurrency limits. Gemini free-tier availability and quota depend on account eligibility; avoid enabling billing if the goal is to remain free.
 5. **Set origin policy.** Keep the frontend and API same-origin where possible. If they must use separate origins, allow only the exact production origin and the required methods and headers; do not enable wildcard credentialed CORS.
 6. **Review data handling.** Ensure proxy/access logs do not record request bodies, authorization headers, tokens, consumer keys, or consumer secrets. Set log retention and error reporting without payment credentials.
 7. **Add operations checks.** Provide a platform health check, monitor error rates and latency, and document a rollback and secret-rotation process. `/api/status` only reports assistant-key presence; it is not a full dependency health check.
-8. **Run deployment validation.** After choosing a host, verify TLS, allowed origins, proxy limits, every API route, sandbox flows, error responses, and mobile pages in the deployed environment before announcing the URL.
+8. **Run deployment validation.** Verify TLS, allowed origins, proxy limits, every API route, Sandbox flows, Live behavior with merchant-owned credentials, error responses, and mobile pages before relying on the service for production payments.
 
 ## Hosting information needed for the final deployment plan
 

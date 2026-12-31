@@ -53,6 +53,20 @@
   <div class="txn-flow"><span>CALLBACK / IPN</span><b>OrderTrackingId</b><i>→</i><b>GetTransactionStatus</b><i>→</i><b>Payment details</b></div>
 </section>
 
+<section class="txn-playground" aria-labelledby="txn-playground-title">
+  <div class="txn-playground-heading"><span>LIVE TOOL</span><h3 id="txn-playground-title">Check a transaction here</h3></div>
+  <p>After sending an order, this form can load its tracking ID and bearer token from this tab. Check again after the customer completes payment; the first response may still be pending.</p>
+  <form id="transaction-status-form">
+    <label for="txn-playground-environment">Environment<select id="txn-playground-environment"><option value="sandbox">Sandbox / Demo</option><option value="live">Production / Live</option></select></label>
+    <label for="txn-playground-tracking-id">Pesapal order tracking ID<input id="txn-playground-tracking-id" type="text" autocomplete="off" spellcheck="false" placeholder="Filled after SubmitOrderRequest" required/></label>
+    <label for="txn-playground-token">Bearer token<input id="txn-playground-token" type="password" autocomplete="off" spellcheck="false" placeholder="Loaded from Authentication" required/></label>
+    <button type="submit" id="txn-playground-submit">Check transaction status</button>
+  </form>
+  <p id="txn-playground-status" role="status" aria-live="polite"></p>
+  <pre id="txn-playground-result" hidden><code></code></pre>
+  <p class="txn-playground-help">A successful API response is not the same as a completed payment. Check <code>status_code</code>: 1 means completed, 2 failed, 3 reversed, and 0 invalid or pending.</p>
+</section>
+
 <section class="txn-section" aria-labelledby="txn-endpoint-title">
   <div class="txn-section-title"><span>01</span><div><small>GET ENDPOINT</small><h3 id="txn-endpoint-title">Endpoint URLs</h3></div></div>
   <p>The URL to our GetTransactionStatus API is either:</p>
@@ -136,4 +150,4 @@
 <p class="api3-meta">Is this article helpful?</p></article></main><div id="assistant-mount" aria-label="Pesapal Developer Assistant"></div>    <footer class="site-footer">
       <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Pesapal Developer Community home"><span class="brand-copy"><strong>PesaPal</strong><span>DEVELOPER PORTAL</span></span></a></div>
       <div class="footer-bottom"><span>©2009-2017 PesaPal™, all rights reserved</span><nav aria-label="Footer"><a href="https://www.pesapal.com/help-support">Help &amp; Contact</a><a href="https://www.pesapal.com/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.pesapal.com/privacy-policy">Privacy Policy</a><a href="https://www.pesapal.com/security">Security</a></nav></div>
-    </footer><script src="/app.js"></script></body></html>
+    </footer><script src="/app.js?v=pesapal-env-orders-2"></script><script src="/transaction-status.js?v=pesapal-env-orders-2"></script></body></html>
