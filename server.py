@@ -213,8 +213,11 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         route = urlsplit(self.path).path
-        if route == "/api/request-sandbox-token":
+        if route == "/api/request-token":
             self._request_sandbox_token()
+            return
+        if route == "/api/request-sandbox-token":
+            self._request_sandbox_token(force_sandbox=True)
             return
         if route == "/api/register-ipn":
             self._register_ipn()
@@ -364,7 +367,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
             LOGGER.warning("AI provider returned an invalid or empty response")
             self._json(502, {"error": "The AI service could not answer right now. Please try again."})
 
-    def _request_sandbox_token(self):
+    def _request_sandbox_token(self, force_sandbox=False):
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if size < 1 or size > 4096:
@@ -373,6 +376,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(size))
             if not isinstance(payload, dict):
                 raise ValueError()
+            environment = "sandbox" if force_sandbox else payload.get("environment")
+            if environment not in {"sandbox", "live"}:
+                raise ValueError()
             consumer_key = payload.get("consumer_key")
             consumer_secret = payload.get("consumer_secret")
             if not isinstance(consumer_key, str) or not consumer_key.strip() or len(consumer_key) > 1024:
@@ -380,15 +386,17 @@ class PortalHandler(SimpleHTTPRequestHandler):
             if not isinstance(consumer_secret, str) or not consumer_secret.strip() or len(consumer_secret) > 1024:
                 raise ValueError()
         except (ValueError, TypeError, json.JSONDecodeError):
-            self._json(400, {"error": "Load valid sandbox credentials and try again."})
+            self._json(400, {"error": "Choose an environment and enter valid merchant credentials."})
             return
 
         request_body = json.dumps({
             "consumer_key": consumer_key.strip(),
             "consumer_secret": consumer_secret.strip(),
         }).encode("utf-8")
+        base_url = "https://cybqa.pesapal.com/pesapalv3" if environment == "sandbox" else "https://pay.pesapal.com/v3"
+        environment_name = "Sandbox" if environment == "sandbox" else "Live"
         request = urllib.request.Request(
-            "https://cybqa.pesapal.com/pesapalv3/api/Auth/RequestToken",
+            base_url + "/api/Auth/RequestToken",
             data=request_body,
             headers={"Accept": "application/json", "Content-Type": "application/json"},
             method="POST",
@@ -398,7 +406,7 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 result = json.loads(response.read())
             if not isinstance(result, dict) or not isinstance(result.get("token"), str) or not result["token"]:
                 self._json(502, {
-                    "error": "Pesapal did not issue a sandbox token. Reload the official credentials and try again.",
+                    "error": f"Pesapal did not issue a {environment_name} token. Check the credentials and try again.",
                     "status": result.get("status") if isinstance(result, dict) else None,
                 })
                 return
@@ -409,9 +417,9 @@ class PortalHandler(SimpleHTTPRequestHandler):
                 "message": result.get("message"),
             })
         except urllib.error.HTTPError as error:
-            self._json(502, {"error": f"Pesapal sandbox authentication failed (HTTP {error.code}). Reload the official credentials and try again."})
+            self._json(502, {"error": f"Pesapal {environment_name} authentication failed (HTTP {error.code}). Check the credentials and try again."})
         except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError):
-            self._json(502, {"error": "Could not reach Pesapal's sandbox authentication service. Try again shortly."})
+            self._json(502, {"error": f"Could not reach Pesapal's {environment_name} authentication service. Try again shortly."})
 
     def _sandbox_ipn_list(self):
         authorization = self.headers.get("Authorization", "")

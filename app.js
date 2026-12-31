@@ -85,7 +85,10 @@ document.addEventListener('click', async (event) => {
 const authTokenForm = document.querySelector('#auth-token-form');
 const authLoadSandboxButton = document.querySelector('#auth-load-sandbox');
 if (authTokenForm && authLoadSandboxButton) {
+  const environmentField = document.querySelector('#auth-token-environment');
   const countryField = document.querySelector('#auth-sandbox-country');
+  const countryWrap = document.querySelector('#auth-sandbox-country-wrap');
+  const modeNote = document.querySelector('#auth-token-mode-note');
   const keyField = authTokenForm.elements.consumer_key;
   const secretField = authTokenForm.elements.consumer_secret;
   const submitButton = authTokenForm.querySelector('.auth-token-submit');
@@ -95,7 +98,33 @@ if (authTokenForm && authLoadSandboxButton) {
   const expiryOutput = resultPanel?.querySelector('[data-token-expiry]');
   let tokenValue = '';
 
+  const updateAuthEnvironment = () => {
+    const isSandbox = environmentField.value === 'sandbox';
+    countryWrap.hidden = !isSandbox;
+    authLoadSandboxButton.hidden = !isSandbox;
+    keyField.value = '';
+    secretField.value = '';
+    keyField.disabled = isSandbox;
+    secretField.disabled = isSandbox;
+    submitButton.disabled = isSandbox;
+    submitButton.textContent = `Request ${isSandbox ? 'Sandbox' : 'Live'} bearer token`;
+    modeNote.textContent = isSandbox
+      ? 'Load the public demo credentials for your country, then request a Sandbox token.'
+      : 'Enter the consumer key and secret from your Live merchant account. These credentials are sent to Pesapal’s Live endpoint.';
+    status.textContent = isSandbox
+      ? 'Load the official Sandbox credentials to begin.'
+      : 'Enter your Live merchant credentials to request a token.';
+    if (resultPanel) resultPanel.hidden = true;
+    tokenValue = '';
+    if (tokenOutput) tokenOutput.textContent = '';
+    if (expiryOutput) expiryOutput.textContent = '';
+  };
+
+  environmentField.addEventListener('change', updateAuthEnvironment);
+  updateAuthEnvironment();
+
   authLoadSandboxButton.addEventListener('click', async () => {
+    if (environmentField.value !== 'sandbox') return;
     authLoadSandboxButton.disabled = true;
     keyField.value = '';
     secretField.value = '';
@@ -125,41 +154,47 @@ if (authTokenForm && authLoadSandboxButton) {
 
   authTokenForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const environment = environmentField.value;
+    const isSandbox = environment === 'sandbox';
     submitButton.disabled = true;
     authLoadSandboxButton.disabled = true;
     if (resultPanel) resultPanel.hidden = true;
     tokenValue = '';
     if (tokenOutput) tokenOutput.textContent = '';
     if (expiryOutput) expiryOutput.textContent = '';
-    status.textContent = 'Requesting a sandbox bearer token from Pesapal…';
-    const credentials = { consumer_key: keyField.value, consumer_secret: secretField.value };
-    try { sessionStorage.removeItem('pesapalSandboxAuth'); } catch { /* Ignore unavailable session storage. */ }
+    status.textContent = `Requesting a ${isSandbox ? 'Sandbox' : 'Live'} bearer token from Pesapal…`;
+    const credentials = { environment, consumer_key: keyField.value, consumer_secret: secretField.value };
+    if (isSandbox) {
+      try { sessionStorage.removeItem('pesapalSandboxAuth'); } catch { /* Ignore unavailable session storage. */ }
+    }
 
     try {
-      const response = await fetch('/api/request-sandbox-token', {
+      const response = await fetch('/api/request-token', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         cache: 'no-store',
         body: JSON.stringify(credentials),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Pesapal could not issue a sandbox token.');
+      if (!response.ok) throw new Error(data.error || `Pesapal could not issue a ${isSandbox ? 'Sandbox' : 'Live'} token.`);
       tokenValue = data.token;
-      try {
-        sessionStorage.setItem('pesapalSandboxAuth', JSON.stringify({ token: tokenValue, expiresAt: Date.now() + 5 * 60 * 1000 }));
-      } catch { /* The token remains available on this page even if session storage is blocked. */ }
+      if (isSandbox) {
+        try {
+          sessionStorage.setItem('pesapalSandboxAuth', JSON.stringify({ token: tokenValue, expiresAt: Date.now() + 5 * 60 * 1000 }));
+        } catch { /* The token remains available on this page even if session storage is blocked. */ }
+      }
       if (tokenOutput) tokenOutput.textContent = tokenValue;
-      if (expiryOutput) expiryOutput.textContent = data.expiryDate ? `Expires ${data.expiryDate} (UTC)` : 'Pesapal issued a sandbox token.';
+      if (expiryOutput) expiryOutput.textContent = data.expiryDate ? `Expires ${data.expiryDate} (UTC)` : `Pesapal issued a ${isSandbox ? 'Sandbox' : 'Live'} token.`;
       if (resultPanel) resultPanel.hidden = false;
-      status.textContent = 'Sandbox bearer token received.';
+      status.textContent = `${isSandbox ? 'Sandbox' : 'Live'} bearer token received.`;
     } catch (error) {
       status.textContent = error.message;
     } finally {
       keyField.value = '';
       secretField.value = '';
-      keyField.disabled = true;
-      secretField.disabled = true;
-      submitButton.disabled = true;
+      keyField.disabled = isSandbox;
+      secretField.disabled = isSandbox;
+      submitButton.disabled = isSandbox;
       authLoadSandboxButton.disabled = false;
     }
   });

@@ -66,18 +66,22 @@
 </section>
 <section class="auth-token-tool" aria-labelledby="auth-token-tool-title">
     <div class="auth-token-tool-heading"><span class="auth-token-tool-icon" aria-hidden="true">&#8594;</span><div><p class="auth-eyebrow">SANDBOX QUICK TEST</p><h4 id="auth-token-tool-title">Get a sandbox bearer token</h4></div></div>
-    <p>Choose the demo merchant country, load its official Sandbox credentials, then request a short-lived token. These demo keys work only with Pesapal Sandbox.</p>
-    <label class="auth-sandbox-country" for="auth-sandbox-country">Demo merchant country
+    <p>Choose an environment to request a bearer token. Sandbox uses Pesapal's public demo keys; Live uses the credentials from your merchant account.</p>
+    <label class="auth-token-environment" for="auth-token-environment">Environment
+      <select id="auth-token-environment"><option value="sandbox">Sandbox / Demo</option><option value="live">Production / Live</option></select>
+    </label>
+    <p class="auth-token-mode-note" id="auth-token-mode-note">Load the public demo credentials for your country, then request a Sandbox token.</p>
+    <label class="auth-sandbox-country" id="auth-sandbox-country-wrap" for="auth-sandbox-country">Demo merchant country
       <select id="auth-sandbox-country"><option>Kenya</option><option>Uganda</option><option>Tanzania</option><option>Malawi</option><option>Rwanda</option><option>Zambia</option><option>Zimbabwe</option></select>
     </label>
     <button class="auth-load-sandbox" id="auth-load-sandbox" type="button">Load selected Sandbox credentials</button>
     <form id="auth-token-form" autocomplete="off">
       <div class="auth-token-fields"><label>consumer_key<input name="consumer_key" type="password" autocomplete="off" spellcheck="false" required disabled/></label><label>consumer_secret<input name="consumer_secret" type="password" autocomplete="new-password" spellcheck="false" required disabled/></label></div>
-      <button class="auth-token-submit" type="submit" disabled>Request sandbox bearer token</button>
+      <button class="auth-token-submit" type="submit" disabled>Request Sandbox bearer token</button>
       <p class="auth-token-status" id="auth-token-status" role="status" aria-live="polite">Load the official sandbox credentials to begin.</p>
       <div class="auth-token-result" id="auth-token-result" hidden><div><strong>Bearer token</strong><button class="auth-token-copy" type="button">Copy token</button></div><pre><code data-token-output></code></pre><p data-token-expiry></p></div>
     </form>
-    <p class="auth-token-privacy">These official public demo keys are used only for this Sandbox request and cleared from the form afterward. The bearer token is kept in this browser tab for up to five minutes so the SubmitOrderRequest page can use it, then removed after an order or when the tab closes.</p>
+    <p class="auth-token-privacy">Credentials are sent through this portal to the selected Pesapal environment and cleared from the form afterward. Only Sandbox tokens are kept in this browser tab for up to five minutes for SubmitOrderRequest; Live tokens are shown here but not stored. Use Live credentials only on a deployment you trust.</p>
   </section>
 <section class="auth-section" aria-labelledby="auth-token-url-heading">
   <div class="auth-section-heading"><span class="auth-section-number">02</span><div><p class="auth-eyebrow">TOKEN GENERATION API</p><h3 id="auth-token-url-heading">Token generation URLs</h3></div></div>

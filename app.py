@@ -19,6 +19,7 @@ API2_ROUTE_PREFIX = "/how-to-integrate/e-commerce/api-20-xml"
 GET_API_ROUTES = {"/api/status", "/api/sandbox-credentials", "/api/sandbox-ipn-list"}
 POST_LIMITS = {
     "/api/chat": 16000,
+    "/api/request-token": 4096,
     "/api/request-sandbox-token": 4096,
     "/api/register-ipn": 10000,
     "/api/submit-sandbox-order": 16000,
